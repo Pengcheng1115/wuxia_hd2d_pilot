@@ -70,6 +70,15 @@ const HOSTILE_CONFRONT_DIALOGUES: Array[String] = [
 ]
 
 const UNIVERSAL_TACTICAL_MOVES: Array[String] = ["tactical_wine_flask", "tactical_heal_salve", "tactical_guard_qi", "parry_wait"]
+# Polish hotbar: 12 slots per row, paged rows (CRPG-style), so the bar keeps room as the move list grows.
+const HOTBAR_COLS := 12
+const HOTBAR_MIN_ROWS := 3
+const HOTBAR_KEY_LABELS: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="]
+const HOTBAR_KEYCODES: Array[int] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL]
+var _hotbar_row: int = 0
+var _hotbar_row_count: int = HOTBAR_MIN_ROWS
+var _hotbar_slot_moves: Array[String] = []
+var _hotbar_row_lbl: Label = null
 
 const TACTICAL_RING_SHADER_PATH: String = "res://shaders/wuxia_tactical_ring.gdshader"
 const LEADER_WALK_SPEED: float = 3.25
@@ -1861,6 +1870,10 @@ func _build_camera_and_crpg_ui() -> void:
 	_combat_log_panel.offset_right = -14
 	_combat_log_panel.offset_top = -156
 	_combat_log_panel.offset_bottom = -12
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		# Narrower log leaves room for the 12-slot centred hotbar.
+		_combat_log_panel.custom_minimum_size = Vector2(400, 144)
+		_combat_log_panel.offset_left = -414
 	var log_vb := VBoxContainer.new()
 	log_vb.clip_contents = true
 	log_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2047,23 +2060,68 @@ func _build_camera_and_crpg_ui() -> void:
 		_battle_bottom_bar.offset_right = 0
 		_battle_bottom_bar.offset_top = -12
 		_battle_bottom_bar.offset_bottom = -12
-		_battle_portrait.custom_minimum_size = Vector2(60, 72)
-		res_vb.custom_minimum_size = Vector2(150, 0)
-		res_vb.alignment = BoxContainer.ALIGNMENT_CENTER
-		_qi_bar.custom_minimum_size = Vector2(110, 14)
+		# Portrait lives in the party cards; the bar keeps name, AP and qi on one line above 12 paged slots.
+		bp_frame.visible = false
+		res_vb.visible = false
 		var hot_vb := VBoxContainer.new()
-		hot_vb.add_theme_constant_override("separation", 4)
+		hot_vb.add_theme_constant_override("separation", 5)
 		hot_vb.alignment = BoxContainer.ALIGNMENT_CENTER
 		bhb.add_child(hot_vb)
 		bhb.move_child(hot_vb, _skill_buttons_box.get_index())
+		var info_row := HBoxContainer.new()
+		info_row.add_theme_constant_override("separation", 10)
+		hot_vb.add_child(info_row)
+		res_vb.remove_child(hero_top)
+		_battle_hero_lbl.add_theme_font_size_override("font_size", 18)
+		hero_top.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info_row.add_child(hero_top)
 		res_vb.remove_child(ap_row)
-		ap_row.alignment = BoxContainer.ALIGNMENT_CENTER
 		ap_cap.visible = false
-		hot_vb.add_child(ap_row)
+		info_row.add_child(ap_row)
+		var info_sp := Control.new()
+		info_sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info_row.add_child(info_sp)
+		res_vb.remove_child(qi_row)
+		_qi_bar.custom_minimum_size = Vector2(120, 12)
+		qi_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		info_row.add_child(qi_row)
+		var slot_row := HBoxContainer.new()
+		slot_row.add_theme_constant_override("separation", 6)
+		hot_vb.add_child(slot_row)
+		var pager := VBoxContainer.new()
+		pager.add_theme_constant_override("separation", 0)
+		pager.alignment = BoxContainer.ALIGNMENT_CENTER
+		slot_row.add_child(pager)
+		var pg_up := Button.new()
+		pg_up.text = "▲"
+		pg_up.tooltip_text = "上一排招式"
+		pg_up.custom_minimum_size = Vector2(22, 20)
+		pg_up.flat = true
+		pg_up.add_theme_font_size_override("font_size", 10)
+		pg_up.add_theme_color_override("font_color", Color(0.62, 0.66, 0.62))
+		pg_up.pressed.connect(func() -> void: _hotbar_shift_row(-1))
+		pager.add_child(pg_up)
+		_hotbar_row_lbl = Label.new()
+		_hotbar_row_lbl.text = "1"
+		_hotbar_row_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if _font_body:
+			_hotbar_row_lbl.add_theme_font_override("font", _font_body)
+		_hotbar_row_lbl.add_theme_font_size_override("font_size", 12)
+		_hotbar_row_lbl.add_theme_color_override("font_color", Color(0.80, 0.70, 0.50))
+		pager.add_child(_hotbar_row_lbl)
+		var pg_dn := Button.new()
+		pg_dn.text = "▼"
+		pg_dn.tooltip_text = "下一排招式"
+		pg_dn.custom_minimum_size = Vector2(22, 20)
+		pg_dn.flat = true
+		pg_dn.add_theme_font_size_override("font_size", 10)
+		pg_dn.add_theme_color_override("font_color", Color(0.62, 0.66, 0.62))
+		pg_dn.pressed.connect(func() -> void: _hotbar_shift_row(1))
+		pager.add_child(pg_dn)
 		bhb.remove_child(_skill_buttons_box)
 		_skill_buttons_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_skill_buttons_box.add_theme_constant_override("separation", 4)
-		hot_vb.add_child(_skill_buttons_box)
+		slot_row.add_child(_skill_buttons_box)
 		_battle_inv_btn.custom_minimum_size = Vector2(64, 34)
 		_battle_stealth_btn.custom_minimum_size = Vector2(64, 34)
 		battle_crpg_vb.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -4365,6 +4423,38 @@ static func _cn_numeral(n: int) -> String:
 	return str(n)
 
 
+func _make_empty_hotbar_slot(col: int) -> Control:
+	var pnl := Panel.new()
+	pnl.custom_minimum_size = Vector2(64, 64)
+	pnl.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_recessed_socket(Color(0.02, 0.035, 0.045, 0.55), Color(0.22, 0.28, 0.30, 0.40), false))
+	pnl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hk := Label.new()
+	hk.text = HOTBAR_KEY_LABELS[col]
+	hk.position = Vector2(4, 2)
+	hk.size = Vector2(12, 14)
+	if _font_body:
+		hk.add_theme_font_override("font", _font_body)
+	hk.add_theme_font_size_override("font_size", 10)
+	hk.add_theme_color_override("font_color", Color(0.38, 0.42, 0.42))
+	pnl.add_child(hk)
+	return pnl
+
+
+func _hotbar_shift_row(delta: int) -> void:
+	_hotbar_row = posmod(_hotbar_row + delta, maxi(_hotbar_row_count, 1))
+	if _sfx != null:
+		_sfx.play("ui_click")
+	_refresh_battle_ui()
+
+
+func _hotbar_select_col(col: int) -> bool:
+	var idx: int = _hotbar_row * HOTBAR_COLS + col
+	if idx < 0 or idx >= _hotbar_slot_moves.size():
+		return false
+	_select_skill(_hotbar_slot_moves[idx])
+	return true
+
+
 func _pin_battle_hotbar() -> void:
 	# Keep the polish hotbar centred and pinned 12px above the bottom edge after its content changes.
 	if _battle_bottom_bar == null or not is_instance_valid(_battle_bottom_bar):
@@ -4630,12 +4720,20 @@ func _refresh_battle_ui() -> void:
 			if bool(m_def.get("enemy_only", false)):
 				continue
 			slot_moves.append(mid_s)
+		var n_martial: int = slot_moves.size()
 		for um in UNIVERSAL_TACTICAL_MOVES:
 			if moves_db.has(um) and not bool((moves_db[um] as Dictionary).get("enemy_only", false)):
 				slot_moves.append(um)
 
-		for mid_idx in range(slot_moves.size()):
-			if mid_idx == 4:
+		_hotbar_slot_moves = slot_moves
+		_hotbar_row_count = maxi(HOTBAR_MIN_ROWS, int(ceil(float(slot_moves.size()) / float(HOTBAR_COLS))))
+		_hotbar_row = clampi(_hotbar_row, 0, _hotbar_row_count - 1)
+		if _hotbar_row_lbl != null:
+			_hotbar_row_lbl.text = "%d" % (_hotbar_row + 1)
+		var slot_count: int = HOTBAR_COLS if pol_ui else slot_moves.size()
+		for col in range(slot_count):
+			var mid_idx: int = (_hotbar_row * HOTBAR_COLS + col) if pol_ui else col
+			if (pol_ui and col > 0 and mid_idx == n_martial) or (not pol_ui and mid_idx == 4):
 				var div := ColorRect.new()
 				div.custom_minimum_size = Vector2(2, 76)
 				div.color = Color(0.83, 0.76, 0.58, 0.72)
@@ -4645,6 +4743,9 @@ func _refresh_battle_ui() -> void:
 					div.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				_skill_buttons_box.add_child(div)
 
+			if mid_idx >= slot_moves.size():
+				_skill_buttons_box.add_child(_make_empty_hotbar_slot(col))
+				continue
 			var mid := slot_moves[mid_idx]
 			var mv: Dictionary = moves_db.get(mid, {})
 			var ap_c := int(mv.get("ap", 1))
@@ -4707,7 +4808,7 @@ func _refresh_battle_ui() -> void:
 			hk_bg.size = Vector2(16, 15)
 			hk_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			btn.add_child(hk_bg)
-			hk_lbl.text = "%d" % (mid_idx + 1)
+			hk_lbl.text = HOTBAR_KEY_LABELS[col] if pol_ui else "%d" % (mid_idx + 1)
 			hk_lbl.position = Vector2(3, 2)
 			hk_lbl.size = Vector2(16, 16)
 			hk_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -7251,6 +7352,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _is_crpg_modal_open():
 			if k.physical_keycode == KEY_ESCAPE and String(_crpg_menus._active_mode) != "caught":
 				_crpg_menus.close_all_modals()
+			return
+
+		if WuxiaChineseBuildingKit.ART_POLISH and _in_battle and HOTBAR_KEYCODES.has(int(k.physical_keycode)):
+			if not _turn_order.is_empty() and _turn_idx < _turn_order.size() and bool(_turn_order[_turn_idx].alive) and _turn_order[_turn_idx].is_player:
+				_hotbar_select_col(HOTBAR_KEYCODES.find(int(k.physical_keycode)))
 			return
 
 		match k.physical_keycode:
