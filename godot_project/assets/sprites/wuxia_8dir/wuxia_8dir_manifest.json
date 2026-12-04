@@ -1,0 +1,1191 @@
+{
+  "schema_version": "wuxia_8dir_v1",
+  "generated_at": "2026-12-02T11:04:57.419519+00:00",
+  "size": [
+    512,
+    1280
+  ],
+  "hframes": 4,
+  "vframes": 8,
+  "row_order": [
+    "0:Front(0)",
+    "1:FrontLeft(45)",
+    "2:Left(90)",
+    "3:BackLeft(135)",
+    "4:Back(180)",
+    "5:BackRight(225)",
+    "6:Right(270)",
+    "7:FrontRight(315)"
+  ],
+  "built_count": 28,
+  "archetypes": [
+    {
+      "archetype": "shenjuan",
+      "cn_name": "沈倦·灰道仵作",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -8.12,
+        "head_skin_px": 229
+      },
+      "body_heights": [
+        140,
+        140,
+        137,
+        138,
+        138
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/shenjuan_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/shenjuan_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/shenjuan_sheet_orm.png"
+    },
+    {
+      "archetype": "subanxia",
+      "cn_name": "苏半夏·毒医",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -4.65,
+        "head_skin_px": 192
+      },
+      "body_heights": [
+        132,
+        136,
+        135,
+        136,
+        131
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/subanxia_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/subanxia_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/subanxia_sheet_orm.png"
+    },
+    {
+      "archetype": "luqingshuang",
+      "cn_name": "陆青霜·女剑客",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -13.28,
+        "head_skin_px": 120
+      },
+      "body_heights": [
+        134,
+        134,
+        131,
+        134,
+        134
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/luqingshuang_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/luqingshuang_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/luqingshuang_sheet_orm.png"
+    },
+    {
+      "archetype": "huasanye",
+      "cn_name": "花三爷·神偷",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -5.81,
+        "head_skin_px": 160
+      },
+      "body_heights": [
+        137,
+        136,
+        131,
+        135,
+        135
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/huasanye_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/huasanye_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/huasanye_sheet_orm.png"
+    },
+    {
+      "archetype": "boss_cao",
+      "cn_name": "黑面曹·盐帮头目",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -2.43,
+        "head_skin_px": 169
+      },
+      "body_heights": [
+        142,
+        129,
+        128,
+        152,
+        152
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/boss_cao_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/boss_cao_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/boss_cao_sheet_orm.png"
+    },
+    {
+      "archetype": "salt_bandit",
+      "cn_name": "盐帮刀手·3.2头身凶悍短打砍刀手",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -4.32,
+        "head_skin_px": 396
+      },
+      "body_heights": [
+        140,
+        139,
+        139,
+        140,
+        140
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet_orm.png"
+    },
+    {
+      "archetype": "spy_archer",
+      "cn_name": "提刑司暗卫弩手",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -2.71,
+        "head_skin_px": 56,
+        "rows": {
+          "R1": {
+            "head_skin_px": 102,
+            "face_dx": -0.89,
+            "ext_lr": 3.0
+          },
+          "R2": {
+            "head_skin_px": 56,
+            "face_dx": -2.71,
+            "ext_lr": 16.0
+          },
+          "R3": {
+            "head_skin_px": 17,
+            "face_dx": -9.05,
+            "ext_lr": 5.0
+          }
+        }
+      },
+      "body_heights": [
+        137,
+        137,
+        138,
+        137,
+        137
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/spy_archer_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/spy_archer_sheet_orm.png"
+    },
+    {
+      "archetype": "qian_suanpan",
+      "cn_name": "钱算盘·盐帮账房",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -4.31,
+        "head_skin_px": 285
+      },
+      "body_heights": [
+        134,
+        136,
+        135,
+        135,
+        134
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/qian_suanpan_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/qian_suanpan_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/qian_suanpan_sheet_orm.png"
+    },
+    {
+      "archetype": "master_zhou",
+      "cn_name": "周镇山·武馆馆主",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -3.84,
+        "head_skin_px": 271
+      },
+      "body_heights": [
+        140,
+        141,
+        134,
+        140,
+        139
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/master_zhou_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/master_zhou_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/master_zhou_sheet_orm.png"
+    },
+    {
+      "archetype": "innkeeper_sun",
+      "cn_name": "孙掌柜·客栈掌柜",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -4.22,
+        "head_skin_px": 337
+      },
+      "body_heights": [
+        129,
+        137,
+        135,
+        136,
+        136
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/innkeeper_sun_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/innkeeper_sun_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/innkeeper_sun_sheet_orm.png"
+    },
+    {
+      "archetype": "waiter_xiaoer",
+      "cn_name": "客栈店小二",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -6.37,
+        "head_skin_px": 303
+      },
+      "body_heights": [
+        135,
+        133,
+        129,
+        131,
+        133
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/waiter_xiaoer_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/waiter_xiaoer_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/waiter_xiaoer_sheet_orm.png"
+    },
+    {
+      "archetype": "apothecary_chen",
+      "cn_name": "陈老掌柜·药铺",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -4.17,
+        "head_skin_px": 376
+      },
+      "body_heights": [
+        135,
+        135,
+        135,
+        133,
+        133
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/apothecary_chen_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/apothecary_chen_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/apothecary_chen_sheet_orm.png"
+    },
+    {
+      "archetype": "boatman_wu",
+      "cn_name": "青溪老船夫",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -3.08,
+        "head_skin_px": 374
+      },
+      "body_heights": [
+        134,
+        134,
+        134,
+        133,
+        133
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/boatman_wu_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/boatman_wu_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/boatman_wu_sheet_orm.png"
+    },
+    {
+      "archetype": "wuguan_disciple",
+      "cn_name": "清风武馆练功弟子·青白短打扎马出拳",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -5.45,
+        "head_skin_px": 240
+      },
+      "body_heights": [
+        133,
+        136,
+        136,
+        133,
+        133
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/wuguan_disciple_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/wuguan_disciple_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/wuguan_disciple_sheet_orm.png"
+    },
+    {
+      "archetype": "female_vendor",
+      "cn_name": "江南鱼嫂/茶娘·蓝印花布包头围裙提篮女性",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -3.94,
+        "head_skin_px": 380
+      },
+      "body_heights": [
+        129,
+        130,
+        129,
+        128,
+        128
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/female_vendor_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/female_vendor_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/female_vendor_sheet_orm.png"
+    },
+    {
+      "archetype": "dock_porter",
+      "cn_name": "码头扛盐壮汉·宽肩汗巾背麻袋苦力",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -0.78,
+        "head_skin_px": 639
+      },
+      "body_heights": [
+        140,
+        141,
+        140,
+        140,
+        140
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/dock_porter_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/dock_porter_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/dock_porter_sheet_orm.png"
+    },
+    {
+      "archetype": "scholar_youth",
+      "cn_name": "江南青衫书生·儒巾折扇长衫",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -6.1,
+        "head_skin_px": 249
+      },
+      "body_heights": [
+        134,
+        134,
+        132,
+        134,
+        134
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/scholar_youth_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/scholar_youth_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/scholar_youth_sheet_orm.png"
+    },
+    {
+      "archetype": "elder_angler",
+      "cn_name": "青溪垂钓老翁·箬笠白须蓑衣钓竿",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -5.04,
+        "head_skin_px": 353
+      },
+      "body_heights": [
+        131,
+        131,
+        130,
+        131,
+        131
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/elder_angler_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/elder_angler_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/elder_angler_sheet_orm.png"
+    },
+    {
+      "archetype": "innkeeper_merchant",
+      "cn_name": "富态胖掌柜·圆润体态瓜皮帽红马褂算盘",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -5.55,
+        "head_skin_px": 408
+      },
+      "body_heights": [
+        134,
+        135,
+        133,
+        134,
+        133
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/innkeeper_merchant_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/innkeeper_merchant_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/innkeeper_merchant_sheet_orm.png"
+    },
+    {
+      "archetype": "waiter_hawker",
+      "cn_name": "青溪跑堂摊贩·白巾搭肩围裙端笼伙计",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -4.34,
+        "head_skin_px": 240
+      },
+      "body_heights": [
+        135,
+        130,
+        131,
+        131,
+        131
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/waiter_hawker_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/waiter_hawker_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/waiter_hawker_sheet_orm.png"
+    },
+    {
+      "archetype": "artisan_smith",
+      "cn_name": "铁坊壮汉铁匠·黑皮围裙重锻锤",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -2.0,
+        "head_skin_px": 301
+      },
+      "body_heights": [
+        141,
+        142,
+        141,
+        141,
+        140
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/artisan_smith_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/artisan_smith_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/artisan_smith_sheet_orm.png"
+    },
+    {
+      "archetype": "girl_apprentice",
+      "cn_name": "药铺茶肆少女/药童·双丫髻鹅黄短袄裙",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -5.62,
+        "head_skin_px": 237
+      },
+      "body_heights": [
+        124,
+        126,
+        124,
+        126,
+        124
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/girl_apprentice_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/girl_apprentice_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/girl_apprentice_sheet_orm.png"
+    },
+    {
+      "archetype": "cellar_overseer",
+      "cn_name": "疤面洪·盐窖管事",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": "left_facing",
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -4.9,
+        "head_skin_px": 235,
+        "rows": {
+          "R1": {
+            "head_skin_px": 284,
+            "face_dx": 2.41,
+            "ext_lr": 1.0
+          },
+          "R2": {
+            "head_skin_px": 235,
+            "face_dx": -4.9,
+            "ext_lr": 7.0
+          },
+          "R3": {
+            "head_skin_px": 140,
+            "face_dx": -4.99,
+            "ext_lr": 1.0
+          }
+        }
+      },
+      "body_heights": [
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/cellar_overseer_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/cellar_overseer_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/cellar_overseer_sheet_orm.png"
+    },
+    {
+      "archetype": "yinjiuniang",
+      "cn_name": "殷九娘·血衣楼暗刺",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -7.51,
+        "head_skin_px": 141,
+        "rows": {
+          "R1": {
+            "head_skin_px": 223,
+            "face_dx": -4.03,
+            "ext_lr": -1.0
+          },
+          "R2": {
+            "head_skin_px": 141,
+            "face_dx": -7.51,
+            "ext_lr": 0.0
+          },
+          "R3": {
+            "head_skin_px": 28,
+            "face_dx": -6.9,
+            "ext_lr": 2.0
+          }
+        }
+      },
+      "body_heights": [
+        133,
+        132,
+        132,
+        132,
+        133
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/yinjiuniang_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/yinjiuniang_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/yinjiuniang_sheet_orm.png"
+    },
+    {
+      "archetype": "liqi_assassin",
+      "cn_name": "血刃厉七·血衣执事",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -7.43,
+        "head_skin_px": 52,
+        "rows": {
+          "R1": {
+            "head_skin_px": 118,
+            "face_dx": -4.2,
+            "ext_lr": 1.0
+          },
+          "R2": {
+            "head_skin_px": 52,
+            "face_dx": -7.43,
+            "ext_lr": 7.0
+          },
+          "R3": {
+            "head_skin_px": 0,
+            "face_dx": null,
+            "ext_lr": 4.0
+          }
+        }
+      },
+      "body_heights": [
+        141,
+        141,
+        135,
+        139,
+        141
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/liqi_assassin_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/liqi_assassin_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/liqi_assassin_sheet_orm.png"
+    },
+    {
+      "archetype": "liu_ruyan",
+      "cn_name": "柳如烟·听月画舫花魁",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -5.81,
+        "head_skin_px": 188,
+        "rows": {
+          "R1": {
+            "head_skin_px": 220,
+            "face_dx": -2.99,
+            "ext_lr": 3.0
+          },
+          "R2": {
+            "head_skin_px": 188,
+            "face_dx": -5.81,
+            "ext_lr": 0.0
+          },
+          "R3": {
+            "head_skin_px": 67,
+            "face_dx": -3.28,
+            "ext_lr": 3.0
+          }
+        }
+      },
+      "body_heights": [
+        132,
+        131,
+        130,
+        132,
+        133
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/liu_ruyan_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/liu_ruyan_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/liu_ruyan_sheet_orm.png"
+    },
+    {
+      "archetype": "hu_banxian",
+      "cn_name": "胡半仙·无影当行掌柜",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -3.31,
+        "head_skin_px": 246,
+        "rows": {
+          "R1": {
+            "head_skin_px": 286,
+            "face_dx": -1.93,
+            "ext_lr": 4.0
+          },
+          "R2": {
+            "head_skin_px": 246,
+            "face_dx": -3.31,
+            "ext_lr": 5.0
+          },
+          "R3": {
+            "head_skin_px": 117,
+            "face_dx": -4.13,
+            "ext_lr": 4.0
+          }
+        }
+      },
+      "body_heights": [
+        136,
+        136,
+        135,
+        136,
+        136
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/hu_banxian_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/hu_banxian_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/hu_banxian_sheet_orm.png"
+    },
+    {
+      "archetype": "yan_tieyi",
+      "cn_name": "严铁衣·提刑司水闸暗探",
+      "bg_mode": "magenta",
+      "split_method": "connected_2d_5",
+      "policy": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "flip": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "facing_check": {
+        "ok": true,
+        "reason": "left_ok",
+        "face_dx": -4.26,
+        "head_skin_px": 237,
+        "rows": {
+          "R1": {
+            "head_skin_px": 234,
+            "face_dx": -2.56,
+            "ext_lr": 1.0
+          },
+          "R2": {
+            "head_skin_px": 237,
+            "face_dx": -4.26,
+            "ext_lr": 8.0
+          },
+          "R3": {
+            "head_skin_px": 65,
+            "face_dx": -7.6,
+            "ext_lr": 3.0
+          }
+        }
+      },
+      "body_heights": [
+        142,
+        142,
+        140,
+        141,
+        142
+      ],
+      "sheet": "res://assets/sprites/wuxia_8dir/yan_tieyi_sheet.png",
+      "normal": "res://assets/sprites/wuxia_8dir/yan_tieyi_sheet_normal.png",
+      "orm": "res://assets/sprites/wuxia_8dir/yan_tieyi_sheet_orm.png"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sheet": "res://assets/sprites/wuxia_luqingshuang_sheet.png",
+  "normal": "res://assets/sprites/wuxia_luqingshuang_sheet_normal.png",
+  "cols": 4,
+  "rows": 4,
+  "cell": [
+    128,
+    160
+  ],
+  "sole_y": 152,
+  "pixel_size": 0.01284
+}

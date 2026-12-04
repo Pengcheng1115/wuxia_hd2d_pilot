@@ -1,0 +1,973 @@
+{
+  "chapter_id": "ch1_yanyu",
+  "case_title": "第一章 · 烟雨画舫渡与九渡铁闸",
+  "companions": [
+    {
+      "id": "yinjiuniang",
+      "name": "殷九娘",
+      "title": "血衣楼叛出暗影刺客",
+      "faction": "血衣楼叛徒 · 暗影刺客",
+      "role_tag": "冷毒双匕 · 鬼步处决",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/yinjiuniang_sheet.png",
+      "normal_8dir": "res://assets/sprites/wuxia_8dir/yinjiuniang_sheet_normal.png",
+      "orm_8dir": "res://assets/sprites/wuxia_8dir/yinjiuniang_sheet_orm.png",
+      "sprite": "res://assets/sprites/wuxia_8dir/luqingshuang_sheet.png",
+      "portrait_id": "yinjiuniang",
+      "portrait": "res://assets/characters/portraits/yinjiuniang_bust.png",
+      "avatar": "res://assets/characters/portraits/yinjiuniang_avatar.png",
+      "spawn": [199.5, 0.14, -6.8],
+      "camp_pos": [-36.5, 0.14, -15.5],
+      "max_hp": 96,
+      "max_poise": 34,
+      "max_ap": 6,
+      "ap_per_turn": 4,
+      "max_qi": 100,
+      "start_qi": 45,
+      "move_per_ap": 4.3,
+      "dmg": 23,
+      "range": 2.6,
+      "stats": { "jin": 5, "shen": 9, "nei": 7, "wu": 7 },
+      "skills_crpg": { "jianshi": 5, "qiaoshou": 7, "jibian": 6, "neicha": 7, "weishi": 6 },
+      "passive_id": "shadow_chase",
+      "passive_name": "影刃追魂",
+      "passive_desc": "攻击破势或背身目标伤害 +25% 且回复 10 点真气。",
+      "moves": ["yin_shadow_slash", "yin_cold_venom_dagger", "yin_phantom_step", "yin_throat_execute"]
+    }
+  ],
+  "moves": {
+    "yin_shadow_slash": {
+      "name": "影刃连袭",
+      "ap": 1,
+      "qi": 0,
+      "qi_gain": 16,
+      "cd": 0,
+      "range": 2.6,
+      "dmg": 23,
+      "poise_dmg": 16,
+      "knockback": 0.0,
+      "type": "attack",
+      "tag": "1 AP 双匕快斩 · 攒气 16",
+      "desc": "血衣楼近身双匕交错急刺，破势或背身出刃触发【影刃追魂】增伤 +25% 并回气。"
+    },
+    "yin_cold_venom_dagger": {
+      "name": "寒毒飞匕",
+      "ap": 2,
+      "qi": 10,
+      "qi_gain": 10,
+      "cd": 1,
+      "range": 7.4,
+      "dmg": 19,
+      "poise_dmg": 14,
+      "knockback": 0.0,
+      "ranged": true,
+      "surface": "poison",
+      "surface_radius": 2.2,
+      "type": "attack",
+      "tag": "远距毒匕 · 铺设【毒瘴】2.2m",
+      "desc": "甩出淬寒毒匕首穿透远敌，落点激起 2.2m 毒瘴，可与阳炎剑气联动引爆毒爆！"
+    },
+    "yin_phantom_step": {
+      "name": "血衣鬼步",
+      "ap": 1,
+      "qi": 15,
+      "qi_gain": 0,
+      "cd": 2,
+      "range": 6.4,
+      "dmg": 0,
+      "poise_dmg": 0,
+      "knockback": 0.0,
+      "grants_stealth": true,
+      "type": "leap",
+      "tag": "1 AP 瞬跃绕背 · 落点隐匿",
+      "desc": "化影踏水直掠敌后 6.4m 并立即进入暗影隐匿，免借机反击，为背身绝杀铺垫。"
+    },
+    "yin_throat_execute": {
+      "name": "封喉绝杀",
+      "ap": 3,
+      "qi": 30,
+      "qi_gain": 0,
+      "cd": 2,
+      "range": 2.8,
+      "dmg": 36,
+      "poise_dmg": 22,
+      "knockback": 0.0,
+      "execute_mult": 1.8,
+      "kill_ap_refund": 2,
+      "type": "attack",
+      "tag": "破势 1.80x · 斩杀回 2AP",
+      "desc": "血衣楼压箱绝学。对【失势破防】目标直取咽喉造成 1.80x 致命重创，斩杀立刻返还 2 AP。"
+    },
+    "liqi_blood_flurry": {
+      "name": "血衣夺命连斩",
+      "ap": 2,
+      "qi": 0,
+      "cd": 0,
+      "range": 2.7,
+      "dmg": 26,
+      "poise_dmg": 22,
+      "knockback": 0.0,
+      "type": "attack",
+      "enemy_only": true,
+      "tag": "双刃急斩 · 高额破势",
+      "desc": "血刃厉七倾身疾劈两道血色刀影，劲道阴寒狠辣，极易削崩侠客护体架势。"
+    },
+    "liqi_venom_dart": {
+      "name": "血煞淬毒针",
+      "ap": 2,
+      "qi": 0,
+      "cd": 1,
+      "range": 8.2,
+      "dmg": 18,
+      "poise_dmg": 12,
+      "knockback": 0.0,
+      "ranged": true,
+      "surface": "poison",
+      "surface_radius": 2.3,
+      "type": "attack",
+      "enemy_only": true,
+      "tag": "远距毒针 · 铺设【毒瘴】2.3m",
+      "desc": "袖箭齐发七枚血煞毒针，在画舫甲板上散布毒瘴侵蚀血势。"
+    },
+    "liqi_shadow_leap": {
+      "name": "踏水掠影",
+      "ap": 1,
+      "qi": 0,
+      "cd": 2,
+      "range": 5.8,
+      "dmg": 0,
+      "poise_dmg": 0,
+      "knockback": 0.0,
+      "type": "leap",
+      "enemy_only": true,
+      "tag": "1 AP 轻功瞬步 · 脱困切后排",
+      "desc": "厉七点波腾跃 5.8m 绕开正面刀阵，专寻残血医者与脆皮侠客突袭。"
+    },
+    "yan_armor_breaker": {
+      "name": "玄铁破甲斩",
+      "ap": 2,
+      "qi": 0,
+      "cd": 0,
+      "range": 2.8,
+      "dmg": 28,
+      "poise_dmg": 26,
+      "knockback": 2.8,
+      "type": "attack",
+      "enemy_only": true,
+      "tag": "重斩破势 26 · 击退 2.8m",
+      "desc": "严铁衣挥动锦衣玄铁重刀沉劈横扫，震退近敌并撕裂护体架势。"
+    },
+    "yan_heavy_bolt": {
+      "name": "提刑重弩穿云",
+      "ap": 2,
+      "qi": 0,
+      "cd": 1,
+      "range": 9.2,
+      "dmg": 22,
+      "poise_dmg": 16,
+      "knockback": 0.0,
+      "ranged": true,
+      "type": "attack",
+      "enemy_only": true,
+      "tag": "9.2m 重弩点射 · 穿透破势",
+      "desc": "提刑司制式精钢踏张弩远距狙杀，箭势沉重，对失势目标威胁极大。"
+    },
+    "yan_iron_formation": {
+      "name": "铁闸严阵",
+      "ap": 1,
+      "qi": 0,
+      "cd": 2,
+      "range": 0.0,
+      "ally_radius": 10.0,
+      "poise_restore": 18,
+      "grant_ap": 1,
+      "sets_counter": true,
+      "type": "ally_buff",
+      "enemy_only": true,
+      "tag": "10m 群体 +18势 · 同伙 +1 AP",
+      "desc": "严铁衣喝令闸房守军结成铁桶阵，回复周边同伙架势并鼓舞最近手下多出 1 AP。"
+    }
+  },
+  "encounter_enemies": {
+    "yanyu_boat_ambush": [
+      {
+        "id": "liqi_assassin",
+        "name": "血刃厉七 · 血衣楼执事",
+        "role": "血衣执事 · 鬼步毒针连斩",
+        "ai_archetype": "boss_commander",
+        "tint": [1.0, 1.0, 1.0],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/liqi_assassin_sheet.png",
+        "sprite": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png",
+        "facing_deg": -55.0,
+        "spawn": [221.4, 0.35, -3.2],
+        "max_hp": 158,
+        "max_poise": 48,
+        "ap_per_turn": 4,
+        "move_per_ap": 4.0,
+        "dmg": 25,
+        "range": 2.7,
+        "is_boss": true,
+        "moves": ["liqi_blood_flurry", "liqi_venom_dart", "liqi_shadow_leap", "boss_iron_guard"]
+      },
+      {
+        "id": "xueyi_blade",
+        "name": "血衣楼暗刺",
+        "role": "血衣死士 · 淬毒快斩",
+        "ai_archetype": "vanguard_bruiser",
+        "scale": 1.04,
+        "tint": [0.96, 0.84, 0.86],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png",
+        "facing_deg": -90.0,
+        "spawn": [220.6, 0.35, 0.8],
+        "max_hp": 92,
+        "max_poise": 32,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.9,
+        "dmg": 18,
+        "range": 2.6,
+        "is_boss": false,
+        "moves": ["bandit_slash", "liqi_venom_dart"]
+      },
+      {
+        "id": "yanyu_salt_enforcer",
+        "name": "画舫盐帮打手",
+        "role": "船楼护卫 · 撞山震落运河",
+        "ai_archetype": "vanguard_bruiser",
+        "scale": 1.12,
+        "tint": [0.98, 0.92, 0.88],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet.png",
+        "facing_deg": -90.0,
+        "spawn": [223.8, 0.35, -0.8],
+        "max_hp": 96,
+        "max_poise": 36,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.5,
+        "dmg": 18,
+        "range": 2.6,
+        "is_boss": false,
+        "moves": ["bandit_slash", "bandit_shoulder_ram", "bandit_wine_toss"]
+      },
+      {
+        "id": "yanyu_boat_archer",
+        "name": "船楼伏弩手",
+        "role": "暗卫伏弩 · 火箭焚酒压制",
+        "ai_archetype": "tactical_archer",
+        "scale": 1.0,
+        "tint": [0.90, 0.94, 1.0],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png",
+        "facing_deg": -70.0,
+        "spawn": [223.6, 0.35, 3.8],
+        "max_hp": 84,
+        "max_poise": 28,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.8,
+        "dmg": 19,
+        "range": 9.5,
+        "is_boss": false,
+        "moves": ["spy_fire_bolt", "spy_rapid_bolt", "spy_poison_caltrop", "spy_backflip"]
+      }
+    ],
+    "yanyu_watergate": [
+      {
+        "id": "yan_tieyi",
+        "name": "严铁衣 · 提刑司水闸暗探",
+        "role": "提刑首领 · 重甲破阵冷弩",
+        "ai_archetype": "boss_commander",
+        "tint": [1.0, 1.0, 1.0],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/yan_tieyi_sheet.png",
+        "sprite": "res://assets/sprites/wuxia_8dir/boss_cao_sheet.png",
+        "facing_deg": -90.0,
+        "spawn": [249.5, 0.14, 42.0],
+        "max_hp": 152,
+        "max_poise": 50,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.5,
+        "dmg": 24,
+        "range": 2.8,
+        "is_boss": true,
+        "moves": ["yan_armor_breaker", "yan_heavy_bolt", "yan_iron_formation", "boss_iron_guard"]
+      },
+      {
+        "id": "watergate_guard",
+        "name": "水闸盐帮铁卫",
+        "role": "闸房铁卫 · 撞山封道",
+        "ai_archetype": "vanguard_bruiser",
+        "scale": 1.12,
+        "tint": [0.92, 0.95, 1.0],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet.png",
+        "facing_deg": -90.0,
+        "spawn": [246.2, 0.14, 40.5],
+        "max_hp": 102,
+        "max_poise": 38,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.4,
+        "dmg": 19,
+        "range": 2.6,
+        "is_boss": false,
+        "moves": ["bandit_slash", "bandit_shoulder_ram"]
+      },
+      {
+        "id": "watergate_alchemist",
+        "name": "闸房毒师",
+        "role": "机括毒医 · 泼酒毒蒺藜疗伤",
+        "ai_archetype": "skirmisher_alchemist",
+        "scale": 1.02,
+        "tint": [0.84, 0.96, 0.88],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/qian_suanpan_sheet.png",
+        "facing_deg": -90.0,
+        "spawn": [252.5, 0.14, 43.2],
+        "max_hp": 88,
+        "max_poise": 30,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.5,
+        "dmg": 16,
+        "range": 2.5,
+        "is_boss": false,
+        "moves": ["bandit_wine_toss", "spy_poison_caltrop", "bandit_salve", "bandit_slash"]
+      }
+    ]
+  },
+  "town_npcs": [
+    {
+      "id": "yinjiuniang_npc",
+      "name": "殷九娘",
+      "title": "血衣楼叛出暗影刺客",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/yinjiuniang_sheet.png",
+      "sprite": "res://assets/sprites/wuxia_8dir/luqingshuang_sheet.png",
+      "spawn": [199.5, 0.14, -6.8],
+      "facing_deg": 90.0,
+      "building_id": "",
+      "floor_idx": 0,
+      "dialogue_id": "yinjiuniang_talk",
+      "hint": "[E] 与红灯连廊下的冷面女刺客「殷九娘」搭话"
+    },
+    {
+      "id": "liu_ruyan",
+      "name": "花魁柳如烟",
+      "title": "听月画舫花魁",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/liu_ruyan_sheet.png",
+      "sprite": "res://assets/sprites/wuxia_8dir/female_vendor_sheet.png",
+      "spawn": [220.0, 0.35, 4.2],
+      "facing_deg": 180.0,
+      "building_id": "yanyu_flower_boat",
+      "floor_idx": 1,
+      "dialogue_id": "liu_ruyan_talk",
+      "hint": "[E] 拜会听月画舫一楼花魁「柳如烟」"
+    },
+    {
+      "id": "hu_banxian",
+      "name": "胡半仙",
+      "title": "无影当行掌柜",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/hu_banxian_sheet.png",
+      "sprite": "res://assets/sprites/wuxia_8dir/innkeeper_merchant_sheet.png",
+      "spawn": [184.0, 0.14, -19.5],
+      "facing_deg": 0.0,
+      "building_id": "yanyu_black_pawnshop",
+      "floor_idx": 1,
+      "dialogue_id": "hu_banxian_talk",
+      "hint": "[E] 向无影当行掌柜「胡半仙」查问典当暗票"
+    },
+    {
+      "id": "liqi_assassin_npc",
+      "name": "血刃厉七",
+      "title": "血衣楼暗堂执事",
+      "max_hp": 158,
+      "max_poise": 48,
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/liqi_assassin_sheet.png",
+      "sprite": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png",
+      "spawn": [220.0, 3.93, -3.5],
+      "facing_deg": 0.0,
+      "building_id": "yanyu_flower_boat",
+      "floor_idx": 2,
+      "dialogue_id": "liqi_assassin_talk",
+      "hint": "[E] 直面听月画舫二楼绣阁「血刃厉七」"
+    },
+    {
+      "id": "yan_tieyi_npc",
+      "name": "严铁衣",
+      "title": "提刑司水闸暗探",
+      "max_hp": 152,
+      "max_poise": 50,
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/yan_tieyi_sheet.png",
+      "sprite": "res://assets/sprites/wuxia_8dir/boss_cao_sheet.png",
+      "spawn": [250.0, 0.14, 42.0],
+      "facing_deg": -90.0,
+      "building_id": "yanyu_watergate_hall",
+      "floor_idx": 1,
+      "dialogue_id": "yan_tieyi_talk",
+      "hint": "[E] 与九渡总闸房「严铁衣」交涉或摊牌"
+    }
+  ],
+  "wine_jars": [
+    { "id": "ch1_jar_1", "pos": [217.4, 0.35, -3.4] },
+    { "id": "ch1_jar_2", "pos": [216.2, 0.35, 5.4] },
+    { "id": "ch1_jar_3", "pos": [223.2, 0.35, -3.8] },
+    { "id": "ch1_jar_4", "pos": [244.5, 0.14, 39.5], "style": "oil_cask" },
+    { "id": "ch1_jar_5", "pos": [247.5, 0.14, 44.2], "style": "oil_cask" }
+  ],
+  "containers": [
+    {
+      "id": "ch1_pawn_vault",
+      "name": "无影当行暗格铁匣",
+      "kind": "strongbox",
+      "building_id": "yanyu_black_pawnshop",
+      "floor_idx": 1,
+      "pos": [182.2, 0.14, -23.5],
+      "locked": true,
+      "lock_dc": 6,
+      "key_id": "key_pawnshop_vault",
+      "is_private": true,
+      "owner_id": "hu_banxian",
+      "silver": 52,
+      "items": [
+        { "id": "clue_blood_contract", "qty": 1 },
+        { "id": "clue_cheng_pawn_ticket", "qty": 1 },
+        { "id": "misc_silver_ingot", "qty": 1 }
+      ]
+    },
+    {
+      "id": "ch1_boat_2f_chest",
+      "name": "听月绣阁密匣",
+      "kind": "strongbox",
+      "building_id": "yanyu_flower_boat",
+      "floor_idx": 2,
+      "pos": [222.5, 3.93, -5.8],
+      "locked": true,
+      "lock_dc": 6,
+      "key_id": "",
+      "is_private": true,
+      "owner_id": "liqi_assassin_npc",
+      "silver": 64,
+      "items": [
+        { "id": "clue_duanmai_rubbing_1", "qty": 1 },
+        { "id": "con_yulu_pill", "qty": 1 },
+        { "id": "con_smoke_bomb", "qty": 1 }
+      ]
+    },
+    {
+      "id": "ch1_watergate_box",
+      "name": "九渡闸房墨家铁柜",
+      "kind": "strongbox",
+      "building_id": "yanyu_watergate_hall",
+      "floor_idx": 1,
+      "pos": [254.0, 0.14, 44.0],
+      "locked": true,
+      "lock_dc": 5,
+      "key_id": "",
+      "is_private": true,
+      "owner_id": "yan_tieyi_npc",
+      "silver": 44,
+      "items": [
+        { "id": "clue_mohist_sluice_map", "qty": 1 },
+        { "id": "key_watergate_sluice", "qty": 1 },
+        { "id": "con_thunder_bomb", "qty": 1 }
+      ]
+    },
+    {
+      "id": "ch1_dock_smuggle",
+      "name": "西水街走私盐货箱",
+      "kind": "crate",
+      "building_id": "",
+      "floor_idx": 0,
+      "pos": [196.5, 0.14, 14.5],
+      "locked": true,
+      "lock_dc": 4,
+      "key_id": "",
+      "is_private": true,
+      "owner_id": "",
+      "silver": 28,
+      "items": [
+        { "id": "con_poison_dart", "qty": 2 },
+        { "id": "tool_lockpick", "qty": 2 },
+        { "id": "misc_silver_ingot", "qty": 1 }
+      ]
+    },
+    {
+      "id": "ch1_silk_coffer",
+      "name": "红袖坊锦缎妆匣",
+      "kind": "chest",
+      "building_id": "yanyu_silk_pavilion",
+      "floor_idx": 1,
+      "pos": [246.0, 0.14, -18.0],
+      "locked": true,
+      "lock_dc": 4,
+      "key_id": "",
+      "is_private": true,
+      "owner_id": "",
+      "silver": 34,
+      "items": [
+        { "id": "con_jinchuang", "qty": 2 },
+        { "id": "misc_silk_bolt", "qty": 1 },
+        { "id": "misc_jade_hairpin", "qty": 1 }
+      ]
+    }
+  ],
+  "story_cgs": {
+    "ch1_yanyu_arrival": {
+      "path": "res://assets/cg/cg_ch1_01_yanyu_boat.png",
+      "title": "第一章 · 烟雨画舫夜泊",
+      "caption": "细雨斜织沧州运河，红灯映水，听月画舫如孤岛横泊波心。血衣楼的卖身契、无影当行的黑银票与九渡铁闸后的暗流，正在烟雨深处静候沈倦落子。"
+    }
+  },
+  "dialogues": {
+    "yinjiuniang_talk": {
+      "speaker": "殷九娘 · 血衣楼叛出暗刺",
+      "portrait_id": "yinjiuniang",
+      "body": "红灯长廊尽头，玄衣女子指尖扣着一对淬寒短匕，目光冷得像运河夜雨：「青溪渡来的仵作？听月画舫二楼坐着血衣楼执事厉七，无影当行里压着我和画舫姐妹的卖身生死契。你若是来送死的，别挡住我的视线。」",
+      "options": [
+        {
+          "text": "【归还焚契 · 招揽同行】亮出自无影当行夺来的《血衣楼卖身生死契》，当面付之一炬",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "has_blood_contract",
+          "requires_not_flag": "ch1_contract_burned",
+          "result_speaker": "殷九娘（冷眸微震）",
+          "result_portrait": "yinjiuniang",
+          "result_text": "火苗舔过朱印红契，化作一捧黑灰随雨坠入运河。殷九娘收起双匕，声音却比刀锋更沉：「十年血衣契，烧得干脆。沈倦，这条命我先押在你账上——厉七、无面姑，还有寒鸦谷背后那些大人物，我陪你一个个点名。」\n【同伴加入：殷九娘入队（巧手 7 / 内察 7 · 影刃追魂）】",
+          "flag": "ch1_contract_burned",
+          "action": "recruit_yinjiuniang"
+        },
+        {
+          "text": "【契约既毁 · 邀其入伙】血衣楼卖身契已在画舫付之一炬，邀她同行清算总账",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "ch1_contract_burned",
+          "requires_not_flag": "yinjiuniang_recruited",
+          "result_speaker": "殷九娘（垂手归鞘）",
+          "result_portrait": "yinjiuniang",
+          "result_text": "「画舫那边已经传出烧契的灰味了。」殷九娘抬眼看你，嘴角极淡地勾起一丝冷笑：「既然敢烧血衣楼的卖身契，你就不怕死。好，这把寒毒双匕从今往后归你差遣。」\n【同伴加入：殷九娘入队】",
+          "flag": "yinjiuniang_recruited",
+          "action": "recruit_yinjiuniang"
+        },
+        {
+          "text": "【威势镇服】亮出沈家焦黑旧镖牌与寒鸦杀意，邀她借刀反杀血衣楼",
+          "skill": "weishi",
+          "threshold": 7,
+          "requires_not_flag": "yinjiuniang_recruited",
+          "result_speaker": "殷九娘（审视良久）",
+          "result_portrait": "yinjiuniang",
+          "result_text": "她凝视着你臂上火海旧疤与不退半步的杀意，冷哼一声收匕入袖：「单凭血衣楼这群走狗，确实留不住我。你想掀翻沧州九渡的棋盘，我替你割开第一道喉咙。」\n【同伴加入：殷九娘入队 · 血衣楼声望下降】",
+          "flag": "yinjiuniang_recruited",
+          "action": "recruit_yinjiuniang"
+        },
+        {
+          "text": "【机变攻心】道破血刃厉七今夜奉命连她一并灭口，唯联手破舫方能活命",
+          "skill": "jibian",
+          "threshold": 6,
+          "requires_not_flag": "yinjiuniang_recruited",
+          "result_speaker": "殷九娘（眼神一寒）",
+          "result_portrait": "yinjiuniang",
+          "result_text": "「难怪厉七封了东西栈桥却迟迟不动手，原来是要等九渡铁闸落锁来个瓮中捉鳖。」殷九娘反手按住匕柄：「聪明人活得久些。带路，我们一起去拆了他的船楼。」\n【同伴加入：殷九娘入队】",
+          "flag": "yinjiuniang_recruited",
+          "action": "recruit_yinjiuniang"
+        },
+        {
+          "text": "【斩厉七收编】血刃厉七已在听月画舫伏诛，邀她入队共追寒鸦真相",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "enc_win_yanyu_boat",
+          "requires_not_flag": "yinjiuniang_recruited",
+          "result_speaker": "殷九娘（轻叹收刃）",
+          "result_portrait": "yinjiuniang",
+          "result_text": "「厉七的血顺着船舷流进运河了——比我想的快得多。」殷九娘缓步站到你身侧：「既已替我斩了血衣楼这条恶犬，往后北上沧州九渡，我的暗刃替你断后。」\n【同伴加入：殷九娘入队】",
+          "flag": "yinjiuniang_recruited",
+          "action": "recruit_yinjiuniang"
+        },
+        {
+          "text": "暂且告辞，我先去画舫与当铺探明虚实",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "殷九娘",
+          "result_portrait": "yinjiuniang",
+          "result_text": "「无影当行就在西街北侧，听月画舫泊在运河正中。活着回来再谈。」",
+          "action": "close"
+        }
+      ]
+    },
+    "yinjiuniang_camp_talk": {
+      "speaker": "殷九娘 · 醉月客栈候命",
+      "portrait_id": "yinjiuniang",
+      "body": "殷九娘坐于窗影暗处细细擦拭寒毒双匕，头也不抬地低声道：「外面风声可紧？需要人摸黑递刀，随时唤我归队。」",
+      "options": [
+        {
+          "text": "【归队】叫她一起走",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "殷九娘",
+          "result_portrait": "yinjiuniang",
+          "result_text": "「好，走吧。」",
+          "action": "camp_rejoin_yinjiuniang"
+        },
+        {
+          "text": "【编队】看看带谁同行",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "殷九娘",
+          "result_portrait": "yinjiuniang",
+          "result_text": "「你来排阵，我照办便是。」",
+          "action": "open_party_roster"
+        },
+        {
+          "text": "暂且在此擦刃歇息",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "殷九娘",
+          "result_portrait": "yinjiuniang",
+          "result_text": "「有硬仗再来寻我。」",
+          "action": "close"
+        }
+      ]
+    },
+    "liu_ruyan_talk": {
+      "speaker": "花魁柳如烟 · 听月画舫",
+      "portrait_id": "liu_ruyan",
+      "body": "听月画舫一楼丝竹低徊，花魁柳如烟怀抱琵琶款款施礼，笑意却未达眼底：「夜雨湿衣，几位客官远自青溪渡而来，可是来听曲儿的？二楼绣阁今晚已有贵客包场，劝君莫要惊扰了刀剑无眼的爷。」",
+      "options": [
+        {
+          "text": "【内察识苦主】看穿她腕底旧伤与眉间恨意，暗约联手离间二楼血刃厉七",
+          "skill": "neicha",
+          "threshold": 6,
+          "requires_not_flag": "ch1_liu_allied",
+          "result_speaker": "柳如烟（低声落泪）",
+          "result_portrait": "liu_ruyan",
+          "result_text": "她指尖一颤拨断半根琴弦，压低嗓音道：「客官眼毒……妾身本是徽州茶商之女，全家遭程氏与血衣楼构陷，卖身契至今押在西街无影当行暗格里。二楼那血刃厉七最疑心盐帮独吞《断脉图谱》残拓，待会儿您上楼点破此事，妾身自会替您撤掉外围伏哨。」\n【获得内应：柳如烟联手离间（直面厉七可触发先手震慑）】",
+          "flag": "ch1_liu_allied"
+        },
+        {
+          "text": "【当众焚契】取出自无影当行夺回的《血衣楼卖身生死契》，替她与殷九娘付之一炬",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "has_blood_contract",
+          "requires_not_flag": "ch1_contract_burned",
+          "result_speaker": "柳如烟（盈盈拜谢）",
+          "result_portrait": "liu_ruyan",
+          "result_text": "红契燃尽，满船脂粉香里多了一缕焦墨气。柳如烟拭去眼角清泪，将绣阁暗匣机关口诀低声相告：「大恩不言谢。厉七把《断脉图谱·初卷残拓》锁在二楼绣阁密匣里，今夜画舫姐妹定助恩公破局。」\n【生死契已毁：血衣楼声望下降，青崖剑派赞许；殷九娘和厉七很快都会知道这件事】",
+          "flag": "ch1_contract_burned"
+        },
+        {
+          "text": "【威势逼问】冷声点出画舫实为血衣楼与盐帮接头窝点，迫其吐露二楼虚实",
+          "skill": "weishi",
+          "threshold": 6,
+          "requires_not_flag": "ch1_boat_lead",
+          "result_speaker": "柳如烟（神色微变）",
+          "result_portrait": "liu_ruyan",
+          "result_text": "柳如烟脸色一白，低声道：「二楼厉七手握《断脉图谱》残拓，正等南面九渡总闸房的严铁衣派人验货。楼内甲板堆着花雕酒坛，四周便是运河深水，恩公若动手切莫轻敌。」\n【获得线索：听月画舫二楼虚实与九渡水闸勾连】",
+          "flag": "ch1_boat_lead"
+        },
+        {
+          "text": "【拔剑掀桌】少装痴卖傻，今晚就把听月画舫的血衣楼暗桩一并清理",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "enc_win_yanyu_boat",
+          "result_speaker": "血刃厉七（自二楼跃下）",
+          "result_portrait": "liqi_assassin",
+          "result_text": "「好大的胆子，敢在听月画舫动兵刃！暗刺、伏弩手，封死栈桥，把这群青溪鼠辈全推进运河喂鱼！」\n【原地开战：听月画舫】",
+          "action": "start_yanyu_boat_battle"
+        },
+        {
+          "text": "【凭栏观雨】远眺烟雨画舫渡夜色",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "柳如烟（凭栏远眺）",
+          "result_portrait": "liu_ruyan",
+          "result_text": "「画舫灯火映满运河，这一夜雨幕之下，不知多少江湖人的命数都要改写。」",
+          "action": "show_cg_ch1_arrival"
+        },
+        {
+          "text": "暂且告辞，先去西街无影当行查探一番",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "柳如烟",
+          "result_portrait": "liu_ruyan",
+          "result_text": "「夜雨路滑，客官多加保重。」",
+          "action": "close"
+        }
+      ]
+    },
+    "hu_banxian_talk": {
+      "speaker": "胡半仙 · 无影当行掌柜",
+      "portrait_id": "hu_banxian",
+      "body": "无影当行高柜木栅后，干瘦精明的掌柜胡半仙拨着铜算盘，眯眼打量着你们：「哟，青溪来的新面孔？小店只认死当不问来路——兵刃、珍玩、暗器俱全。若是打听旁人典当的红契黑票，那可坏了行规。」",
+      "options": [
+        {
+          "text": "【见识拆穿 · 勒索分赃】点破其暗格压着徽州程氏洗银黑票，逼其交出封口银并暂保暗线",
+          "skill": "jianshi",
+          "threshold": 6,
+          "requires_not_flag": "ch1_pawn_resolved",
+          "result_speaker": "胡半仙（冷汗直流）",
+          "result_portrait": "hu_banxian",
+          "result_text": "胡半仙算盘珠子一滞，忙压低嗓子挤出笑脸：「客官好眼力。程大东家的黑票水太深，小的愿奉上 80 两雪花银与内堂暗格钥匙，只求您高抬贵手莫声张——程氏盐号必记您这个人情。」\n【程氏黑票私约达成：获得 80 两碎银与暗格钥匙，程氏声望 +20，青崖剑派 -15】",
+          "flag": "ch1_pawn_deal",
+          "action": "resolve_pawn_deal"
+        },
+        {
+          "text": "【见识拆穿 · 曝光毁票】当众戳穿无影当行替程氏洗白寒鸦脏银，公诸水街并递状提刑清流",
+          "skill": "jianshi",
+          "threshold": 6,
+          "requires_not_flag": "ch1_pawn_resolved",
+          "result_speaker": "胡半仙（面如土色）",
+          "result_portrait": "hu_banxian",
+          "result_text": "你甩出青溪渡查获的盐引印鉴逐笔对质，水街耳目顿时哗然。胡半仙脸色煞白，抛下暗格铜匙缩回内堂。青崖剑派耳目与提刑清流暗探俱已记下此桩铁证。\n【程氏黑票曝光：获得暗格铜匙，程氏声望 -25，青崖剑派 +15，提刑司 +10】",
+          "flag": "ch1_pawn_exposed",
+          "action": "resolve_pawn_exposed"
+        },
+        {
+          "text": "【机变套话】旁敲侧击打听无影当行暗格里血衣楼生死契与程氏黑票的藏匿处",
+          "skill": "jibian",
+          "threshold": 5,
+          "requires_not_flag": "ch1_pawn_lead",
+          "result_speaker": "胡半仙（语带敷衍却露马脚）",
+          "result_portrait": "hu_banxian",
+          "result_text": "胡半仙嘴上推说不知，眼神却下意识瞟向北侧内堂屏风后的铁箍暗格。你心下雪亮：殷九娘的《血衣楼卖身生死契》与《程氏黑银当票》正锁在后墙那只铁匣里。\n【获得线索：无影当行北侧暗格铁匣方位】",
+          "flag": "ch1_pawn_lead"
+        },
+        {
+          "text": "先在铺中看看货色，改日再谈",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "胡半仙",
+          "result_portrait": "hu_banxian",
+          "result_text": "「随意看，随意看，小店大门常开，莫碰后堂私匣便是。」",
+          "action": "close"
+        }
+      ]
+    },
+    "liqi_assassin_talk": {
+      "speaker": "血刃厉七 · 血衣楼暗堂执事",
+      "portrait_id": "liqi_assassin",
+      "body": "听月画舫二楼绣阁灯火昏红，血衣执事厉七倚栏擦拭一对染血短刃，冷笑道：「青溪渡的孤魂野鬼，居然真敢踏上听月画舫。沈家那半卷《断脉图谱》残拓就在我身后密匣里——有命上船，你可有命走下栈桥？」",
+      "options": [
+        {
+          "text": "【借柳如烟内应离间】当面点破盐帮与严铁衣借血衣楼当替死鬼，引爆船楼内讧后开战",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "ch1_liu_allied",
+          "requires_not_flag": "_enc_payoff_open_yanyu_boat",
+          "result_speaker": "血刃厉七（脸色骤沉）",
+          "result_portrait": "liqi_assassin",
+          "result_text": "柳如烟早已按约剪断外围警戒铜铃，你冷笑报出九渡总闸严铁衣过河拆桥的密令。画舫盐帮打手与血衣楼暗刺登时互生猜忌、阵脚大乱。\n【战前离间生效：画舫敌阵先手受损且架势下降，原地开战】",
+          "action": "start_yanyu_boat_battle_shaken"
+        },
+        {
+          "text": "【扬灰震慑】将焚毁的《血衣楼生死契》灰烬撒向绣阁，动摇厉七心神后强攻",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "ch1_contract_burned",
+          "requires_not_flag": "_enc_payoff_open_yanyu_boat",
+          "result_speaker": "血刃厉七（暴怒失态）",
+          "result_portrait": "liqi_assassin",
+          "result_text": "「你竟敢烧了楼主的生死契？」厉七杀心大炽却失了章法，手下暗刺一时惊疑不定，露出破绽。\n【战前震慑生效：画舫敌阵心神动摇架势受损，原地开战】",
+          "action": "start_yanyu_boat_battle_shaken"
+        },
+        {
+          "text": "【威势夺气】以寒鸦谷旧血与沈家断脉刀意相逼，先挫血衣执事锋芒再战",
+          "skill": "weishi",
+          "threshold": 7,
+          "requires_not_flag": "_enc_payoff_open_yanyu_boat",
+          "result_speaker": "血刃厉七（瞳孔微缩）",
+          "result_portrait": "liqi_assassin",
+          "result_text": "凛冽刀意压得绣阁烛火齐齐一晃。厉七冷哼一声后退半步，暗刺与伏弩手竟被气势所慑慢了半拍。\n【威势震慑生效：敌方全员开场架势 -15，原地开战】",
+          "action": "start_yanyu_boat_battle_shaken"
+        },
+        {
+          "text": "【正面掀桌】少废话，今夜便用你的血祭奠寒鸦谷亡魂",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "血刃厉七",
+          "result_portrait": "liqi_assassin",
+          "result_text": "「来得好！画舫甲板四面皆水，看你们怎么活着跨过运河！」\n【原地开战：听月画舫】",
+          "action": "start_yanyu_boat_battle"
+        },
+        {
+          "text": "暂退画舫一楼，布好阵势再战",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你冷冷瞥了一眼绣阁北侧那只密匣，缓步退向木梯。",
+          "action": "close"
+        }
+      ]
+    },
+    "yan_tieyi_talk": {
+      "speaker": "严铁衣 · 提刑司水闸暗探",
+      "portrait_id": "yan_tieyi",
+      "body": "九渡总闸房内齿轮轰鸣、水汽阴寒，严铁衣按刀站在绞盘前：「奉金陵提刑司严大人钧令，九渡南闸今夜锁江查船，闲杂江湖人等一律止步！沈倦，你真要与朝廷刀兵相见？」",
+      "options": [
+        {
+          "text": "【乘洪施压】九渡总闸既已泄洪冲乱闸房布防，趁其立足未稳强攻夺闸",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "ch1_watergate_flooded",
+          "requires_not_flag": "_enc_payoff_open_yanyu_watergate",
+          "result_speaker": "严铁衣（踉跄稳身）",
+          "result_portrait": "yan_tieyi",
+          "result_text": "奔涌河水灌满闸房石渠，水闸铁卫与毒师全身湿透、阵型溃散，严铁衣怒喝拔刀却难掩狼狈。\n【泄洪奇袭生效：闸房敌阵先手破势并挂湿身，原地开战】",
+          "action": "start_yanyu_watergate_battle_shaken"
+        },
+        {
+          "text": "【手谕质问】亮出《提刑司绝密手谕》拆穿严九龄灭口盐帮弃子的勾当，动摇守军后开战",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "has_spy_edict",
+          "requires_not_flag": "_enc_payoff_open_yanyu_watergate",
+          "result_speaker": "严铁衣（神色骤变）",
+          "result_portrait": "yan_tieyi",
+          "result_text": "旁边盐帮铁卫与毒师听见「灭口弃子」四字顿生惊疑，连手中兵刃都迟疑了三分。严铁衣暗骂一声，只得硬着头皮迎战。\n【攻心生效：闸房守军心神动摇架势受损，原地开战】",
+          "action": "start_yanyu_watergate_battle_shaken"
+        },
+        {
+          "text": "【机变密谈】亮出徽州暗账与清流千户萧临川名号，与严铁衣达成互不阻道的放行密约",
+          "skill": "jibian",
+          "threshold": 7,
+          "requires_not_flag": "ch1_yan_truce",
+          "result_speaker": "严铁衣（沉吟收刀）",
+          "result_portrait": "yan_tieyi",
+          "result_text": "严铁衣盯着你片刻，缓缓将重刀归鞘：「朝堂水浑，严某不过奉差办事，犯不着替盐帮拼死。今夜南闸为你留半个时辰空档，北出沧州之后，咱俩各走各的阳关道。」\n【九渡水闸放行密约达成：提刑司声望 +15，青崖剑派 -10，航道已通】",
+          "flag": "ch1_yan_truce"
+        },
+        {
+          "text": "【正面强攻】勾结盐枭封锁运河还敢妄称朝廷法度，今日便拆了你这九渡铁闸",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "严铁衣",
+          "result_portrait": "yan_tieyi",
+          "result_text": "「抗命逆贼，就地格杀！铁卫、毒师，结阵迎敌！」\n【原地开战：九渡总闸房】",
+          "action": "start_yanyu_watergate_battle"
+        },
+        {
+          "text": "暂退闸房之外，先查探墨家机括水闸",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你默记下总闸铁轮与东侧铁柜的位置，转身退向铁桥。",
+          "action": "close"
+        }
+      ]
+    },
+    "watergate_mechanism_talk": {
+      "speaker": "九渡总闸 · 墨家齿轮机括",
+      "portrait_id": "shenjuan",
+      "body": "总闸房石渠畔矗立着三丈高的前朝墨家精铁齿轮绞盘，沉重铁闸死死锁住了北出沧州的主航道。只要拨对八门生克齿序或插入机括铜钥，便可瞬间泄洪冲溃闸房敌阵并打通航道。",
+      "options": [
+        {
+          "text": "【按图启闸】依照《墨家九渡水闸机关图》拨转生门齿栓，启动泄洪并开启航道",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "has_mohist_sluice_map",
+          "requires_not_flag": "ch1_watergate_flooded",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "齿轮咬合，沉重铁闸寸寸升起，运河水挟着轰鸣灌入南渠，打通了北上沧州的航道，也令闸房守军浑身湿透、阵脚大乱。\n【九渡总闸泄洪开启：墨影机巧坊 +20，九幽盐帮 -15，水闸遭遇战获先手破势】",
+          "flag": "ch1_watergate_flooded",
+          "action": "trigger_watergate_flood"
+        },
+        {
+          "text": "【铜钥开闸】插入《九渡水闸机括铜钥》拧脱总锁，强启铁闸泄洪",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "has_watergate_key",
+          "requires_not_flag": "ch1_watergate_flooded",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "咔哒一声重锁弹开，铁链急转，九渡铁闸拔水而起，白浪倒卷闸房，航道畅通无阻。\n【九渡总闸泄洪开启：墨影机巧坊 +20，九幽盐帮 -15】",
+          "flag": "ch1_watergate_flooded",
+          "action": "trigger_watergate_flood"
+        },
+        {
+          "text": "【见识破阵】凭对墨家八门生克机关的造诣，徒手逆推主轮齿序泄洪",
+          "skill": "jianshi",
+          "threshold": 6,
+          "requires_not_flag": "ch1_watergate_flooded",
+          "result_speaker": "沈倦（洞悉机括）",
+          "result_portrait": "shenjuan",
+          "result_text": "「离火克金、坎水归槽——」你连扣三道隐蔽铜销，前朝墨家绞盘应声自转，铁闸破水升起，惊涛涌入闸房。\n【九渡总闸泄洪开启：墨影机巧坊 +20，九幽盐帮 -15】",
+          "flag": "ch1_watergate_flooded",
+          "action": "trigger_watergate_flood"
+        },
+        {
+          "text": "【巧手拨栓】以细钢丝探入齿轮暗槽强行挑开铁掣，放水破阵",
+          "skill": "qiaoshou",
+          "threshold": 6,
+          "requires_not_flag": "ch1_watergate_flooded",
+          "result_speaker": "沈倦（妙手启闸）",
+          "result_portrait": "shenjuan",
+          "result_text": "细钢丝在油泥齿缝中轻抖两下，卡死的铁掣应声弹脱。巨型水闸缓缓升起，运河洪流冲散了闸房布防。\n【九渡总闸泄洪开启：墨影机巧坊 +20，九幽盐帮 -15】",
+          "flag": "ch1_watergate_flooded",
+          "action": "trigger_watergate_flood"
+        },
+        {
+          "text": "暂不动手，先观察闸房动静",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你记下齿轮方位，暂且按兵不动。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch1_solo_boat_altar": {
+      "speaker": "听月画舫二楼 · 血衣暗案",
+      "portrait_id": "shenjuan",
+      "body": "听月画舫楼上已是人去楼空，香案上残烛摇曳，留有血衣楼执事厉七焚烧未尽的密报炭灰与一道指向北侧绣阁密匣的朱砂暗记。",
+      "options": [
+        {
+          "text": "【独狼检证】勘验暗案残灰与暗匣印记，坐实血衣楼与徽州程氏勾结铁证",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "ch1_duanmai_found",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你以验尸薄刃挑开暗案夹层，拼出残存的《断脉图谱》暗印与血衣楼接驳暗号。人都死了，账还在。\n【线索：北侧绣阁密匣 · 厉七遗物】",
+          "flag": "ch1_duanmai_found"
+        },
+        {
+          "text": "【烟雨画卷】俯瞰雨夜运河与红灯画舫",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "细雨笼罩沧州运河，你收刀远眺九渡深处。",
+          "action": "show_cg_ch1_arrival"
+        },
+        {
+          "text": "离开暗案",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你转身下楼。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch1_solo_watergate_lever": {
+      "speaker": "九渡总闸 · 手动泄洪总扳手",
+      "portrait_id": "shenjuan",
+      "body": "严铁衣与闸房守军既已不在阻道，总闸石柱旁那根沉重的玄铁泄洪扳手已无人看守。只要奋力拉下扳手，便可亲自升起九渡铁闸、放通北上沧州的航道。",
+      "options": [
+        {
+          "text": "【独狼开闸】拉下九渡总闸泄洪扳手，开启沧州运河航道",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "ch1_watergate_flooded",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "铁链哗啦作响，沉重水闸缓缓离水升起，浊浪翻涌而出，九渡运河航道就此贯通。\n【九渡总闸已启：烟雨画舫渡水路打通】",
+          "flag": "ch1_watergate_flooded",
+          "action": "trigger_watergate_flood"
+        },
+        {
+          "text": "暂且离开",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你松开铁柄，转身巡视水闸。",
+          "action": "close"
+        }
+      ]
+    }
+  }
+}

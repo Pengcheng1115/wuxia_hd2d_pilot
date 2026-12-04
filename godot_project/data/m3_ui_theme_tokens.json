@@ -1,0 +1,63 @@
+{
+  "schema_version": "wuxia_m3_ui_tokens_v2",
+  "project_title_zh": "青溪寒刃",
+  "fonts": {
+    "brush_title": "res://assets/fonts/MaShanZheng-Regular.ttf",
+    "ui_medium": "res://assets/fonts/LXGWWenKaiGB-Medium.ttf",
+    "ui_regular": "res://assets/fonts/LXGWWenKaiGB-Regular.ttf",
+    "num_bold": "res://assets/fonts/Bitter-Bold.ttf"
+  },
+  "design_A": {
+    "id": "design_A",
+    "name_zh": "徽墨宣金战卷",
+    "subtitle_zh": "徽墨沉漆、宣纸余韵、古铜鎏金与朱砂篆印",
+    "style_summary_zh": "温润古龙武侠卷轴感：焦墨双细线金框、朱砂印章行动卡、青玉气力珠与手绘武学招式图标",
+    "colors": {
+      "panel_bg": "#151311E8",
+      "panel_elev": "#201C18F0",
+      "xuan_strip": "#EFE4CD",
+      "ink_on_xuan": "#1D1915",
+      "ink_primary": "#F4E9D2",
+      "ink_secondary": "#C5B89E",
+      "ink_muted": "#8E816C",
+      "border_outer": "#B9934E",
+      "border_inner": "#5A4728",
+      "seal_crimson": "#A83327",
+      "seal_crimson_hi": "#D44D3D",
+      "jade_ap": "#4BB496",
+      "jade_ap_hi": "#8DE3C8",
+      "qi_cyan": "#3B89A8",
+      "hp_ally": "#3D9A6B",
+      "hp_enemy": "#B93A32",
+      "poise_gold": "#E6B94D",
+      "poise_break": "#F26538"
+    }
+  },
+  "design_B": {
+    "id": "design_B",
+    "name_zh": "青溪寒刃玉珏",
+    "subtitle_zh": "墨青磨砂琉璃、冷铁切角细框与冰裂青瓷",
+    "style_summary_zh": "凌厉清透江湖剑意：低屏占墨青琉璃切角面板、冷铁青细边与香槟冷金点缀、横向玉牌战技栏",
+    "colors": {
+      "panel_bg": "#0D171CE0",
+      "panel_elev": "#14242CE8",
+      "xuan_strip": "#D9E8E4",
+      "ink_on_xuan": "#0E1A1E",
+      "ink_primary": "#EDF4F3",
+      "ink_secondary": "#A7C1C0",
+      "ink_muted": "#6B8789",
+      "border_outer": "#6EA8A3",
+      "border_inner": "#274549",
+      "accent_champagne": "#D9C18A",
+      "seal_crimson": "#B43D38",
+      "seal_crimson_hi": "#E05B52",
+      "jade_ap": "#42CFA8",
+      "jade_ap_hi": "#9DF5DD",
+      "qi_cyan": "#47B5DB",
+      "hp_ally": "#39C48E",
+      "hp_enemy": "#D14942",
+      "poise_gold": "#F0D37B",
+      "poise_break": "#FF7648"
+    }
+  }
+}

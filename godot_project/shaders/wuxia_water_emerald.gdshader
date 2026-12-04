@@ -1,0 +1,389 @@
+shader_type spatial;
+render_mode blend_mix, depth_draw_always, cull_back, specular_schlick_ggx;
+
+// Upgraded Jiangnan Qingxi Emerald Canal Water Shader (Daytime Translucent Jade + Nighttime Shimmering Reflections)
+// - Dual-layer low + high frequency cross-flowing FBM wave ripples with bold 2.8 normal gradient
+//   so bridgehead lanterns, moonlight & combat fire seas dance across the water via real PBR Schlick-GGX!
+// - 3-stop emerald depth absorption + clear shallow riverbed-pebble refraction + natural bank/pier contact foam
+// - u_dusk_blend + Fresnel sky/moon reflection + animated riverside/bridge warm lantern water shimmer
+
+uniform sampler2D depth_tex : hint_depth_texture, filter_linear;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
+
+uniform vec3 shallow_col : source_color = vec3(0.11, 0.28, 0.24);
+uniform vec3 mid_col : source_color = vec3(0.042, 0.15, 0.165);
+uniform vec3 deep_col : source_color = vec3(0.018, 0.068, 0.095);
+uniform vec3 foam_col : source_color = vec3(0.82, 0.90, 0.88);
+uniform vec3 glint_col : source_color = vec3(1.00, 0.90, 0.66);
+uniform float flow_speed = 0.42;
+uniform float foam_depth = 0.34;
+uniform float u_dusk_blend : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 sun_dir_world = vec3(0.62, -0.34, -0.71);
+uniform vec3 moon_dir_world = vec3(-0.55, -0.58, 0.60);
+// Parameterized canal geometry (defaults keep Chunk(0,0) Qingxi Canal 100% identical!)
+uniform float canal_center_x = 0.0;
+uniform float canal_center_z = 0.0;
+uniform float canal_half_width = 7.5;
+uniform float canal_axis_x = 0.0;      // 0.0 = N-S canal (banks on X), 1.0 = E-W sluice (banks on Z)
+uniform float sluice_indoor = 0.0;     // 1.0 = indoor recessed Mohist sluice trough
+uniform float flower_boat_refl = 0.0;  // 1.0 = Yanyu Grand Canal with Tingyue Flower Boat reflections
+uniform int water_style_mode = 2;      // Default 2 = Option B (水墨青澜 · 经典 HD-2D 横波叠浪); 0=legacy comparison only
+
+vec2 hash22(vec2 p) {
+	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+	return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+}
+
+float gnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+	float a = dot(hash22(i + vec2(0.0, 0.0)), f - vec2(0.0, 0.0));
+	float b = dot(hash22(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0));
+	float c = dot(hash22(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0));
+	float d = dot(hash22(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0));
+	return 0.5 + 0.5 * mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float water_fbm_low(vec2 p) {
+	mat2 rot = mat2(vec2(0.80, -0.60), vec2(0.60, 0.80));
+	float v = 0.62 * gnoise(p);
+	p = rot * p * 2.02 + vec2(3.7, 1.9);
+	v += 0.38 * gnoise(p);
+	return v;
+}
+
+float sample_wave_height(vec2 xz, float t) {
+	vec2 uv_lo = xz * vec2(0.42, 0.26) + vec2(t * 0.14, -t * 0.68);
+	vec2 uv_mid = xz * vec2(0.95, 0.68) + vec2(-t * 0.26, -t * 0.44);
+	vec2 uv_hi = xz * vec2(2.65, 2.20) + vec2(t * 0.42, -t * 0.96);
+	return water_fbm_low(uv_lo) * 0.42 + water_fbm_low(uv_mid) * 0.36 + gnoise(uv_hi) * 0.22;
+}
+
+void fragment() {
+	vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float t = TIME * flow_speed;
+	float dusk = clamp(u_dusk_blend, 0.0, 1.0);
+
+	// ── STAGE 2 NEW WATER OPTIONS (water_style_mode 1 & 2): ZERO daytime sunset noise! ──
+	if (water_style_mode >= 1) {
+		// Reconstruct true vertical water depth from DEPTH_TEXTURE
+		float raw_d2 = texture(depth_tex, SCREEN_UV).r;
+		float wdepth2 = 2.4;
+		if (raw_d2 > 0.00001) {
+			vec3 ndc2 = vec3(SCREEN_UV * 2.0 - 1.0, raw_d2);
+			vec4 vb2 = INV_PROJECTION_MATRIX * vec4(ndc2, 1.0);
+			vb2.xyz /= max(abs(vb2.w), 0.0001) * sign(vb2.w);
+			vec3 wb2 = (INV_VIEW_MATRIX * vec4(vb2.xyz, 1.0)).xyz;
+			wdepth2 = clamp(wp.y - wb2.y, 0.0, 6.0);
+		}
+		float is_sluice2 = clamp(sluice_indoor, 0.0, 1.0);
+		float is_yanyu2 = clamp(flower_boat_refl, 0.0, 1.0);
+		float is_qingxi2 = (1.0 - is_yanyu2) * (1.0 - is_sluice2);
+		float eff_d2 = mix(wdepth2, max(wdepth2 + 1.85, 2.05), is_sluice2);
+
+		float bank_d2 = mix(abs(wp.x - canal_center_x), abs(wp.z - canal_center_z), clamp(canal_axis_x, 0.0, 1.0));
+		float along_z2 = mix(wp.z - canal_center_z, wp.x - canal_center_x, clamp(canal_axis_x, 0.0, 1.0));
+		float chw2 = max(canal_half_width, 0.5);
+		float bnorm2 = clamp(bank_d2 / chw2, 0.0, 1.25);
+
+		// Low-frequency pixel-grid quantized coordinates for stylized HD-2D ripples
+		float ppu_w = (water_style_mode == 1) ? 10.5 : 11.5;
+		vec2 q_xz = floor(wp.xz * ppu_w) / ppu_w;
+		float h_lo = 0.0;
+		float h_x = 0.0;
+		float h_z = 0.0;
+		float crest_stroke = 0.0;
+		float trough_dark = 0.0;
+
+		if (water_style_mode == 1) {
+			// Option A: 清溪碧玉 — distinct low-frequency pixel-grid cellular ripples (never flat frosted glass!)
+			vec2 p1 = q_xz * vec2(0.46, 0.34) + vec2(t * 0.10, -t * 0.44);
+			vec2 p2 = q_xz * vec2(0.92, 0.72) + vec2(-t * 0.16, -t * 0.30);
+			h_lo = water_fbm_low(p1) * 0.56 + water_fbm_low(p2) * 0.44;
+			float e1 = 0.18;
+			h_x = water_fbm_low(p1 + vec2(e1 * 0.46, 0.0)) * 0.56 + water_fbm_low(p2 + vec2(e1 * 0.92, 0.0)) * 0.44;
+			h_z = water_fbm_low(p1 + vec2(0.0, e1 * 0.34)) * 0.56 + water_fbm_low(p2 + vec2(0.0, e1 * 0.72)) * 0.44;
+			float band = floor(h_lo * 5.0) / 5.0;
+			crest_stroke = clamp(smoothstep(0.55, 0.74, h_lo) * 0.85 + step(0.66, band) * 0.25, 0.0, 1.0);
+			trough_dark = smoothstep(0.48, 0.24, h_lo);
+		} else {
+			// Option B: 水墨青澜 — anisotropic horizontal stepped pixel-wave strokes (HD-2D classic)
+			vec2 q_str = vec2(floor(wp.x * 6.8) / 6.8, floor(wp.z * 13.0) / 13.0);
+			vec2 ps1 = q_str * vec2(0.30, 0.72) + vec2(0.0, -t * 0.48);
+			vec2 ps2 = q_str * vec2(0.58, 1.25) + vec2(t * 0.08, -t * 0.32);
+			float w1 = gnoise(ps1);
+			float w2 = gnoise(ps2);
+			h_lo = w1 * 0.56 + w2 * 0.44;
+			float e2 = 0.18;
+			h_x = gnoise(ps1 + vec2(e2 * 0.30, 0.0)) * 0.56 + gnoise(ps2 + vec2(e2 * 0.58, 0.0)) * 0.44;
+			h_z = gnoise(ps1 + vec2(0.0, e2 * 0.72)) * 0.56 + gnoise(ps2 + vec2(0.0, e2 * 1.25)) * 0.44;
+			float h_step = floor(h_lo * 5.0) / 5.0;
+			float row_line = smoothstep(0.60, 0.72, w2) * smoothstep(0.44, 0.64, w1);
+			crest_stroke = clamp(row_line * 0.96 + step(0.68, h_step) * 0.26, 0.0, 1.0);
+			trough_dark = smoothstep(0.46, 0.22, h_lo);
+		}
+
+		vec2 sl2 = vec2(h_lo - h_x, h_lo - h_z);
+		// True DEPTH_TEXTURE + canal-center depth gradient (shallow emerald bank -> rich deep ink-teal center; strictly darker than sunlit stone!)
+		float center_deep_boost = (1.0 - smoothstep(0.18, 0.92, bnorm2)) * 1.35 * (1.0 - is_sluice2);
+		float depth_grad = eff_d2 + center_deep_boost;
+
+		vec3 day_sh = (water_style_mode == 1) ? vec3(0.15, 0.33, 0.30) : vec3(0.13, 0.31, 0.32);
+		vec3 day_md = (water_style_mode == 1) ? vec3(0.055, 0.175, 0.195) : vec3(0.040, 0.145, 0.180);
+		vec3 day_dp = (water_style_mode == 1) ? vec3(0.022, 0.082, 0.118) : vec3(0.015, 0.062, 0.105);
+
+		vec3 ngt_sh = vec3(0.055, 0.130, 0.180);
+		vec3 ngt_md = vec3(0.026, 0.072, 0.118);
+		vec3 ngt_dp = vec3(0.012, 0.038, 0.072);
+
+		vec3 sh_c2 = mix(day_sh, ngt_sh, dusk);
+		vec3 md_c2 = mix(day_md, ngt_md, dusk);
+		vec3 dp_c2 = mix(day_dp, ngt_dp, dusk);
+
+		vec3 wcol2 = mix(sh_c2, md_c2, smoothstep(0.12, 0.95, depth_grad));
+		wcol2 = mix(wcol2, dp_c2, smoothstep(0.90, 2.55, depth_grad));
+
+		// Subtle clean shallow bank refraction ONLY in genuinely shallow edges (zero muddy seabed bleed under Yanyu Flower Boat!)
+		float boat_mask_suppress = 1.0;
+		if (is_yanyu2 > 0.01) {
+			float fb_z_sup = abs(along_z2);
+			boat_mask_suppress = mix(1.0, 0.08, smoothstep(26.0, 15.0, fb_z_sup));
+		}
+		float trans2 = exp(-depth_grad * 2.55) * (1.0 - is_sluice2 * 0.90) * boat_mask_suppress;
+		vec2 tiny_refr = clamp(SCREEN_UV + sl2 * 0.006 * smoothstep(0.0, 0.50, eff_d2), vec2(0.002), vec2(0.998));
+		vec3 bed2 = texture(screen_tex, tiny_refr).rgb;
+		float bed_l = dot(bed2, vec3(0.299, 0.587, 0.114));
+		vec3 bed_clean = mix(vec3(bed_l) * vec3(0.62, 0.80, 0.78), sh_c2 * 1.15, 0.55);
+		vec3 col2 = mix(wcol2, bed_clean, clamp(trans2 * 0.34, 0.0, 0.34));
+
+		// Crisp stylized pixel wave crests & dark current troughs (gives vivid living water texture!)
+		vec3 wave_hi_c = mix(vec3(0.28, 0.47, 0.48), vec3(0.14, 0.27, 0.40), dusk);
+		col2 = mix(col2, wave_hi_c, crest_stroke * mix(0.42, 0.50, float(water_style_mode == 2)));
+		col2 *= mix(1.0, 0.74, trough_dark * (1.0 - dusk * 0.30));
+
+		if (is_sluice2 > 0.01) {
+			float sl_ao = mix(1.0, 0.28, smoothstep(0.48, 0.96, bnorm2));
+			col2 *= mix(1.0, sl_ao, is_sluice2);
+		}
+
+		// Organic broken pixel-styled shoreline, pier & boat-hull foam (NO rigid straight 1px outline!)
+		float f_noise2 = gnoise(q_xz * vec2(1.45, 1.30) + vec2(0.0, -t * 0.44));
+		float f_macro = gnoise(q_xz * vec2(0.42, 0.38) + vec2(4.3, -t * 0.22));
+		float foam_break = smoothstep(0.36, 0.74, f_noise2 * 0.58 + f_macro * 0.42);
+		float depth_foam2 = (1.0 - smoothstep(0.04, 0.52, eff_d2 + (f_noise2 - 0.5) * 0.26)) * (1.0 - is_sluice2 * 0.72) * boat_mask_suppress;
+		float edge_w2 = max(0.55, chw2 * 0.085);
+		float bank_foam2 = smoothstep(chw2 - edge_w2, chw2 - 0.05, bank_d2 + (f_macro - 0.5) * 0.65) * 0.82;
+		float boat_foam2 = 0.0;
+		float night_boat_glow_w = 0.0;
+
+		if (is_yanyu2 > 0.01) {
+			float fb_x2 = abs(wp.x - canal_center_x);
+			float fb_z2 = abs(along_z2);
+			float tap2 = clamp((fb_z2 - 11.2) / 8.0, 0.0, 1.0);
+			float hhw2 = (fb_z2 <= 19.4) ? (7.25 * pow(max(1.0 - tap2, 0.0), 0.74)) : 0.0;
+			float hgap2 = max(fb_x2 - hhw2, max(fb_z2 - 19.0, 0.0));
+			// Crisp dark hull contact shadow on deep canal water
+			float hull_ao2 = smoothstep(0.0, 2.8, hgap2);
+			col2 *= mix(0.52, 1.0, mix(1.0, hull_ao2, smoothstep(22.0, 15.0, fb_z2)));
+			// Broken pixel waterline collar hugging boat hull
+			float hring2 = (1.0 - smoothstep(0.05, 0.82, hgap2 + (f_noise2 - 0.5) * 0.32)) * smoothstep(20.5, 16.5, fb_z2);
+			boat_foam2 = hring2 * smoothstep(0.30, 0.72, f_noise2) * 0.92 * is_yanyu2;
+			// Localized boat lantern reflection zone (tightly hugs illuminated boat hull at night only — ZERO wide orange sunset wash!)
+			night_boat_glow_w = exp(-pow(max(hgap2 - 0.1, 0.0) / 1.9, 1.8)) * smoothstep(20.5, 15.0, fb_z2) * is_yanyu2;
+		}
+
+		float foam_raw = max(max(depth_foam2 * 0.85, bank_foam2), boat_foam2);
+		float foam_m2 = smoothstep(0.34, 0.68, foam_raw * foam_break);
+		vec3 foam_c2 = mix(vec3(0.84, 0.90, 0.90), vec3(0.50, 0.62, 0.72), dusk * 0.58);
+		col2 = mix(col2, foam_c2, foam_m2 * 0.54);
+
+		// Clean stylized ripple normal (expressive facets without noisy muddy blobs)
+		float n_amp = (water_style_mode == 1) ? 2.6 : 2.9;
+		vec3 wn2 = normalize(vec3(sl2.x * n_amp, 1.0, sl2.y * n_amp));
+		vec3 vn2 = normalize((VIEW_MATRIX * vec4(wn2, 0.0)).xyz);
+		NORMAL = vn2;
+
+		// Restrained True Day/Night Sky Fresnel Reflection (Day = crisp Jiangnan sky-celadon; Night = cool moonlit indigo!)
+		float ndv2 = clamp(dot(vn2, normalize(VIEW)), 0.0, 1.0);
+		float fres2 = pow(1.0 - ndv2, 3.2);
+		vec3 sky_day2 = mix(vec3(0.44, 0.56, 0.59), vec3(0.08, 0.16, 0.18), is_sluice2);
+		vec3 sky_ngt2 = mix(vec3(0.16, 0.28, 0.44), vec3(0.05, 0.10, 0.15), is_sluice2);
+		vec3 refl_sky2 = mix(sky_day2, sky_ngt2, dusk);
+		col2 = mix(col2, refl_sky2, clamp(fres2 * mix(0.28, 0.46, dusk) * mix(1.0, 0.25, is_sluice2), 0.0, 0.48));
+
+		// Crisp day/night directional sun/moon glint on wave crests (Day = cool silver-white; Night = cool moonlight silver-blue!)
+		vec3 ldir2 = normalize(mix(sun_dir_world, moon_dir_world, dusk));
+		vec3 vw2 = normalize(CAMERA_POSITION_WORLD - wp);
+		vec3 hw2 = normalize(-ldir2 + vw2);
+		float sp_w2 = pow(max(dot(wn2, hw2), 0.0), 42.0);
+		float spk2 = smoothstep(0.20, 0.68, sp_w2) * (0.40 + 0.60 * crest_stroke) * mix(1.0, 0.25, is_sluice2);
+		vec3 glint2 = mix(vec3(0.88, 0.94, 0.94), vec3(0.62, 0.78, 0.98), dusk);
+
+		// Night-ONLY crisp narrow pixel-crest lantern shimmer right next to banks & boat windows (NO smudgy sunset noise!)
+		float night_gate = smoothstep(0.25, 0.85, dusk);
+		float bank_l = smoothstep(chw2 * 0.74, chw2 * 0.99, bank_d2) * (1.0 - is_sluice2);
+		float crest_sharp = pow(crest_stroke, 1.65);
+		vec3 night_lantern_emit = vec3(0.96, 0.66, 0.28) * night_gate * (bank_l * 0.24 + night_boat_glow_w * 0.42) * crest_sharp;
+		vec3 night_boat_red = vec3(0.68, 0.20, 0.14) * night_gate * night_boat_glow_w * 0.14 * crest_sharp;
+		vec3 body_sheen2 = mix(vec3(0.0), vec3(0.032, 0.072, 0.122), night_gate) * (0.35 + 0.65 * fres2) * mix(1.0, 0.35, is_sluice2);
+
+		ALBEDO = col2;
+		ROUGHNESS = mix(0.15, 0.50, foam_m2);
+		METALLIC = 0.02;
+		SPECULAR = 0.54;
+		EMISSION = glint2 * (spk2 * mix(0.22, 0.52, dusk)) + night_lantern_emit + night_boat_red + body_sheen2;
+	} else {
+		float h = sample_wave_height(wp.xz, t);
+	float eps = 0.11;
+	float hx = sample_wave_height(wp.xz + vec2(eps, 0.0), t);
+	float hz = sample_wave_height(wp.xz + vec2(0.0, eps), t);
+	vec2 slope = vec2(h - hx, h - hz);
+
+	// Reconstruct true vertical water depth safely from opaque depth buffer
+	float raw_d = texture(depth_tex, SCREEN_UV).r;
+	float wdepth = 2.4;
+	if (raw_d > 0.00001) {
+		vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, raw_d);
+		vec4 view_bed = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
+		view_bed.xyz /= max(abs(view_bed.w), 0.0001) * sign(view_bed.w);
+		vec3 world_bed = (INV_VIEW_MATRIX * vec4(view_bed.xyz, 1.0)).xyz;
+		wdepth = clamp(wp.y - world_bed.y, 0.0, 6.0);
+	}
+	float is_sluice = clamp(sluice_indoor, 0.0, 1.0);
+	float is_yanyu = clamp(flower_boat_refl, 0.0, 1.0);
+	// Indoor stone sluice trough sits directly over floor slab -> add virtual deep-trough depth so it reads as deep moody canal water, never flat pastel cyan!
+	float eff_depth = mix(wdepth, max(wdepth + 1.85, 2.05), is_sluice);
+
+	// Local canal coordinates (supports N-S canals at any X AND E-W sluice channels!)
+	float bank_dist = mix(abs(wp.x - canal_center_x), abs(wp.z - canal_center_z), clamp(canal_axis_x, 0.0, 1.0));
+	float along_z = mix(wp.z - canal_center_z, wp.x - canal_center_x, clamp(canal_axis_x, 0.0, 1.0));
+	float canal_hw = max(canal_half_width, 0.5);
+	float bank_norm = clamp(bank_dist / canal_hw, 0.0, 1.25);
+
+	// 3-stop Jiangnan emerald absorption (deeper ink-jade at dusk)
+	vec3 sh_c = mix(shallow_col, shallow_col * vec3(0.58, 0.72, 0.86), dusk);
+	vec3 md_c = mix(mid_col, mid_col * vec3(0.55, 0.70, 0.90), dusk);
+	vec3 dp_c = mix(deep_col, deep_col * vec3(0.65, 0.80, 1.10), dusk);
+	vec3 wcol = mix(sh_c, md_c, smoothstep(0.10, 0.95, eff_depth));
+	wcol = mix(wcol, dp_c, smoothstep(0.90, 2.50, eff_depth));
+
+	// Organic pebble-bed refraction in shallow outdoor water (attenuated in deep indoor sluice)
+	vec2 refr_uv = clamp(SCREEN_UV + slope * 0.045 * smoothstep(0.0, 0.90, eff_depth), vec2(0.002), vec2(0.998));
+	vec3 bed_col = texture(screen_tex, refr_uv).rgb;
+	float trans = exp(-eff_depth * 0.95) * (1.0 - is_sluice * 0.82);
+	vec3 bed_tint = mix(vec3(0.52, 0.78, 0.74), vec3(0.92, 0.97, 0.95), trans);
+	vec3 col = mix(wcol, bed_col * bed_tint, clamp(trans * 0.76, 0.0, 0.76));
+
+	// Subtle flowing silk-ink current ribbons + fine dark-emerald wave troughs
+	float ribbon = smoothstep(0.50, 0.78, h) * smoothstep(0.08, 0.60, eff_depth);
+	float trough = smoothstep(0.48, 0.24, h);
+	vec3 rib_col = mix(vec3(0.24, 0.46, 0.40), vec3(0.11, 0.23, 0.33), dusk);
+	rib_col = mix(rib_col, vec3(0.08, 0.22, 0.22), is_sluice);
+	col = mix(col, rib_col, ribbon * mix(0.34, 0.28, is_sluice));
+	col *= mix(1.0, 0.74, trough * (1.0 - dusk * 0.35));
+
+	// Indoor recessed stone sluice wall-edge shadow & ambient occlusion (gives dramatic depth to Watergate channel!)
+	if (is_sluice > 0.01) {
+		float sluice_edge_ao = mix(1.0, 0.24, smoothstep(0.46, 0.96, bank_norm));
+		float sluice_center_depth = mix(0.68, 0.96, smoothstep(0.0, 0.55, bank_norm));
+		col *= mix(1.0, sluice_edge_ao * sluice_center_depth, is_sluice);
+	}
+
+	// Soft feathered shoreline, shoal & bridge-pier contact foam (parameterized to canal_half_width!)
+	float foam_noise = gnoise(wp.xz * vec2(1.4, 1.2) + vec2(0.0, -t * 0.55));
+	float is_qingxi = (1.0 - is_yanyu) * (1.0 - is_sluice);
+	float bridge_pier_soft = mix(1.0, mix(0.30, 1.0, smoothstep(1.2, 4.4, abs(along_z))), is_qingxi);
+	float depth_shore = (1.0 - smoothstep(0.03, foam_depth + 0.18, eff_depth + (h - 0.5) * 0.20)) * bridge_pier_soft * (1.0 - is_sluice * 0.75);
+	float edge_band = max(0.32, canal_hw * 0.06);
+	float bank_edge = smoothstep(canal_hw - edge_band, canal_hw, bank_dist + (foam_noise - 0.5) * min(0.52, canal_hw * 0.22)) * mix(0.44, 0.28, is_sluice) * bridge_pier_soft;
+
+	// Tingyue Flower Boat curved hull contact shadow, gentle waterline ripple collar & crimson/lantern reflections!
+	float boat_foam = 0.0;
+	vec3 boat_refl_albedo = vec3(0.0);
+	vec3 boat_refl_emit = vec3(0.0);
+	if (is_yanyu > 0.01) {
+		float fb_x = abs(wp.x - canal_center_x);
+		float fb_z = abs(along_z);
+		float taper_t = clamp((fb_z - 11.2) / 8.0, 0.0, 1.0);
+		float hull_hw = (fb_z <= 19.4) ? (7.25 * pow(max(1.0 - taper_t, 0.0), 0.74)) : 0.0;
+		float hull_gap = max(fb_x - hull_hw, max(fb_z - 19.0, 0.0));
+
+		// Grounded dark hull reflection shadow hugging the curved hull waterline
+		float hull_ao = smoothstep(0.0, 2.8, hull_gap);
+		col *= mix(0.46, 1.0, mix(1.0, hull_ao, smoothstep(21.5, 15.0, fb_z)));
+
+		// Delicate broken waterline ripple foam right along curved hull edge
+		float hull_ring = (1.0 - smoothstep(0.04, 0.78, hull_gap + (foam_noise - 0.5) * 0.28)) * smoothstep(20.2, 16.5, fb_z);
+		boat_foam = hull_ring * smoothstep(0.38, 0.76, foam_noise) * 0.65 * is_yanyu;
+
+		// Vivid wave-broken crimson lacquer column + warm golden palace-lantern & window reflections on open canal water!
+		float refl_env = exp(-pow(max(hull_gap - 0.15, 0.0) / 4.8, 1.35)) * smoothstep(23.0, 14.5, fb_z);
+		float wave_break = clamp(0.34 + slope.x * 3.8 + slope.y * 2.4 + (h - 0.42) * 1.15, 0.0, 1.0);
+		float streak_hi = smoothstep(0.34, 0.78, wave_break);
+		// Alternating window-amber and red-pillar shimmer columns distorted organically by water ripples
+		float z_warped = along_z + slope.x * 2.1 + (h - 0.5) * 1.4;
+		float gold_cols = smoothstep(0.18, 0.85, 0.5 + 0.5 * cos(z_warped * 1.38));
+		float red_cols = smoothstep(0.12, 0.82, 0.5 + 0.5 * sin(z_warped * 1.12 + 0.9));
+		// Extra rich bow-lantern & plaque reflection pool near +Z bow (+11..+20) and -Z stern
+		float bow_pool = exp(-pow((fb_z - 15.0) / 4.6, 2.0)) * exp(-pow(fb_x / 7.5, 2.0));
+		float refl_w = clamp((refl_env * 0.95 + bow_pool * 0.85) * is_yanyu, 0.0, 1.35);
+
+		vec3 red_tint = vec3(0.76, 0.17, 0.10);
+		vec3 gold_tint = vec3(1.00, 0.68, 0.24);
+		boat_refl_albedo = (red_tint * (0.48 + 0.52 * red_cols) * 0.55 + gold_tint * (0.42 + 0.58 * gold_cols) * 0.68) * refl_w * (0.38 + 0.62 * streak_hi);
+		boat_refl_emit = (red_tint * (0.35 + 0.65 * red_cols) * 0.34 + gold_tint * (0.35 + 0.65 * gold_cols) * 0.68) * refl_w * pow(wave_break, 1.55) * mix(0.68, 1.32, dusk);
+		col = mix(col, col * 0.52 + boat_refl_albedo, clamp(refl_w * (0.32 + 0.42 * streak_hi), 0.0, 0.72));
+	}
+
+	float foam_w = clamp(max(max(depth_shore * 0.72, bank_edge), boat_foam) * smoothstep(0.42, 0.78, foam_noise + depth_shore * 0.18 + boat_foam * 0.25), 0.0, 1.0);
+	vec3 eff_foam = mix(foam_col * vec3(0.88, 0.93, 0.92), vec3(0.54, 0.66, 0.74), dusk * 0.55);
+	col = mix(col, eff_foam, foam_w * 0.24);
+
+	// Crisp 4.4x analytical finite-difference water normal -> rich dancing ripples & broken reflections!
+	vec3 wn = normalize(vec3(slope.x * 4.4, 1.0, slope.y * 4.4));
+	vec3 view_n = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
+	NORMAL = view_n;
+
+	// Restrained ink-celadon Fresnel sky / moonlit reflection (heavily suppressed indoors in Watergate sluice!)
+	float ndv = clamp(dot(view_n, normalize(VIEW)), 0.0, 1.0);
+	float fres = pow(1.0 - ndv, 3.2);
+	vec3 day_sky = mix(vec3(0.30, 0.44, 0.42), vec3(0.08, 0.16, 0.17), is_sluice);
+	vec3 night_sky = mix(vec3(0.18, 0.30, 0.46), vec3(0.06, 0.11, 0.16), is_sluice);
+	vec3 refl_sky = mix(day_sky, night_sky, dusk);
+	col = mix(col, refl_sky, clamp(fres * mix(0.24, 0.50, dusk) * mix(1.0, 0.28, is_sluice), 0.0, 0.52));
+
+	// Directional sun / moon specular wave sparkle
+	vec3 light_dir = normalize(mix(sun_dir_world, moon_dir_world, dusk));
+	vec3 view_world = normalize(CAMERA_POSITION_WORLD - wp);
+	vec3 half_w = normalize(-light_dir + view_world);
+	float spec_wave = pow(max(dot(wn, half_w), 0.0), mix(40.0, 32.0, dusk));
+	float sparkle = smoothstep(0.16, 0.68, spec_wave) * smoothstep(0.46, 0.74, h) * mix(1.0, 0.35, is_sluice);
+	vec3 sky_glint = mix(glint_col, vec3(0.64, 0.80, 1.00), dusk);
+
+	// Parameterized riverside & bridge-span warm amber lantern shimmer ribbons in water
+	float near_banks = smoothstep(canal_hw * 0.427, canal_hw * 0.96, bank_dist);
+	float under_arch_atten = mix(1.0, mix(0.24, 1.0, smoothstep(1.3, 3.0, abs(along_z))), is_qingxi);
+	float qingxi_bridges = exp(-pow(along_z / 7.5, 2.0)) * under_arch_atten
+		+ 0.75 * exp(-pow((along_z - 44.0) / 6.0, 2.0))
+		+ 0.75 * exp(-pow((along_z + 44.0) / 6.0, 2.0))
+		+ 0.70 * exp(-pow((along_z - 25.0) / 8.5, 2.0));
+	float yanyu_bridges = 0.80 * exp(-pow((along_z - 44.0) / 6.5, 2.0))
+		+ 0.80 * exp(-pow((along_z + 44.0) / 6.5, 2.0));
+	float bridge_glow = mix(qingxi_bridges, yanyu_bridges, is_yanyu) * (1.0 - is_sluice);
+	float lantern_zone = clamp(near_banks * mix(0.42, 0.64, is_yanyu) + bridge_glow * (0.45 + 0.55 * near_banks), 0.0, 1.15);
+	// Warm indoor torchlight glints catching Watergate sluice ripples along center current
+	float sluice_torch = is_sluice * (1.0 - smoothstep(0.55, 0.98, bank_norm)) * 0.42;
+	float ripple_catch = pow(clamp(0.45 + slope.x * 3.8 + slope.y * 2.2, 0.0, 1.0), 2.4) * smoothstep(0.44, 0.74, h);
+	vec3 lantern_shimmer = vec3(1.0, 0.62, 0.24) * ((lantern_zone * mix(0.28, 0.90, dusk) * under_arch_atten + sluice_torch) * ripple_catch);
+
+	// Gentle moonlit/celadon water-body sheen ensures night water always reads as luminous liquid
+	vec3 water_body_glow = mix(vec3(0.018, 0.048, 0.054), vec3(0.042, 0.092, 0.145), dusk) * (0.35 + 0.65 * fres) * mix(1.0, 0.45, is_sluice);
+
+	ALBEDO = col;
+	ROUGHNESS = mix(0.10, 0.44, foam_w);
+	METALLIC = 0.04;
+	SPECULAR = 0.68;
+	EMISSION = sky_glint * (sparkle * mix(0.42, 0.62, dusk)) + lantern_shimmer + boat_refl_emit + water_body_glow + eff_foam * (foam_w * 0.015);
+	}
+}

@@ -1,0 +1,233 @@
+extends RefCounted
+class_name CRPGWuxiaTheme
+
+## 统一古风武侠 CRPG UI 主题工具库 — M4-B 正式实装方案 B2「玄铁冰裂玉匣」实体器物风
+## 配色哲学：冷锻玄铁深墨青底(#0B1318) + 玄铁高光银青双边(#8FB2B5/#4E6E74) + 鎏银冷金点缀(#D4C295) + 翡翠玉菱(#42CFA8)
+
+static func make_b2_artifact_panel(variant: String = "iron", pad_h: int = 12, pad_v: int = 7) -> StyleBox:
+	var key := "panel_iron"
+	match variant:
+		"gold":
+			key = "panel_gold"
+		"crimson":
+			key = "panel_crimson"
+		"socket":
+			key = "socket"
+		"socket_sel":
+			key = "socket_sel"
+		_:
+			key = "panel_iron"
+	var tex := _load_png_direct("res://assets/ui/b2_icons/b2_%s_9p.png" % key)
+	if tex != null:
+		var st := StyleBoxTexture.new()
+		st.texture = tex
+		var mg: float = 10.0 if key.begins_with("socket") else 12.0
+		st.texture_margin_left = mg
+		st.texture_margin_right = mg
+		st.texture_margin_top = mg
+		st.texture_margin_bottom = mg
+		st.content_margin_left = maxi(pad_h, 10)
+		st.content_margin_right = maxi(pad_h, 10)
+		st.content_margin_top = maxi(pad_v, 9)
+		st.content_margin_bottom = maxi(pad_v, 8)
+		st.draw_center = true
+		return st
+	return make_panel(Color(0.043, 0.075, 0.094, 0.94), Color(0.56, 0.70, 0.71, 0.92), 2, 4, pad_h, pad_v)
+
+
+static func make_panel(bg: Color = Color(0.043, 0.075, 0.094, 0.94), border: Color = Color(0.56, 0.70, 0.71, 0.92), bw: int = 2, radius: int = 4, pad_h: int = 10, pad_v: int = 7) -> StyleBoxFlat:
+	var st := StyleBoxFlat.new()
+	st.bg_color = bg
+	st.border_color = border
+	st.border_width_left = bw
+	st.border_width_right = bw
+	st.border_width_top = bw + 1
+	st.border_width_bottom = bw
+	st.set_corner_radius_all(radius)
+	st.corner_detail = 2 # Crisp B2 octagonal chamfered artifact bevel!
+	st.content_margin_left = pad_h
+	st.content_margin_right = pad_h
+	st.content_margin_top = pad_v
+	st.content_margin_bottom = pad_v
+	st.shadow_color = Color(0.008, 0.02, 0.028, 0.56)
+	st.shadow_size = 7
+	st.shadow_offset = Vector2(0, 3)
+	return st
+
+
+static func make_recessed_socket(bg: Color = Color(0.027, 0.055, 0.071, 0.96), border: Color = Color(0.30, 0.43, 0.46, 0.92), selected: bool = false) -> StyleBox:
+	var tex := _load_png_direct("res://assets/ui/b2_icons/b2_%s_9p.png" % ("socket_sel" if selected else "socket"))
+	if tex != null:
+		var st_t := StyleBoxTexture.new()
+		st_t.texture = tex
+		st_t.texture_margin_left = 14.0
+		st_t.texture_margin_right = 14.0
+		st_t.texture_margin_top = 14.0
+		st_t.texture_margin_bottom = 14.0
+		st_t.content_margin_left = 5
+		st_t.content_margin_right = 5
+		st_t.content_margin_top = 5
+		st_t.content_margin_bottom = 5
+		return st_t
+	var st := StyleBoxFlat.new()
+	st.bg_color = bg
+	st.border_color = Color(0.95, 0.84, 0.56, 0.98) if selected else border
+	st.border_width_left = 2 if selected else 1
+	st.border_width_right = 2 if selected else 1
+	st.border_width_top = 2
+	st.border_width_bottom = 2 if selected else 1
+	st.set_corner_radius_all(4)
+	st.corner_detail = 2
+	st.content_margin_left = 4
+	st.content_margin_right = 4
+	st.content_margin_top = 4
+	st.content_margin_bottom = 4
+	st.shadow_color = Color(0.0, 0.0, 0.0, 0.45) if not selected else Color(0.95, 0.72, 0.28, 0.25)
+	st.shadow_size = 4 if selected else 2
+	return st
+
+
+static func style_button(btn: Button, variant: String = "ink", font: Font = null, font_size: int = 13) -> void:
+	if font:
+		btn.add_theme_font_override("font", font)
+	btn.add_theme_font_size_override("font_size", font_size)
+
+	var bg_n: Color
+	var br_n: Color
+	var fg_n: Color = Color(0.93, 0.96, 0.96)
+	match variant:
+		"gold":
+			bg_n = Color(0.095, 0.175, 0.195, 0.96)
+			br_n = Color(0.95, 0.84, 0.56, 0.98)
+			fg_n = Color(1.0, 0.96, 0.82)
+		"jade":
+			bg_n = Color(0.055, 0.135, 0.145, 0.94)
+			br_n = Color(0.26, 0.81, 0.66, 0.92)
+			fg_n = Color(0.76, 0.98, 0.92)
+		"crimson":
+			bg_n = Color(0.46, 0.14, 0.13, 0.96)
+			br_n = Color(0.83, 0.76, 0.58, 0.96)
+			fg_n = Color(1.0, 0.96, 0.90)
+		_:
+			bg_n = Color(0.035, 0.068, 0.086, 0.95)
+			br_n = Color(0.31, 0.44, 0.47, 0.90)
+
+	var st_n := make_panel(bg_n, br_n, 1, 4, 8, 5)
+	st_n.shadow_size = 2
+	var st_h := make_panel(bg_n.lightened(0.14), Color(0.83, 0.76, 0.58, 0.98), 2, 4, 8, 5)
+	var st_p := make_panel(bg_n.darkened(0.14), br_n, 2, 4, 8, 5)
+	var st_d := make_panel(Color(0.03, 0.05, 0.06, 0.68), Color(0.18, 0.26, 0.28, 0.50), 1, 4, 8, 5)
+	st_d.shadow_size = 0
+
+	btn.add_theme_stylebox_override("normal", st_n)
+	btn.add_theme_stylebox_override("hover", st_h)
+	btn.add_theme_stylebox_override("pressed", st_p)
+	btn.add_theme_stylebox_override("disabled", st_d)
+	btn.add_theme_stylebox_override("focus", st_h)
+
+	btn.add_theme_color_override("font_color", fg_n)
+	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.98, 0.90))
+	btn.add_theme_color_override("font_pressed_color", Color(0.95, 0.88, 0.68))
+	btn.add_theme_color_override("font_disabled_color", Color(0.42, 0.50, 0.52))
+
+
+static func style_qi_bar(bar: ProgressBar, font: Font = null) -> void:
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.025, 0.052, 0.072, 0.98)
+	bg.border_color = Color(0.36, 0.52, 0.56, 0.94)
+	bg.set_border_width_all(1)
+	bg.set_corner_radius_all(3)
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = Color(0.09, 0.34, 0.44, 0.96)
+	fg.border_color = Color(0.52, 0.88, 0.94, 0.94)
+	fg.set_border_width_all(1)
+	fg.set_corner_radius_all(2)
+	bar.add_theme_stylebox_override("background", bg)
+	bar.add_theme_stylebox_override("fill", fg)
+	if font:
+		bar.add_theme_font_override("font", font)
+	bar.add_theme_font_size_override("font_size", 12)
+	bar.add_theme_color_override("font_color", Color(1.0, 0.99, 0.94))
+	bar.add_theme_color_override("font_outline_color", Color(0.01, 0.025, 0.04, 1.0))
+	bar.add_theme_constant_override("outline_size", 4)
+
+
+static var _b2_tex_cache: Dictionary = {}
+
+
+static func _load_png_direct(res_path: String) -> Texture2D:
+	if _b2_tex_cache.has(res_path):
+		return _b2_tex_cache[res_path] as Texture2D
+	var abs_p := ProjectSettings.globalize_path(res_path)
+	if FileAccess.file_exists(abs_p):
+		var im := Image.load_from_file(abs_p)
+		if im != null and not im.is_empty():
+			var tex := ImageTexture.create_from_image(im)
+			_b2_tex_cache[res_path] = tex
+			return tex
+	if ResourceLoader.exists(res_path):
+		var t := load(res_path) as Texture2D
+		if t != null:
+			_b2_tex_cache[res_path] = t
+			return t
+	return null
+
+
+static func load_b2_ap_orb(state: String) -> Texture2D:
+	var p := "res://assets/ui/b2_icons/ap_diamond_%s.png" % state
+	var t := _load_png_direct(p)
+	if t != null:
+		return t
+	if state == "preview":
+		return make_jade_orb_preview_texture(24)
+	return make_jade_orb_texture(state == "lit", 24)
+
+
+static func load_b2_skill_icon(move_id: String) -> Texture2D:
+	var p := "res://assets/ui/b2_icons/%s.png" % move_id
+	return _load_png_direct(p)
+
+
+static func make_jade_orb_texture(lit: bool, size_px: int = 24) -> ImageTexture:
+	var im := Image.create(size_px, size_px, false, Image.FORMAT_RGBA8)
+	var half := float(size_px) * 0.5
+	for y in range(size_px):
+		for x in range(size_px):
+			var dx := (float(x) + 0.5 - half) / half
+			var dy := (float(y) + 0.5 - half) / half
+			var d := sqrt(dx * dx + dy * dy)
+			if d > 0.96:
+				im.set_pixel(x, y, Color(0, 0, 0, 0))
+				continue
+			var rim := smoothstep(0.76, 0.94, d)
+			var spec := maxf(0.0, 1.0 - sqrt((dx + 0.28) * (dx + 0.28) + (dy + 0.32) * (dy + 0.32)) * 1.9)
+			var c: Color
+			if lit:
+				c = Color(0.22, 0.78, 0.58).lerp(Color(0.86, 1.0, 0.92), spec * 0.72)
+				c = c.lerp(Color(0.86, 0.72, 0.42), rim * 0.85)
+			else:
+				c = Color(0.14, 0.16, 0.16).lerp(Color(0.28, 0.30, 0.28), spec * 0.35)
+				c = c.lerp(Color(0.42, 0.36, 0.26), rim * 0.70)
+			c.a = clampf((0.96 - d) * 14.0, 0.0, 1.0)
+			im.set_pixel(x, y, c)
+	return ImageTexture.create_from_image(im)
+
+
+static func make_jade_orb_preview_texture(size_px: int = 24) -> ImageTexture:
+	var im := Image.create(size_px, size_px, false, Image.FORMAT_RGBA8)
+	var half := float(size_px) * 0.5
+	for y in range(size_px):
+		for x in range(size_px):
+			var dx := (float(x) + 0.5 - half) / half
+			var dy := (float(y) + 0.5 - half) / half
+			var d := sqrt(dx * dx + dy * dy)
+			if d > 0.96:
+				im.set_pixel(x, y, Color(0, 0, 0, 0))
+				continue
+			var rim := smoothstep(0.72, 0.94, d)
+			var spec := maxf(0.0, 1.0 - sqrt((dx + 0.28) * (dx + 0.28) + (dy + 0.32) * (dy + 0.32)) * 1.9)
+			var c := Color(0.92, 0.58, 0.18).lerp(Color(1.0, 0.94, 0.72), spec * 0.76)
+			c = c.lerp(Color(1.0, 0.86, 0.44), rim * 0.88)
+			c.a = clampf((0.96 - d) * 14.0, 0.0, 1.0)
+			im.set_pixel(x, y, c)
+	return ImageTexture.create_from_image(im)

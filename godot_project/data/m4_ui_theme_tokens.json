@@ -1,0 +1,66 @@
+{
+  "schema_version": "wuxia_m4_dos2_ui_tokens_v1",
+  "project_title_zh": "青溪寒刃",
+  "fonts": {
+    "brush_title": "res://assets/fonts/MaShanZheng-Regular.ttf",
+    "ui_medium": "res://assets/fonts/LXGWWenKaiGB-Medium.ttf",
+    "ui_regular": "res://assets/fonts/LXGWWenKaiGB-Regular.ttf",
+    "num_bold": "res://assets/fonts/Bitter-Bold.ttf"
+  },
+  "design_B1": {
+    "id": "design_B1",
+    "name_zh": "青铜嵌玉战盘",
+    "subtitle_zh": "厚重铸青铜斜角包边、云纹铆钉、凹槽嵌玉技能格与完整五区 DOS2 战术台",
+    "colors": {
+      "base_dark": "#0C1518F2",
+      "plate_mid": "#132226F4",
+      "socket_bg": "#081012F6",
+      "bronze_hi": "#BFA878",
+      "bronze_mid": "#7F7354",
+      "bronze_dark": "#333328",
+      "jade_edge": "#4E8E87",
+      "jade_lit": "#3CC69F",
+      "jade_hi": "#9DF5DB",
+      "ap_preview": "#F2AA3A",
+      "ap_preview_hi": "#FFE7A6",
+      "qi_cyan": "#3E9EC4",
+      "hp_ally": "#36B882",
+      "hp_enemy": "#C9443A",
+      "poise_gold": "#EBC258",
+      "poise_break": "#F26135",
+      "crimson_seal": "#9A2F27",
+      "crimson_hi": "#D95145",
+      "ink_primary": "#EFF3EC",
+      "ink_secondary": "#B2C4BE",
+      "ink_muted": "#728783"
+    }
+  },
+  "design_B2": {
+    "id": "design_B2",
+    "name_zh": "玄铁冰裂玉匣",
+    "subtitle_zh": "冷锻玄铁双嵌银线、冰裂青瓷肌理、紧致 8 格玉匣低屏占（留出 84%+ 战棋视野）",
+    "colors": {
+      "base_dark": "#0B1318EE",
+      "plate_mid": "#111F26F0",
+      "socket_bg": "#070E12F4",
+      "iron_hi": "#8FB2B5",
+      "iron_mid": "#4E6E74",
+      "iron_dark": "#1E3036",
+      "silver_gold": "#D4C295",
+      "jade_lit": "#42CFA8",
+      "jade_hi": "#A8F7E1",
+      "ap_preview": "#F2AE3C",
+      "ap_preview_hi": "#FFEBA8",
+      "qi_cyan": "#47B2D9",
+      "hp_ally": "#39C28D",
+      "hp_enemy": "#CF4840",
+      "poise_gold": "#F0CE6E",
+      "poise_break": "#F7693E",
+      "crimson_seal": "#8E2D2A",
+      "crimson_hi": "#D65048",
+      "ink_primary": "#EEF5F4",
+      "ink_secondary": "#A5C0C2",
+      "ink_muted": "#678287"
+    }
+  }
+}

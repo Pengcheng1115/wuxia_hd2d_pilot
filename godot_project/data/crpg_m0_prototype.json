@@ -1,0 +1,941 @@
+{
+  "case_title": "序章 · 青溪夜尸与盐引交易",
+  "party": [
+    {
+      "id": "shenjuan",
+      "name": "沈倦",
+      "title": "青溪渡灰道仵作",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/shenjuan_sheet.png",
+      "normal_8dir": "res://assets/sprites/wuxia_8dir/shenjuan_sheet_normal.png",
+      "orm_8dir": "res://assets/sprites/wuxia_8dir/shenjuan_sheet_orm.png",
+      "sprite": "res://assets/sprites/wuxia_hero_sheet.png",
+      "normal": "res://assets/sprites/wuxia_hero_sheet_normal.png",
+      "portrait": "res://assets/characters/portraits/shenjuan_bust.png",
+      "avatar": "res://assets/characters/portraits/shenjuan_avatar.png",
+      "spawn": [-15.2, 0.15, 1.8],
+      "max_hp": 110,
+      "max_poise": 45,
+      "max_ap": 6,
+      "ap_per_turn": 4,
+      "max_qi": 100,
+      "start_qi": 35,
+      "move_per_ap": 3.5,
+      "stats": { "jin": 6, "shen": 7, "nei": 6, "wu": 7 },
+      "skills_crpg": { "jianshi": 6, "qiaoshou": 5, "jibian": 5, "neicha": 6, "weishi": 5 },
+      "passive_id": "coroner_eye",
+      "passive_name": "验骨拆招",
+      "passive_desc": "对【破势】目标伤害额外 +20%；击破敌人架势时立刻返还 1 AP（每回合限 1 次）。",
+      "moves": ["duanmai_slash", "qinggong_leap", "bengshan_palm", "hanya_execute"]
+    },
+    {
+      "id": "subanxia",
+      "name": "苏半夏",
+      "title": "药王谷叛出毒医",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/subanxia_sheet.png",
+      "normal_8dir": "res://assets/sprites/wuxia_8dir/subanxia_sheet_normal.png",
+      "orm_8dir": "res://assets/sprites/wuxia_8dir/subanxia_sheet_orm.png",
+      "sprite": "res://assets/sprites/wuxia_subanxia_sheet.png",
+      "normal": "res://assets/sprites/wuxia_subanxia_sheet_normal.png",
+      "portrait": "res://assets/characters/portraits/subanxia_bust.png",
+      "avatar": "res://assets/characters/portraits/subanxia_avatar.png",
+      "scale": 1.06,
+      "spawn": [-16.8, 0.15, 1.2],
+      "max_hp": 90,
+      "max_poise": 35,
+      "max_ap": 6,
+      "ap_per_turn": 4,
+      "max_qi": 100,
+      "start_qi": 45,
+      "move_per_ap": 3.3,
+      "stats": { "jin": 4, "shen": 6, "nei": 8, "wu": 8 },
+      "skills_crpg": { "jianshi": 8, "qiaoshou": 6, "jibian": 5, "neicha": 5, "weishi": 3 },
+      "passive_id": "herb_alchemy",
+      "passive_name": "百草毒理",
+      "passive_desc": "所有酒/毒/冰地表半径 +25%；触发地形连锁时自身回 15 真气、全队回血 +8。",
+      "moves": ["throw_wine", "ice_needle", "poison_mist", "silver_needle_ap"]
+    },
+    {
+      "id": "luqingshuang",
+      "name": "陆青霜",
+      "title": "断剑庄弃徒女剑客",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/luqingshuang_sheet.png",
+      "normal_8dir": "res://assets/sprites/wuxia_8dir/luqingshuang_sheet_normal.png",
+      "orm_8dir": "res://assets/sprites/wuxia_8dir/luqingshuang_sheet_orm.png",
+      "sprite": "res://assets/sprites/wuxia_luqingshuang_sheet.png",
+      "normal": "res://assets/sprites/wuxia_luqingshuang_sheet_normal.png",
+      "portrait": "res://assets/characters/portraits/luqingshuang_bust.png",
+      "avatar": "res://assets/characters/portraits/luqingshuang_avatar.png",
+      "spawn": [-13.8, 0.15, 2.4],
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_ap": 6,
+      "ap_per_turn": 4,
+      "max_qi": 100,
+      "start_qi": 40,
+      "move_per_ap": 3.9,
+      "stats": { "jin": 5, "shen": 8, "nei": 7, "wu": 6 },
+      "skills_crpg": { "jianshi": 5, "qiaoshou": 4, "jibian": 4, "neicha": 7, "weishi": 7 },
+      "passive_id": "snow_blade",
+      "passive_name": "听雪剑意",
+      "passive_desc": "居高临下或夹击背刺必暴 +30%；每战首回合自动进入【留步反撩】反击架势。",
+      "moves": ["wind_thrust", "yang_flame_sword", "willow_gust", "counter_stance"]
+    }
+  ],
+  "companions": [
+    {
+      "id": "huasanye",
+      "name": "花三爷",
+      "title": "江南神偷百晓生",
+      "faction": "灰道 · 江湖百晓生",
+      "role_tag": "千机暗器 · 巧手嘴炮",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/huasanye_sheet.png",
+      "normal_8dir": "res://assets/sprites/wuxia_8dir/huasanye_sheet_normal.png",
+      "orm_8dir": "res://assets/sprites/wuxia_8dir/huasanye_sheet_orm.png",
+      "portrait": "res://assets/characters/portraits/huasanye_bust.png",
+      "avatar": "res://assets/characters/portraits/huasanye_avatar.png",
+      "spawn": [-16.0, 0.15, 6.4],
+      "max_hp": 94,
+      "max_poise": 36,
+      "max_ap": 6,
+      "ap_per_turn": 4,
+      "max_qi": 100,
+      "start_qi": 45,
+      "move_per_ap": 4.1,
+      "stats": { "jin": 4, "shen": 9, "nei": 6, "wu": 8 },
+      "skills_crpg": { "jianshi": 7, "qiaoshou": 9, "jibian": 8, "neicha": 6, "weishi": 4 },
+      "passive_id": "thousand_tricks",
+      "passive_name": "千机巧手",
+      "passive_desc": "远程暗器与潜行出招伤害 +25%；每回合首次命中敌方顺手摸得 8 两碎银并返还 1 AP（每回合限 1 次）。",
+      "moves": ["fan_dart", "caltrop_snare", "smoke_vanish", "iron_fan_break"]
+    }
+  ],
+  "moves": {
+    "duanmai_slash": {
+      "name": "断脉直斩", "ap": 1, "qi": 0, "qi_gain": 15, "range": 2.6, "dmg": 22, "poise_dmg": 18, "knockback": 0.0,
+      "type": "attack", "tag": "近战 · 稳削架势", "desc": "直刀斩击经脉要害，稳定削减架势并积攒 15 真气。"
+    },
+    "qinggong_leap": {
+      "name": "惊鸿轻功", "ap": 1, "qi": 10, "qi_gain": 0, "range": 6.8, "dmg": 0, "poise_dmg": 0, "knockback": 0.0,
+      "type": "leap", "tag": "轻功 · 瞬跃高台", "desc": "运起轻功跨越阻碍与拱桥高低差，居高临下伤害与破势 +20%。"
+    },
+    "bengshan_palm": {
+      "name": "崩山推掌", "ap": 2, "qi": 10, "qi_gain": 10, "cd": 1, "range": 2.4, "dmg": 20, "poise_dmg": 22, "knockback": 3.8,
+      "type": "attack", "tag": "击退 3.8m · 撞墙/坠水", "desc": "浑厚掌劲震飞敌人！撞墙额外破势，震落青溪河直接坠伤并挂【湿身】。"
+    },
+    "hanya_execute": {
+      "name": "寒鸦处决", "ap": 3, "qi": 30, "qi_gain": 0, "cd": 2, "range": 2.8, "dmg": 38, "poise_dmg": 20, "knockback": 0.0,
+      "execute_mult": 1.75, "kill_ap_refund": 2, "type": "attack", "tag": "破势 1.75x · 斩杀回 2AP",
+      "desc": "沈家残卷绝学。对【失势破防】目标造成 1.75x 重创，斩杀立刻返还 2 AP。"
+    },
+    "throw_wine": {
+      "name": "碎坛泼酒", "ap": 1, "qi": 0, "qi_gain": 10, "cd": 0, "range": 7.5, "dmg": 8, "poise_dmg": 8, "knockback": 0.0,
+      "surface": "alcohol", "surface_radius": 2.6, "type": "area", "tag": "铺设【烈酒】· 遇火燃海",
+      "desc": "掷出花雕烈酒洒满半径 2.6m 地面，遇阳炎火劲瞬间化作烈火海。"
+    },
+    "ice_needle": {
+      "name": "寒蝉冰针", "ap": 2, "qi": 10, "qi_gain": 10, "cd": 1, "range": 8.2, "dmg": 18, "poise_dmg": 16, "knockback": 0.0,
+      "element": "ice", "surface": "ice", "surface_radius": 2.0, "type": "attack", "tag": "寒冰 · 命中【湿身】直接破势",
+      "desc": "射出淬寒银针。若目标身处河水或带【湿身】，立刻凝冰滑倒强制破势！"
+    },
+    "poison_mist": {
+      "name": "千毒瘴散", "ap": 2, "qi": 15, "qi_gain": 0, "cd": 2, "range": 7.2, "dmg": 12, "poise_dmg": 10, "knockback": 0.0,
+      "surface": "poison", "surface_radius": 2.8, "type": "area", "tag": "铺设【毒瘴】· 遇火毒爆",
+      "desc": "挥洒墨绿毒雾持续扣血；遇阳炎剑气引爆剧烈范围【毒爆】！"
+    },
+    "silver_needle_ap": {
+      "name": "银针渡穴", "ap": 2, "qi": 25, "qi_gain": 0, "cd": 2, "range": 6.5, "heal": 36, "grant_ap": 2,
+      "type": "ally", "tag": "治疗 +36 · 赐予 +2 AP", "desc": "以药王谷渡穴秘法替同伴回血并激发潜能，立刻额外回复 2 点气力。"
+    },
+    "wind_thrust": {
+      "name": "追风连刺", "ap": 1, "qi": 0, "qi_gain": 18, "cd": 0, "range": 2.8, "dmg": 24, "poise_dmg": 16, "knockback": 0.0,
+      "type": "attack", "tag": "高暴快剑 · 攒气 18", "desc": "青崖迅捷三连刺，在暗影或高台出招暴击率大增。"
+    },
+    "yang_flame_sword": {
+      "name": "阳炎剑气", "ap": 2, "qi": 15, "qi_gain": 10, "cd": 1, "range": 8.0, "dmg": 26, "poise_dmg": 20, "knockback": 0.0,
+      "element": "fire", "surface": "fire", "surface_radius": 2.2, "type": "attack", "tag": "火劲 · 引燃酒海/引爆毒瘴",
+      "desc": "炽热剑气穿透远敌：点燃【烈酒】成火海，引爆【毒瘴】造双倍爆伤，蒸水生浓雾！"
+    },
+    "willow_gust": {
+      "name": "拂柳风掌", "ap": 2, "qi": 10, "qi_gain": 12, "cd": 1, "range": 4.2, "dmg": 18, "poise_dmg": 22, "knockback": 3.0,
+      "element": "wind", "type": "attack", "tag": "风劲击退 3.0m · 推毒移雾", "desc": "借风势击退敌方并将周围毒瘴推向敌阵。"
+    },
+    "counter_stance": {
+      "name": "留步反撩", "ap": 1, "qi": 10, "qi_gain": 0, "cd": 1, "range": 0.0, "dmg": 26, "poise_dmg": 22, "sets_counter": true,
+      "type": "self_stance", "tag": "见招拆招 · 反应反击", "desc": "架剑蓄势至下回合：任意敌人贴身攻击时自动触发反撩斩击并削其架势！"
+    },
+    "tactical_wine_flask": {
+      "name": "掷酒囊", "ap": 1, "qi": 0, "qi_gain": 5, "cd": 1, "range": 6.5, "dmg": 4, "poise_dmg": 4, "knockback": 0.0,
+      "surface": "alcohol", "surface_radius": 2.2, "type": "area", "universal": true, "tag": "通用道具 · 铺设烈酒",
+      "desc": "投掷随身烈酒囊铺设 2.2m【烈酒】地面，随时配合火招引燃火海。"
+    },
+    "tactical_heal_salve": {
+      "name": "金疮散", "ap": 1, "qi": 0, "qi_gain": 0, "cd": 2, "range": 3.6, "heal": 28, "grant_ap": 0,
+      "type": "ally", "universal": true, "tag": "通用道具 · 疗伤 +28",
+      "desc": "替自身或近身同伴敷上江南金疮散，立刻恢复 28 点气血。"
+    },
+    "tactical_guard_qi": {
+      "name": "凝神蓄势", "ap": 1, "qi": 0, "qi_gain": 20, "cd": 1, "range": 0.0, "poise_restore": 16,
+      "type": "self_stance", "universal": true, "tag": "通用 · 回20气/16势",
+      "desc": "稳住下盘调息蓄力，恢复 20 点真气与 16 点护体架势，为下回合连招铺垫。"
+    },
+    "parry_wait": {
+      "name": "待机守势", "ap": 0, "qi": 0, "qi_gain": 8, "cd": 0, "range": 0.0, "poise_restore": 10, "sets_counter": true,
+      "type": "self_stance", "universal": true, "tag": "0 AP · 存AP转守势",
+      "desc": "不耗气力立刻转入戒备守势并保留剩余 AP 结转下回合（DOS2 存 AP 战术）。"
+    },
+    "sneak_backstab": {
+      "name": "暗影背刺", "ap": 0, "qi": 0, "qi_gain": 20, "cd": 0, "range": 2.8, "dmg": 36, "poise_dmg": 30, "knockback": 0.0,
+      "type": "attack", "stealth_only": true, "tag": "0 AP 潜行奇袭 · 破势 30",
+      "desc": "潜行摸至敌后一击绝杀！0 AP 先手重创并削减 30 点架势，直接打乱敌阵开启战局。"
+    },
+    "shove_strike": {
+      "name": "借力推搡", "ap": 1, "qi": 0, "qi_gain": 6, "cd": 1, "range": 2.4, "dmg": 10, "poise_dmg": 16, "knockback": 3.0,
+      "type": "attack", "tag": "1 AP 击退 3.0m · 撞墙/坠水",
+      "desc": "顺势发力将贴身目标推出 3.0m，可将敌人震落青溪或推入火海毒瘴。"
+    },
+    "fan_dart": {
+      "name": "折扇飞蝗", "ap": 1, "qi": 0, "qi_gain": 16, "cd": 0, "range": 8.2, "dmg": 19, "poise_dmg": 14, "knockback": 0.0,
+      "ranged": true, "type": "attack", "tag": "1 AP 暗器远射 · 攒气 16",
+      "desc": "花三爷摇扇弹出三枚寒铁飞蝗镖，可远距击碎酒坛并触发【千机巧手】暗器增伤与摸银回 AP。"
+    },
+    "caltrop_snare": {
+      "name": "毒蒺藜阵", "ap": 2, "qi": 10, "qi_gain": 8, "cd": 1, "range": 7.4, "dmg": 12, "poise_dmg": 14, "knockback": 0.0,
+      "ranged": true, "surface": "poison", "surface_radius": 2.4, "type": "area", "tag": "远距铺设【毒瘴】· 遇火毒爆",
+      "desc": "撒出淬毒铁蒺藜封锁走位，铺设 2.4m 毒瘴，与阳炎剑气配合瞬间引爆范围毒爆！"
+    },
+    "smoke_vanish": {
+      "name": "迷烟遁影", "ap": 1, "qi": 15, "qi_gain": 0, "cd": 2, "range": 0.0, "poise_restore": 14, "grants_stealth": true,
+      "type": "self_stance", "tag": "1 AP 战中隐匿 · 下招 1.4x 暴击",
+      "desc": "脚下炸开江南迷烟弹立刻隐匿身形并回 14 点架势，下一次暗器出招必享 1.4x 暗影伏击暴击！"
+    },
+    "iron_fan_break": {
+      "name": "千机点穴镖", "ap": 2, "qi": 20, "qi_gain": 0, "cd": 2, "range": 7.8, "dmg": 28, "poise_dmg": 28, "knockback": 0.0,
+      "ranged": true, "execute_mult": 1.55, "type": "attack", "tag": "远距重破势 28 · 失势 1.55x",
+      "desc": "玄铁折扇机括骤发透骨重镖，专破敌方护体架势，对【失势】目标造成 1.55x 穿脉重伤。"
+    },
+    "boss_cleave": {
+      "name": "断江重劈", "ap": 2, "qi": 0, "cd": 0, "range": 2.7, "dmg": 27, "poise_dmg": 24, "knockback": 0.0,
+      "type": "attack", "enemy_only": true, "tag": "重刀劈斩 · 高额破势",
+      "desc": "黑面曹沉腰蓄劲的开山重劈，力道沉雄，极易一刀击破侠客护体架势。"
+    },
+    "boss_shove_wave": {
+      "name": "掀浪震岳", "ap": 2, "qi": 0, "cd": 1, "range": 2.8, "dmg": 20, "poise_dmg": 22, "knockback": 3.4,
+      "type": "attack", "enemy_only": true, "tag": "击退 3.4m · 震落青溪/入火",
+      "desc": "刚猛掌风掀浪拍出，企图将拱桥上的侠客直接震落青溪河或推入烈火之中。"
+    },
+    "boss_rally": {
+      "name": "盐帮号令", "ap": 1, "qi": 0, "cd": 2, "range": 0.0, "ally_radius": 10.0, "poise_restore": 14, "grant_ap": 1,
+      "type": "ally_buff", "enemy_only": true, "tag": "10m 群体 +14势 · 最近同伙 +1 AP",
+      "desc": "黑面曹暴喝振军，令 10m 内盐帮同伙回复 14 点架势，并激励最近一名同伙立刻多出 1 AP。"
+    },
+    "boss_iron_guard": {
+      "name": "霸体横刀", "ap": 1, "qi": 0, "cd": 2, "range": 0.0, "poise_restore": 22, "sets_counter": true,
+      "type": "self_stance", "enemy_only": true, "tag": "守势反劈 · 回 22 架势",
+      "desc": "血势告急时横刀护胸稳住下盘，回复 22 点架势并架起反击守势。"
+    },
+    "spy_rapid_bolt": {
+      "name": "袖弩绝命箭", "ap": 2, "qi": 0, "cd": 0, "range": 9.5, "dmg": 19, "poise_dmg": 12, "knockback": 0.0,
+      "type": "attack", "ranged": true, "enemy_only": true, "tag": "9.5m 远射 · 高台 +20% 狙残血",
+      "desc": "提刑司暗卫精铁连弩冷箭点射，居高临下额外 +20% 伤害，优先狙杀残血、药医与失势目标。"
+    },
+    "spy_fire_bolt": {
+      "name": "火箭焚酒", "ap": 2, "qi": 0, "cd": 2, "range": 9.5, "dmg": 16, "poise_dmg": 10, "knockback": 0.0,
+      "element": "fire", "surface": "fire", "surface_radius": 2.0, "type": "attack", "ranged": true, "enemy_only": true,
+      "tag": "火矢 · 引燃烈酒/毒瘴/酒坛",
+      "desc": "浸油火箭破空点火，优先狙击身处烈酒、毒瘴或花雕酒坛旁的侠客引爆火海。"
+    },
+    "spy_poison_caltrop": {
+      "name": "淬毒铁蒺藜", "ap": 1, "qi": 0, "cd": 2, "range": 8.0, "dmg": 8, "poise_dmg": 6, "knockback": 0.0,
+      "surface": "poison", "surface_radius": 2.4, "type": "area", "ranged": true, "enemy_only": true,
+      "tag": "1 AP 范围毒瘴 2.4m",
+      "desc": "向密集站位的侠客撒出淬毒铁蒺藜，铺设 2.4m 毒瘴区域持续侵蚀血势。"
+    },
+    "spy_backflip": {
+      "name": "轻身脱困", "ap": 1, "qi": 0, "cd": 1, "range": 5.0, "dmg": 0, "poise_dmg": 0, "knockback": 0.0,
+      "type": "leap", "enemy_only": true, "tag": "1 AP 轻功后撤 · 免借机占高台",
+      "desc": "足尖点地凌空倒翻脱离近战圈，抢占拱桥高台且不触发借机反击。"
+    },
+    "bandit_slash": {
+      "name": "盐帮快刀", "ap": 1, "qi": 0, "cd": 0, "range": 2.5, "dmg": 15, "poise_dmg": 12, "knockback": 0.0,
+      "type": "attack", "enemy_only": true, "tag": "1 AP 快刀 · 近身连砍",
+      "desc": "盐帮刀手狠辣快砍，仅耗 1 AP，贴身后可一回合连续挥刀压迫。"
+    },
+    "bandit_shoulder_ram": {
+      "name": "破阵撞山", "ap": 2, "qi": 0, "cd": 2, "range": 2.5, "dmg": 18, "poise_dmg": 24, "knockback": 2.2,
+      "type": "attack", "enemy_only": true, "tag": "重撞破势 24 · 击退 2.2m",
+      "desc": "沉肩蛮力冲撞，大幅削减架势并撞退 2.2m，企图破阵并将侠客推入险地。"
+    },
+    "bandit_wine_toss": {
+      "name": "掷酒助火", "ap": 1, "qi": 0, "cd": 2, "range": 6.8, "dmg": 5, "poise_dmg": 4, "knockback": 0.0,
+      "surface": "alcohol", "surface_radius": 2.4, "type": "area", "ranged": true, "enemy_only": true,
+      "tag": "1 AP 泼酒 2.4m · 助火箭燃海",
+      "desc": "向侠客群掷出烈酒囊铺设 2.4m【烈酒】地面，为暗卫弩手的火箭焚酒制造连锁火海。"
+    },
+    "bandit_salve": {
+      "name": "敷金疮药", "ap": 1, "qi": 0, "cd": 3, "range": 4.0, "heal": 26, "grant_ap": 0,
+      "type": "ally", "enemy_only": true, "tag": "1 AP 战地疗伤 +26",
+      "desc": "迅速为重伤的自身或黑面曹敷上金疮药，立刻恢复 26 点气血。"
+    }
+  },
+  "enemies": [
+    {
+      "id": "boss_cao",
+      "name": "黑面曹 · 盐帮头目",
+      "role": "盐帮首领 · 重劈号令压阵",
+      "ai_archetype": "boss_commander",
+      "tint": [1.0, 1.0, 1.0],
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/boss_cao_sheet.png",
+      "facing_deg": -90.0,
+      "spawn": [-0.4, 1.62, 0.0],
+      "max_hp": 145, "max_poise": 50, "ap_per_turn": 4, "move_per_ap": 3.6, "dmg": 22, "range": 2.7, "is_boss": true,
+      "moves": ["boss_cleave", "boss_shove_wave", "boss_rally", "boss_iron_guard"]
+    },
+    {
+      "id": "guard_bridge",
+      "name": "盐帮刀手 · 甲",
+      "role": "桥头先锋 · 破势连斩",
+      "ai_archetype": "vanguard_bruiser",
+      "scale": 1.04,
+      "hue_shift_deg": 0.0,
+      "tint": [1.0, 0.98, 0.95],
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet.png",
+      "facing_deg": -90.0,
+      "spawn": [-4.8, 1.14, 0.55],
+      "max_hp": 85, "max_poise": 34, "ap_per_turn": 4, "move_per_ap": 3.5, "dmg": 16, "range": 2.5, "is_boss": false,
+      "moves": ["bandit_slash", "bandit_shoulder_ram"]
+    },
+    {
+      "id": "guard_plaza",
+      "name": "盐帮护院 · 乙",
+      "role": "街口护院 · 泼酒疗伤游斗",
+      "ai_archetype": "skirmisher_alchemist",
+      "scale": 1.14,
+      "hue_shift_deg": 0.0,
+      "tint": [0.90, 0.94, 0.98],
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet.png",
+      "facing_deg": -45.0,
+      "spawn": [-9.6, 0.15, -6.2],
+      "max_hp": 80, "max_poise": 30, "ap_per_turn": 4, "move_per_ap": 3.5, "dmg": 15, "range": 2.5, "is_boss": false,
+      "moves": ["bandit_wine_toss", "bandit_slash", "bandit_salve"]
+    },
+    {
+      "id": "spy_archer",
+      "name": "提刑司暗卫弩手",
+      "role": "暗卫游弩 · 高台火矢毒阵",
+      "ai_archetype": "tactical_archer",
+      "tint": [1.0, 1.0, 1.0],
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png",
+      "facing_deg": -90.0,
+      "spawn": [4.8, 1.15, 0.0],
+      "max_hp": 72, "max_poise": 26, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 19, "range": 9.5, "is_boss": false,
+      "moves": ["spy_fire_bolt", "spy_rapid_bolt", "spy_poison_caltrop", "spy_backflip"]
+    }
+  ],
+  "encounter_enemies": {
+    "inn_2f": [
+      {
+        "id": "qian_suanpan",
+        "name": "钱算盘 · 盐帮账房",
+        "role": "东厢主谋 · 泼酒救伤游斗",
+        "ai_archetype": "skirmisher_alchemist",
+        "tint": [1.0, 0.98, 0.94],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/qian_suanpan_sheet.png",
+        "facing_deg": -20.0,
+        "spawn": [-33.6, 3.93, -15.2],
+        "max_hp": 94, "max_poise": 32, "ap_per_turn": 4, "move_per_ap": 3.4, "dmg": 15, "range": 2.5, "is_boss": false,
+        "moves": ["bandit_wine_toss", "bandit_slash", "bandit_salve"]
+      },
+      {
+        "id": "inn2f_spy",
+        "name": "提刑司暗卫 · 东厢密使",
+        "role": "精弩冷箭 · 火矢引酒毒阵",
+        "ai_archetype": "tactical_archer",
+        "tint": [1.0, 1.0, 1.0],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png",
+        "facing_deg": -70.0,
+        "spawn": [-32.4, 3.93, -17.2],
+        "max_hp": 86, "max_poise": 30, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 19, "range": 9.5, "is_boss": false,
+        "moves": ["spy_fire_bolt", "spy_rapid_bolt", "spy_poison_caltrop", "spy_backflip"]
+      },
+      {
+        "id": "inn2f_bodyguard",
+        "name": "盐帮铁卫 · 厢房护法",
+        "role": "近身死士 · 撞山破势护主",
+        "ai_archetype": "vanguard_bruiser",
+        "scale": 1.12,
+        "tint": [0.98, 0.88, 0.86],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet.png",
+        "facing_deg": -15.0,
+        "spawn": [-35.6, 3.93, -15.6],
+        "max_hp": 98, "max_poise": 38, "ap_per_turn": 4, "move_per_ap": 3.4, "dmg": 18, "range": 2.6, "is_boss": false,
+        "moves": ["bandit_slash", "bandit_shoulder_ram"]
+      }
+    ],
+    "cellar": [
+      {
+        "id": "cellar_overseer",
+        "name": "疤面洪 · 盐窖管事",
+        "role": "盐窖首领 · 铁斧振军守匣",
+        "ai_archetype": "boss_commander",
+        "scale": 1.06,
+        "tint": [1.0, 1.0, 1.0],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/cellar_overseer_sheet.png",
+        "facing_deg": -90.0,
+        "spawn": [-26.4, -3.36, 25.0],
+        "max_hp": 128, "max_poise": 44, "ap_per_turn": 4, "move_per_ap": 3.5, "dmg": 21, "range": 2.7, "is_boss": true,
+        "moves": ["boss_cleave", "boss_rally", "boss_iron_guard"]
+      },
+      {
+        "id": "cellar_alchemist",
+        "name": "盐帮毒师 · 水门暗哨",
+        "role": "地窖毒阵 · 泼酒淬蒺藜",
+        "ai_archetype": "skirmisher_alchemist",
+        "scale": 1.06,
+        "tint": [0.82, 0.98, 0.86],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/salt_bandit_sheet.png",
+        "facing_deg": -90.0,
+        "spawn": [-21.4, -3.36, 24.4],
+        "max_hp": 84, "max_poise": 30, "ap_per_turn": 4, "move_per_ap": 3.5, "dmg": 16, "range": 2.5, "is_boss": false,
+        "moves": ["bandit_wine_toss", "spy_poison_caltrop", "bandit_salve", "bandit_slash"]
+      },
+      {
+        "id": "cellar_crossbow",
+        "name": "水门暗哨弩手",
+        "role": "水门压制 · 火矢冷箭点射",
+        "ai_archetype": "tactical_archer",
+        "scale": 1.0,
+        "tint": [0.86, 0.92, 1.0],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png",
+        "facing_deg": -90.0,
+        "spawn": [-20.6, -3.36, 26.2],
+        "max_hp": 76, "max_poise": 26, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 18, "range": 9.2, "is_boss": false,
+        "moves": ["spy_rapid_bolt", "spy_fire_bolt", "spy_backflip"]
+      }
+    ]
+  },
+  "town_npcs": [
+    {
+      "id": "boatman_wu",
+      "name": "青溪老船夫",
+      "title": "乌篷渡夫",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/boatman_wu_sheet.png",
+      "spawn": [-8.8, 0.14, 18.8],
+      "facing_deg": 105.0,
+      "dialogue_id": "boatman_wu_talk",
+      "hint": "[E] 向青溪老船夫打听上游夜尸与离渡船期"
+    },
+    {
+      "id": "street_waiter",
+      "name": "客栈迎客伙计",
+      "title": "醉月跑堂",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/waiter_xiaoer_sheet.png",
+      "spawn": [-38.0, 0.10, -8.5],
+      "facing_deg": 25.0,
+      "dialogue_id": "street_waiter_talk",
+      "hint": "[E] 询问客栈伙计楼内动静"
+    }
+  ],
+  "wine_jars": [
+    { "id": "jar_1", "pos": [-9.2, 0.08, -0.4] },
+    { "id": "jar_2", "pos": [-10.6, 0.08, 3.15] },
+    { "id": "jar_3", "pos": [-8.6, 0.08, -2.5] }
+  ],
+  "story_cgs": {
+    "opening": {
+      "path": "res://assets/cg/cg_prologue_01_corpse_mist.png",
+      "title": "序章 · 青溪夜尸",
+      "caption": "晨雾锁青溪，石拱桥下漂来一具紧攥沈家焦黑旧镖牌的无名湿尸。十五年前寒鸦沉银旧案，今夜再度浮出水面。"
+    },
+    "flashback": {
+      "path": "res://assets/cg/cg_prologue_02_hanya_fire.png",
+      "title": "旧忆 · 寒鸦谷火海",
+      "caption": "十五年前腊月，风雪寒鸦谷火光冲天。三百万两赈灾官银凭空蒸发，老仵作从尸堆里拖出了满臂焦疤的九岁孤儿沈倦。"
+    },
+    "departure": {
+      "path": "res://assets/cg/cg_prologue_03_night_boat.png",
+      "title": "启程 · 夜雨入沧州",
+      "caption": "沈倦带着苏半夏、陆青霜上了乌篷船。雾里离岸，往北，去沧州九渡。"
+    }
+  },
+  "dialogues": {
+    "corpse_case": {
+      "speaker": "青溪河畔 · 无名浮尸",
+      "portrait_id": "subanxia",
+      "body": "石阶旁躺着一具刚捞上岸的湿尸，衣衫湿冷，手心死死攥着半枚焦黑的沈家旧镖牌，嘴角凝着淡淡的青紫甜腥味。不远处石拱桥上，盐帮头目「黑面曹」正按刀盯着这边。",
+      "options": [
+        {
+          "text": "剖验尸身毒源与掌印，查清致命手法",
+          "skill": "jianshi", "threshold": 7,
+          "result_speaker": "苏半夏（代检成功）", "result_portrait": "subanxia",
+          "result_text": "苏半夏蹲身捻起银针探入喉骨，冷声道：「这是十五年前放倒沈家镖师的『寒蝉散』。死者临死前被自己人下毒灭口，桥上那伙盐帮不是来收尸，是来拿他袖里盐引密契的。」她翻开死者衣领，内衬上绣着褪色的「沈记」二字：「这人跑过沈家的镖。」\n【获得线索：寒蝉散毒证（黑面曹谈判门槛降至 4，开战首回合全体盐帮架势 -12）】",
+          "flag": "clue_poison_found"
+        },
+        {
+          "text": "隔溪听息，探查桥上黑面曹与暗卫的真实内力虚实",
+          "skill": "neicha", "threshold": 6,
+          "result_speaker": "陆青霜（代检成功）", "result_portrait": "luqingshuang",
+          "result_text": "陆青霜指尖轻按剑柄，低眉道：「桥顶那黑面汉子下盘沉重却左肩微滞，是强行运功的暗伤；桥东那名冷面弩手息吐如丝，绝非盐帮草莽——是金陵提刑司的暗卫。」\n【获得线索：暗卫卧底情报（解锁桥头与客栈二楼离间选项）】",
+          "flag": "clue_spy_found"
+        },
+        {
+          "text": "摩挲焦黑沈家旧镖牌（回溯十五年前寒鸦谷火海旧忆）",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "掌心旧疤骤然灼痛，十五年前腊月寒鸦谷冲天火光与风雪杀喊如在眼前。你缓缓攥紧残牌，心下已有决断。",
+          "flag": "token_taken",
+          "action": "show_cg_flashback"
+        }
+      ]
+    },
+    "bridge_confront": {
+      "speaker": "黑面曹 · 九幽盐帮头目",
+      "portrait_id": "boss_cao",
+      "body": "「站住！青溪渡今晚盐帮包场，拱桥以东一只苍蝇也不准过。小子，把你在河边捡着的那张东西交出来，兴许留你条全尸。」",
+      "options": [
+        {
+          "text": "【离间挑拨】点破桥东弩手是提刑司暗卫，挑动他们当场内讧",
+          "skill": "jibian", "threshold": 5, "requires_flag": "clue_spy_found", "requires_not_flag": "_enc_payoff_open_bridge",
+          "result_speaker": "黑面曹（脸色大变）", "result_portrait": "boss_cao",
+          "result_text": "你冷笑指向桥东：「曹头目，你们盐帮拿命替人销赃，却不知背后站着的提刑司暗卫正打算连你一块灭口？」黑面曹猛然回望桥东，暗卫弩手瞬间受惊乱阵。\n【全敌首回合陷入「惊愕」-2 AP，暗卫与盐帮内讧减血 30%，原地开战】",
+          "action": "start_battle_ambush"
+        },
+        {
+          "text": "【威势镇场】亮出沈家旧镖牌与杀气，逼迫盐帮交出密契",
+          "skill": "weishi", "threshold": 7, "requires_not_flag": "_enc_payoff_open_bridge",
+          "result_speaker": "沈倦（威势震慑）", "result_portrait": "shenjuan",
+          "result_text": "长锋半出鞘三寸，寒芒映彻清溪。黑面曹脸色铁青，虽仍嘴硬不肯退让，手下刀手已心神动摇，架势不稳。\n【敌方全员开场架势 -15，原地开战】",
+          "action": "start_battle_shaken"
+        },
+        {
+          "text": "【拔剑原地开战】废话少说，今晚把十五年前的账先收一笔",
+          "skill": "", "threshold": 0,
+          "result_speaker": "黑面曹", "result_portrait": "boss_cao",
+          "result_text": "「好小子，给脸不要脸！兄弟们，剁碎了喂青溪鱼！」\n【原地开战：青溪拱桥】",
+          "action": "start_battle"
+        },
+        {
+          "text": "暂退一步，先去醉月客栈、清风武馆和药铺打探虚实",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你按刀退开。客栈、武馆、药铺都还没去，先把局布好。",
+          "action": "close"
+        }
+      ]
+    },
+    "boatman_wu_talk": {
+      "speaker": "青溪老船夫",
+      "portrait_id": "boatman_wu",
+      "body": "「嘿，沈家小子，你也在查那具浮尸？三更天起大雾那会儿，我亲眼见一条无灯快船从上游徽州水口放了个麻袋下水，没半个时辰，盐帮这帮煞星就进了醉月客栈。」",
+      "options": [
+        {
+          "text": "追问快船吃水与舱号特征",
+          "skill": "jianshi", "threshold": 5,
+          "result_speaker": "青溪老船夫", "result_portrait": "boatman_wu",
+          "result_text": "老船夫磕了磕旱烟袋：「船头漆着徽州程氏盐号的暗金纹，吃水深得很，装的八成不是寻常官盐。听说西街陈老掌柜药铺底下，早年挖过连通水道的旧盐窖。」\n【获得线索：药铺地下盐窖暗门】",
+          "flag": "clue_cellar_found"
+        },
+        {
+          "text": "【启程】若青溪事了，随时雇你的乌篷船顺流去沧州",
+          "skill": "", "threshold": 0,
+          "result_speaker": "青溪老船夫", "result_portrait": "boatman_wu",
+          "result_text": "「好说！老汉的乌篷船就系在木栈下，只要你拿齐了盐引铁证，今夜暮雨一落，咱就起篙入沧州！」",
+          "action": "show_cg_departure"
+        },
+        {
+          "text": "多谢老丈提醒，告辞",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你朝老船夫抱拳致意。",
+          "action": "close"
+        }
+      ]
+    },
+    "street_waiter_talk": {
+      "speaker": "客栈迎客伙计",
+      "portrait_id": "waiter_xiaoer",
+      "body": "「客官里边请！今儿二楼东厢房让几位带着刀的爷包了场，掌柜的吩咐闲人莫上二楼。要喝茶打尖，直接走进一楼大堂便是。」",
+      "options": [
+        {
+          "text": "明白，这就步入醉月大客栈瞧瞧",
+          "skill": "", "threshold": 0,
+          "result_speaker": "客栈迎客伙计", "result_portrait": "waiter_xiaoer",
+          "result_text": "「好嘞，楼上宽敞着呢，沿北侧木梯就能直上二楼回廊！」",
+          "action": "close"
+        }
+      ]
+    },
+    "innkeeper_sun_talk": {
+      "speaker": "孙掌柜 · 醉月客栈东家",
+      "portrait_id": "innkeeper_sun",
+      "body": "「哎哟，这不是沈仵作么！小店今晚真不巧，二楼东厢房住着盐帮的钱账房，正在和金陵来的贵客算账。几位爷要是没急事，喝壶热茶便请回吧。」",
+      "options": [
+        {
+          "text": "【套话打探】递上碎银并借话试探二楼交易细节",
+          "skill": "jibian", "threshold": 5,
+          "result_speaker": "孙掌柜", "result_portrait": "innkeeper_sun",
+          "result_text": "孙掌柜眼珠一转，压低嗓门道：「沈兄弟不是外人……二楼那个钱算盘紧张得很，点名只要后厨温的一壶陈年花雕，不让外人碰。窗角坐着那位穿酱褐马甲的客官，方才也一直在打量楼上呢。」\n【获得线索：后厨温酒可下药 + 窗角神秘客（花三爷）】",
+          "flag": "clue_wine_route"
+        },
+        {
+          "text": "先在客栈大堂四处看看",
+          "skill": "", "threshold": 0,
+          "result_speaker": "孙掌柜", "result_portrait": "innkeeper_sun",
+          "result_text": "「随意坐，随意坐，莫惹楼梯口那位盐帮大爷动火便是。」",
+          "action": "close"
+        }
+      ]
+    },
+    "waiter_xiaoer_talk": {
+      "speaker": "客栈店小二",
+      "portrait_id": "waiter_xiaoer",
+      "body": "「炉灶上这壶陈年花雕就快温好了，等会儿要端上二楼东厢房给钱先生和那位戴斗笠的贵客。客官莫挤后厨呀！」",
+      "options": [
+        {
+          "text": "【巧手下药】趁伙计转身添柴，将从药铺得来的「醉仙草」暗中混入烫酒",
+          "skill": "qiaoshou", "threshold": 5, "requires_flag": "has_sleep_herb",
+          "result_speaker": "苏半夏（暗中得手）", "result_portrait": "subanxia",
+          "result_text": "苏半夏袖口微拂，一撮无色无味的醉仙草粉已悄然融进烫酒壶中。片刻后伙计端酒上楼，二楼东厢房传出沉闷倒地声。\n【二楼盐帮账房与暗卫已陷入昏沉破势】",
+          "flag": "upstairs_poisoned"
+        },
+        {
+          "text": "不动声色退出后厨",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "若先去西街药铺找陈老掌柜弄到「醉仙草」，这壶烫酒便能不费一兵一卒放倒楼上众人。",
+          "action": "close"
+        }
+      ]
+    },
+    "huasanye_talk": {
+      "speaker": "花三爷 · 江南神偷百晓生",
+      "portrait_id": "huasanye",
+      "body": "「嘿，沈老弟，别瞪着我了。二楼东厢房里头压着张能把沧州盐道掀个底朝天的『盐引密契』，还有半页跟当年寒鸦谷有关的旧账。怎么着，打算硬闯，还是干脆把三爷请入你的小队一起发财？」",
+      "options": [
+        {
+          "text": "【邀入青溪小队】以寒鸦旧案重利相约，正式请花三爷入伙同行",
+          "skill": "jibian", "threshold": 5, "requires_not_flag": "huasanye_recruited",
+          "result_speaker": "花三爷（展扇大笑）", "result_portrait": "huasanye",
+          "result_text": "花三爷唰地合上玄铁折扇起身拱手：「痛快！沈家沉银旧案水深鱼肥，单打独斗哪有四个人搭台唱戏热闹？从今往后，撬锁摸袋、打听风声全交给我花三爷。这两根铁丝送你，开锁用。」\n【同伴加入：花三爷入队（巧手 9 / 机变 8）】",
+          "flag": "huasanye_recruited",
+          "action": "recruit_huasanye"
+        },
+        {
+          "text": "【重金结义】掷出 25 两碎银请花三爷即刻出山助拳",
+          "skill": "", "threshold": 0, "requires_not_flag": "huasanye_recruited", "cost_silver": 25,
+          "result_speaker": "花三爷（眉开眼笑）", "result_portrait": "huasanye",
+          "result_text": "花三爷指尖一弹接住碎银收入袖中，笑道：「沈老弟果然爽快。有钱能使鬼推磨，何况三爷本就看盐帮不顺眼。走，去青溪渡走一遭。」\n【支出 25 两碎银 · 同伴加入：花三爷入队】",
+          "flag": "huasanye_recruited",
+          "action": "recruit_huasanye_paid"
+        },
+        {
+          "text": "【结盟潜入】请花三爷指点二楼后窗锁扣与暗格",
+          "skill": "qiaoshou", "threshold": 5, "requires_not_flag": "has_lockpick",
+          "result_speaker": "花三爷", "result_portrait": "huasanye",
+          "result_text": "花三爷压低嗓音笑道：「二楼东厢书案底下有个暗扣，拿我这枚铁丝撬锁器一捅就开。楼上那提刑司暗卫和钱算盘本来就各怀鬼胎，你上楼直接拿话点破，或者趁他们喝完酒去摸，都划算。」\n【获得：万能铁丝撬锁器 ×2（可撬取二楼盐引密契与地下盐窖铁箱）】",
+          "flag": "has_lockpick"
+        },
+        {
+          "text": "暂且记下，我先去客栈上下打探一番",
+          "skill": "", "threshold": 0,
+          "result_speaker": "花三爷", "result_portrait": "huasanye",
+          "result_text": "「三爷就在窗角喝茶候着，啥时候想拉我入伙，随时过来搭话便是！」",
+          "action": "close"
+        }
+      ]
+    },
+    "huasanye_camp_talk": {
+      "speaker": "花三爷 · 醉月客栈休整中",
+      "portrait_id": "huasanye",
+      "body": "花三爷翘着二郎腿啜了口松萝茶，摇着玄铁折扇笑道：「沈老弟，外面风声紧不紧？三爷茶喝够了。要开锁，叫我。」",
+      "options": [
+        {
+          "text": "【归队】叫花三爷一起走",
+          "skill": "", "threshold": 0,
+          "result_speaker": "花三爷", "result_portrait": "huasanye",
+          "result_text": "「好嘞！三爷这就归队！」",
+          "action": "camp_rejoin_huasanye"
+        },
+        {
+          "text": "【编队】看看带谁同行",
+          "skill": "", "threshold": 0,
+          "result_speaker": "花三爷", "result_portrait": "huasanye",
+          "result_text": "「成，看看今天带哪几位好手出门。」",
+          "action": "open_party_roster"
+        },
+        {
+          "text": "先在客栈继续替我盯着楼上动静",
+          "skill": "", "threshold": 0,
+          "result_speaker": "花三爷", "result_portrait": "huasanye",
+          "result_text": "「放心，有风吹草动逃不过三爷的耳目。」",
+          "action": "close"
+        }
+      ]
+    },
+    "reserve_companion_talk": {
+      "speaker": "暂歇同伴 · 醉月客栈候命",
+      "portrait_id": "subanxia",
+      "body": "「你回来了。客栈这边安稳，缺人手随时叫我。」",
+      "options": [
+        {
+          "text": "【归队】一起走",
+          "skill": "", "threshold": 0,
+          "result_speaker": "同伴", "result_portrait": "subanxia",
+          "result_text": "「好，这就随你动身。」",
+          "action": "camp_rejoin_active"
+        },
+        {
+          "text": "【编队】看看带谁同行",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "展开侠客名册，重新安排同行人手。",
+          "action": "open_party_roster"
+        },
+        {
+          "text": "暂且在此歇息片刻",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "「有事我再来寻你。」",
+          "action": "close"
+        }
+      ]
+    },
+    "qian_suanpan_talk": {
+      "speaker": "钱算盘 · 盐帮账房先生",
+      "portrait_id": "qian_suanpan",
+      "body": "「谁准你们闯进东厢房的？！这桌上的盐引密契可是徽州程氏大东家亲自押运的账目！旁边这位可是金陵提刑司来的大人，识相的立刻滚下楼！」",
+      "options": [
+        {
+          "text": "【揭穿黑吃黑】亮出河畔寒蝉散毒证，当面挑破提刑司暗卫要杀钱算盘灭口",
+          "skill": "jibian", "threshold": 5, "requires_flag": "clue_poison_found",
+          "result_speaker": "提刑司暗卫（寒芒骤起）", "result_portrait": "spy_archer",
+          "result_text": "暗卫斗笠下双目骤寒，腕弩抬起。钱算盘脸色煞白，算盘摔落一地，将盐引密契塞向你只求活命：「拿去！拿去！人是我毒的，可药是他们给的——」\n【获得：徽州盐引密契（离间智取）】",
+          "flag": "got_salt_permit"
+        },
+        {
+          "text": "【趁昏取契】楼上二人已被醉仙草迷得手脚发软，直接顺走书案盐引密契",
+          "skill": "", "threshold": 0, "requires_flag": "upstairs_poisoned",
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "钱算盘伏案昏睡，暗卫单膝跪地难以运劲。你从容卷起书案上的《徽州盐引密契》，连同暗格里的寒鸦旧账一并收入怀中。\n【获得：徽州盐引密契（下毒得手）】",
+          "flag": "got_salt_permit"
+        },
+        {
+          "text": "【威势压迫】剑锋指喉，逼钱算盘交出盐引密契",
+          "skill": "weishi", "threshold": 7,
+          "result_speaker": "钱算盘（浑身发抖）", "result_portrait": "qian_suanpan",
+          "result_text": "冷锋逼人，钱算盘连退三步撞翻屏风，哆嗦着交出书案密契：「饶命！这账本上写着『寒鸦沉银』流向徽州聚银庄的暗印，全给你。」\n【获得：徽州盐引密契（威势迫降）】",
+          "flag": "got_salt_permit"
+        },
+        {
+          "text": "【掀桌强夺】废话少说，直接拔剑在东厢房硬抢《徽州盐引密契》",
+          "skill": "", "threshold": 0,
+          "result_speaker": "钱算盘（拍案尖叫）", "result_portrait": "qian_suanpan",
+          "result_text": "「反了反了！厢房护法、暗卫大人，把这伙狂徒拿下！」\n【原地开战：醉月客栈二楼】",
+          "action": "start_inn_2f_battle"
+        },
+        {
+          "text": "先退下二楼，从长计议",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你冷冷扫视书案与暗卫一眼，缓步退向楼梯口。",
+          "action": "close"
+        }
+      ]
+    },
+    "master_zhou_talk": {
+      "speaker": "周镇山 · 清风武馆馆主",
+      "portrait_id": "master_zhou",
+      "body": "「沈老弟登门，可是为了拱桥下那桩命案？九幽盐帮这两月在青溪渡横行霸道，老夫早想出手整顿，奈何前日练功岔气……唉，心有余而力不足。」",
+      "options": [
+        {
+          "text": "【内察识伤】细察周馆主气息滞涩处，施针替其疏通暗伤",
+          "skill": "neicha", "threshold": 6,
+          "result_speaker": "周镇山（拱手大喜）", "result_portrait": "master_zhou",
+          "result_text": "一眼点出周馆主左肺经脉瘀滞，三针下去，周镇山长舒一口浊气，精气神顿振。\n「好眼力，好医术。今日沈老弟若要动盐帮，老夫亲率清风武馆弟子替你堵住客栈前街。」\n【获得助力：清风武馆结盟】",
+          "flag": "wuguan_allied"
+        },
+        {
+          "text": "告辞，改日再向周馆主请教武学",
+          "skill": "", "threshold": 0,
+          "result_speaker": "周镇山", "result_portrait": "master_zhou",
+          "result_text": "「江湖险恶，沈老弟万事小心。」",
+          "action": "close"
+        }
+      ]
+    },
+    "apothecary_chen_talk": {
+      "speaker": "陈老掌柜 · 青溪药铺掌柜",
+      "portrait_id": "apothecary_chen",
+      "body": "「咳咳……沈小哥、苏姑娘来了。要抓跌打金疮药还是驱寒汤？今日镇上不太平，盐帮那伙人方才还来问我借地窖囤货呢。」",
+      "options": [
+        {
+          "text": "【毒理切口】请苏半夏辨药讨要一包无色「醉仙草」",
+          "skill": "jianshi", "threshold": 6,
+          "result_speaker": "陈老掌柜", "result_portrait": "apothecary_chen",
+          "result_text": "陈老掌柜闻言微惊，仔细端详苏半夏片刻，低声从百子柜最底格摸出一个油纸包：「原来姑娘出身药王谷……这包醉仙草只迷人不伤命，拿去对付客栈里那帮恶客正好。顺便说一句，我这屋后石梯底下便是旧盐窖，他们藏了口铁箱在里头。」\n【获得：醉仙草 · 盐窖密箱线索】",
+          "flag": "has_sleep_herb"
+        },
+        {
+          "text": "顺道下屋后石梯查探地下盐窖",
+          "skill": "", "threshold": 0,
+          "result_speaker": "陈老掌柜", "result_portrait": "apothecary_chen",
+          "result_text": "「窖里潮湿阴冷，当心脚下青苔石阶。」",
+          "action": "close"
+        }
+      ]
+    },
+    "cellar_chest_inspect": {
+      "speaker": "地下盐窖 · 徽州程氏铁箍密箱",
+      "portrait_id": "shenjuan",
+      "body": "潮湿石窖深处，几口巨大花雕酒缸与盖着「徽州程氏」朱印的私盐麻袋后面，藏着一只沉重的铜锁铁箍木箱。",
+      "options": [
+        {
+          "text": "【巧手撬锁】撬开铜锁，查验箱内盐政暗账与寒鸦谷密信",
+          "skill": "qiaoshou", "threshold": 5,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "咔哒一声铜锁应声弹开。箱内躺着半册《沧州九渡私盐洗银账》——十五年前寒鸦谷消失的三百万两官银，果然经由徽州程氏盐号洗了出去，账尾买主只记作一个朱笔「东南」。\n【获得铁证：徽州洗银密账】",
+          "flag": "clue_cellar_ledger"
+        },
+        {
+          "text": "合上箱盖，暂不打草惊蛇",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你抹去箱面指纹，记下程氏暗印，顺东侧暗道即可直通河岸大码头。",
+          "action": "close"
+        }
+      ]
+    },
+    "teahouse_rumor_talk": {
+      "speaker": "听雨茶肆 · 说书老先生",
+      "portrait_id": "apothecary_chen",
+      "body": "「啪！」醒木一拍，茶香四溢。「各位看官可曾听闻？十五年前寒鸦谷那三百万两赈灾官银根本没沉底，近来沧州九渡上上下下的盐船夜夜吃水深得反常，连徽州程氏别院都添了两班佩刀家丁！」",
+      "options": [
+        {
+          "text": "【见识印证】顺着话头打听徽州程氏别院与漕运盐栈的夜间动静",
+          "skill": "jianshi", "threshold": 5,
+          "result_speaker": "说书老先生", "result_portrait": "apothecary_chen",
+          "result_text": "老先生压低声音：「程氏别院就在北横街东头，东岸那座大盐栈半夜常有蒙面船夫抬铁箱进出。小哥若要去探，小心点儿！」",
+          "flag": "clue_cheng_manor"
+        },
+        {
+          "text": "谢过老先生，继续在镇上走走",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你留下一枚铜板，转身走出茶肆。",
+          "action": "close"
+        }
+      ]
+    },
+    "smithy_iron_talk": {
+      "speaker": "青溪铁坊 · 赵铁匠",
+      "portrait_id": "master_zhou",
+      "body": "炉火映红半间铁坊，赵铁匠擦了把汗：「沈兄弟来了？你手里那枚残破寒鸦铁印……嘶，这淬火纹理不是江南路数，是塞北精铁配墨家冷锻模子打出来的！」",
+      "options": [
+        {
+          "text": "【内察追问】查问镇上近期有谁来打过暗器或铁箍箱锁",
+          "skill": "neicha", "threshold": 6,
+          "result_speaker": "赵铁匠", "result_portrait": "master_zhou",
+          "result_text": "赵铁匠压低嗓音：「前日傍晚有个戴斗笠的冷面客，拿着金陵提刑司腰牌来配过三把连弩箭匣，还特意问了西郊沈记旧镖局的废栈在何处。」",
+          "flag": "clue_smithy_spy"
+        },
+        {
+          "text": "多谢赵师傅指点",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你点头致谢，记下铁印来源。",
+          "action": "close"
+        }
+      ]
+    },
+    "shrine_stele_talk": {
+      "speaker": "青溪河神古祠 · 残碑",
+      "portrait_id": "shenjuan",
+      "body": "香案后半截斑驳石碑刻着沧州九渡古水道图，碑座夹缝里卡着半枚被火烧焦的镖局铜哨。",
+      "options": [
+        {
+          "text": "【见识细辨】拂去香灰辨认碑面标注的地下暗渠走向",
+          "skill": "jianshi", "threshold": 6,
+          "result_speaker": "苏半夏（代检成功）", "result_portrait": "subanxia",
+          "result_text": "苏半夏轻拂青苔：「这碑图画得清清楚楚——青溪渡西岸药铺底下那条前朝泄洪石渠，向东直通乌篷船大码头的水门！难怪盐帮能神不知鬼不觉运私盐进镇。」",
+          "flag": "clue_shrine_tunnel"
+        },
+        {
+          "text": "起身离祠",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你收好焦黑铜哨，步出古祠。",
+          "action": "close"
+        }
+      ]
+    },
+    "cellar_overseer_talk": {
+      "speaker": "疤面洪 · 地下盐窖管事",
+      "portrait_id": "cellar_overseer",
+      "body": "潮湿石窖里盐雾刺鼻，一名刀疤满脸的九幽盐帮管事横斧拦在铁箍密箱之前：「好大的狗胆！敢摸进陈掌柜屋下的私盐暗窖！水门外的弟兄们，抄家伙！」",
+      "options": [
+        {
+          "text": "【诈令乱阵】亮出盐帮暗号喝称黑面曹命水门速撤，趁其错愕抢先出手",
+          "skill": "jibian", "threshold": 6, "requires_not_flag": "_enc_payoff_open_cellar",
+          "result_speaker": "疤面洪（一时怔住）", "result_portrait": "cellar_overseer",
+          "result_text": "你沉声报出青溪水门暗号与徽州程氏字号，疤面洪与暗哨顿时疑神疑鬼、阵脚大乱。\n【地下盐窖伏兵首回合架势 -15，原地开战】",
+          "action": "start_cellar_battle_shaken"
+        },
+        {
+          "text": "【拔剑强闯】少废话，今日把这地下盐窖连同程氏暗账一并端了",
+          "skill": "", "threshold": 0,
+          "result_speaker": "疤面洪", "result_portrait": "cellar_overseer",
+          "result_text": "「找死！毒师、暗哨，封死水门退路，一个也别放走！」\n【原地开战：药铺地下盐窖】",
+          "action": "start_cellar_battle"
+        },
+        {
+          "text": "暂退石梯暗处，伺机潜行绕后",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你缓缓退向石梯阴影，另寻时机再行下手。",
+          "action": "close"
+        }
+      ]
+    },
+    "dock_boat_solo_depart": {
+      "speaker": "南岸渡口 · 系缆乌篷船",
+      "portrait_id": "shenjuan",
+      "body": "青溪老船夫已然身故，系在木栈下的乌篷船仍在晚风中轻晃。对照自老船夫遗物中得来的《水路遗册》，你已摸清沧州九渡下游暗礁与水道航标，可亲手解缆撑船北上。",
+      "options": [
+        {
+          "text": "【遗册指津 · 独狼启航】依照《水路遗册》亲自解缆撑篙，趁暮雨北入沧州九渡",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你解开湿滑麻绳跃上乌篷船头，竹篙一点离岸破雾，携青溪铁证孤帆北入沧州九渡。\n【孤舟夜渡：青溪序章事了，北入沧州】",
+          "action": "show_cg_departure"
+        },
+        {
+          "text": "暂且留在青溪渡继续搜查线索",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "你系紧缆绳，转身回到渡口长街。",
+          "action": "close"
+        }
+      ]
+    },
+    "kitchen_hearth_solo": {
+      "speaker": "醉月客栈后厨 · 温酒炉灶",
+      "portrait_id": "subanxia",
+      "body": "店小二已不在灶前，铜壶里的陈年花雕正咕嘟咕嘟冒着热气，稍后便会被端上二楼东厢房给钱算盘与暗卫。",
+      "options": [
+        {
+          "text": "【独狼下药】趁四下无人，将「醉仙草」直接倾入温热的陈年花雕壶中",
+          "skill": "", "threshold": 0, "requires_flag": "has_sleep_herb",
+          "result_speaker": "苏半夏", "result_portrait": "subanxia",
+          "result_text": "无色无味的醉仙草粉融进滚烫花雕，不多时楼上东厢传出酒盏坠地与闷哼声。\n【下毒得手：二楼敌阵已陷入昏沉破势】",
+          "flag": "upstairs_poisoned"
+        },
+        {
+          "text": "离开灶台",
+          "skill": "", "threshold": 0,
+          "result_speaker": "沈倦", "result_portrait": "shenjuan",
+          "result_text": "灶火仍旺，须先备妥「醉仙草」方可施计。",
+          "action": "close"
+        }
+      ]
+    }
+  }
+}

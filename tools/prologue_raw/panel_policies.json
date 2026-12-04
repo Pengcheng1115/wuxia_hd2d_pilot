@@ -1,0 +1,434 @@
+{
+  "shenjuan": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "subanxia": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "luqingshuang": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "huasanye": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "boss_cao": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "salt_bandit": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "spy_archer": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "qian_suanpan": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "master_zhou": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "innkeeper_sun": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "waiter_xiaoer": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "apothecary_chen": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "boatman_wu": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "dock_porter": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "female_vendor": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "scholar_youth": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "wuguan_disciple": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "artisan_smith": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "elder_angler": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "girl_apprentice": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "innkeeper_merchant": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "waiter_hawker": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "yinjiuniang": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "liqi_assassin": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "liu_ruyan": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hu_banxian": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "yan_tieyi": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "flip": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+}

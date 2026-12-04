@@ -1,0 +1,413 @@
+{
+  "chapter_id": "ch2_huizhou",
+  "case_title": "第二章 · 徽州盐引大会",
+  "_draft_notes": "Claude 2026-12-04 草案。剧情依据 docs/故事圣经_v1.md 与 docs/分幕细纲_v1.md 第二章；实现说明见 docs/剧本_第二章_徽州.md。所有 spawn / pos 为 null，等徽州地图建好后由实现方填写；sprite 路径是预定命名，资产未生成。本文件尚未被任何代码加载。",
+  "companions": [],
+  "moves": {
+    "bao_iron_abacus": {
+      "name": "铁算盘砸",
+      "ap": 2, "qi": 0, "cd": 0, "range": 2.4, "dmg": 26, "poise_dmg": 24, "knockback": 2.2,
+      "type": "attack", "enemy_only": true,
+      "tag": "钝击破势 24 · 击退 2.2m",
+      "desc": "鲍七抡起四十斤的精铁算盘横砸，算珠崩飞。"
+    },
+    "baicao_miasma": {
+      "name": "百草瘴",
+      "ap": 2, "qi": 0, "cd": 2, "range": 6.0, "dmg": 10, "poise_dmg": 14, "knockback": 0.0,
+      "surface": "poison", "surface_radius": 2.4,
+      "type": "area", "ranged": true, "enemy_only": true,
+      "tag": "毒雾地表 · 半径 2.4m",
+      "desc": "百草翁拂袖洒出一片青灰药粉，落地成瘴。遇火会爆。"
+    },
+    "baicao_needle_seal": {
+      "name": "封脉金针",
+      "ap": 2, "qi": 0, "cd": 3, "range": 5.5, "dmg": 8, "poise_dmg": 22, "knockback": 0.0,
+      "type": "attack", "ranged": true, "enemy_only": true,
+      "tag": "远程 · 重削架势 22",
+      "desc": "三枚金针专打气门，中者真气一滞。"
+    },
+    "hanya_frost_cut": {
+      "name": "寒鸦斩",
+      "ap": 2, "qi": 0, "cd": 0, "range": 2.6, "dmg": 22, "poise_dmg": 18, "knockback": 0.8,
+      "type": "attack", "enemy_only": true,
+      "tag": "近身 · 破势 18",
+      "desc": "寒鸦营死士的制式刀法，刀刀奔着筋脉去。"
+    },
+    "hanya_snare_net": {
+      "name": "铁丝捕网",
+      "ap": 2, "qi": 0, "cd": 3, "range": 5.0, "dmg": 6, "poise_dmg": 16, "knockback": 0.0,
+      "type": "control", "ranged": true, "enemy_only": true,
+      "tag": "远程 · 定身 1 回合",
+      "desc": "掷出带倒钩的铁丝网，罩住目标使其本回合不能移动。"
+    },
+    "chu_spear_sweep": {
+      "name": "边军横枪",
+      "ap": 2, "qi": 0, "cd": 1, "range": 3.4, "dmg": 25, "poise_dmg": 22, "knockback": 2.4,
+      "type": "attack", "enemy_only": true,
+      "tag": "长距横扫 · 击退 2.4m",
+      "desc": "褚怀山的枪是在边关马上练的，一扫就是一片。"
+    }
+  },
+  "encounter_enemies": {
+    "ch2_vault": [
+      {"id": "bao_qi", "name": "鲍七 · 聚银金库护院头", "role": "金库首领 · 铁算盘重击", "ai_archetype": "boss_commander", "tint": [1.0, 1.0, 1.0], "sprite_8dir": "res://assets/sprites/wuxia_8dir/bao_qi_sheet.png", "facing_deg": 90.0, "spawn": null, "max_hp": 168, "max_poise": 54, "ap_per_turn": 4, "move_per_ap": 3.3, "dmg": 24, "range": 2.4, "is_boss": true, "moves": ["bao_iron_abacus", "boss_iron_guard", "boss_rally"]},
+      {"id": "vault_guard_a", "name": "金库护院 · 甲", "role": "库道刀手 · 破势连斩", "ai_archetype": "vanguard_bruiser", "tint": [0.92, 0.9, 0.86], "sprite_8dir": "res://assets/sprites/wuxia_8dir/guard_bridge_sheet.png", "facing_deg": 90.0, "spawn": null, "max_hp": 96, "max_poise": 32, "ap_per_turn": 4, "move_per_ap": 3.6, "dmg": 18, "range": 2.4, "is_boss": false, "moves": ["bandit_slash", "bandit_shoulder_ram"]},
+      {"id": "vault_guard_b", "name": "金库护院 · 乙", "role": "库道弩手 · 远射", "ai_archetype": "tactical_archer", "tint": [0.92, 0.9, 0.86], "sprite_8dir": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png", "facing_deg": 90.0, "spawn": null, "max_hp": 80, "max_poise": 26, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 16, "range": 7.0, "is_boss": false, "moves": ["spy_rapid_bolt", "spy_backflip"]}
+    ],
+    "ch2_teahouse": [
+      {"id": "baicaoweng", "name": "百草翁 · 药王谷主", "role": "毒医宗师 · 毒瘴金针", "ai_archetype": "skirmisher_alchemist", "tint": [1.0, 1.0, 1.0], "sprite_8dir": "res://assets/sprites/wuxia_8dir/baicaoweng_sheet.png", "facing_deg": 180.0, "spawn": null, "max_hp": 150, "max_poise": 46, "ap_per_turn": 4, "move_per_ap": 3.4, "dmg": 18, "range": 5.5, "is_boss": true, "moves": ["baicao_miasma", "baicao_needle_seal", "bandit_salve"]},
+      {"id": "yaowang_disciple_a", "name": "药王谷药童", "role": "药童 · 泼毒游斗", "ai_archetype": "skirmisher_alchemist", "tint": [0.86, 0.95, 0.86], "sprite_8dir": "res://assets/sprites/wuxia_8dir/guard_plaza_sheet.png", "facing_deg": 180.0, "spawn": null, "max_hp": 72, "max_poise": 24, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 12, "range": 4.5, "is_boss": false, "moves": ["spy_poison_caltrop", "bandit_salve"]}
+    ],
+    "ch2_banquet": [
+      {"id": "chu_huaishan", "name": "褚怀山 · 宁靖王府押饷官", "role": "边军宿将 · 长枪横扫", "ai_archetype": "boss_commander", "tint": [1.0, 1.0, 1.0], "sprite_8dir": "res://assets/sprites/wuxia_8dir/chu_huaishan_sheet.png", "facing_deg": 0.0, "spawn": null, "max_hp": 182, "max_poise": 58, "ap_per_turn": 4, "move_per_ap": 3.4, "dmg": 25, "range": 3.4, "is_boss": true, "moves": ["chu_spear_sweep", "boss_iron_guard", "boss_rally"]},
+      {"id": "cheng_house_guard_a", "name": "程府护院 · 甲", "role": "护院 · 破势连斩", "ai_archetype": "vanguard_bruiser", "tint": [0.95, 0.92, 0.88], "sprite_8dir": "res://assets/sprites/wuxia_8dir/guard_bridge_sheet.png", "facing_deg": 0.0, "spawn": null, "max_hp": 94, "max_poise": 30, "ap_per_turn": 4, "move_per_ap": 3.6, "dmg": 18, "range": 2.4, "is_boss": false, "moves": ["bandit_slash", "bandit_shoulder_ram"]},
+      {"id": "cheng_house_guard_b", "name": "程府护院 · 乙", "role": "护院 · 泼酒游斗", "ai_archetype": "skirmisher_alchemist", "tint": [0.95, 0.92, 0.88], "sprite_8dir": "res://assets/sprites/wuxia_8dir/guard_plaza_sheet.png", "facing_deg": 0.0, "spawn": null, "max_hp": 88, "max_poise": 28, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 15, "range": 4.0, "is_boss": false, "moves": ["bandit_wine_toss", "bandit_salve"]},
+      {"id": "ningjing_guard", "name": "王府亲兵", "role": "亲兵 · 弩射", "ai_archetype": "tactical_archer", "tint": [0.9, 0.9, 0.95], "sprite_8dir": "res://assets/sprites/wuxia_8dir/spy_archer_sheet.png", "facing_deg": 0.0, "spawn": null, "max_hp": 84, "max_poise": 28, "ap_per_turn": 4, "move_per_ap": 3.6, "dmg": 17, "range": 7.0, "is_boss": false, "moves": ["spy_rapid_bolt", "spy_fire_bolt"]}
+    ],
+    "ch2_cheng_study": [
+      {"id": "cheng_wanjin", "name": "程万金 · 徽州程氏大东家", "role": "富商 · 不会武功（躲在护院后）", "ai_archetype": "skirmisher_alchemist", "tint": [1.0, 1.0, 1.0], "sprite_8dir": "res://assets/sprites/wuxia_8dir/cheng_wanjin_sheet.png", "facing_deg": 180.0, "spawn": null, "max_hp": 60, "max_poise": 10, "ap_per_turn": 3, "move_per_ap": 2.6, "dmg": 6, "range": 1.6, "is_boss": false, "moves": ["bandit_salve"]},
+      {"id": "cheng_bodyguard", "name": "程府贴身护卫", "role": "护卫首领 · 重劈", "ai_archetype": "boss_commander", "tint": [0.9, 0.88, 0.86], "sprite_8dir": "res://assets/sprites/wuxia_8dir/boss_cao_sheet.png", "facing_deg": 180.0, "spawn": null, "max_hp": 150, "max_poise": 48, "ap_per_turn": 4, "move_per_ap": 3.4, "dmg": 22, "range": 2.6, "is_boss": true, "moves": ["boss_cleave", "boss_shove_wave", "boss_iron_guard"]}
+    ],
+    "ch2_bamboo_ambush": [
+      {"id": "hanya_captain", "name": "寒鸦营伍长", "role": "寒鸦死士首领 · 寒鸦斩", "ai_archetype": "boss_commander", "tint": [0.86, 0.88, 0.95], "sprite_8dir": "res://assets/sprites/wuxia_8dir/hanya_soldier_sheet.png", "facing_deg": 90.0, "spawn": null, "max_hp": 160, "max_poise": 52, "ap_per_turn": 4, "move_per_ap": 3.7, "dmg": 23, "range": 2.6, "is_boss": true, "moves": ["hanya_frost_cut", "hanya_snare_net", "boss_rally"]},
+      {"id": "hanya_soldier_a", "name": "寒鸦营死士 · 甲", "role": "死士 · 寒鸦斩", "ai_archetype": "vanguard_bruiser", "tint": [0.86, 0.88, 0.95], "sprite_8dir": "res://assets/sprites/wuxia_8dir/hanya_soldier_sheet.png", "facing_deg": 90.0, "spawn": null, "max_hp": 98, "max_poise": 32, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 19, "range": 2.6, "is_boss": false, "moves": ["hanya_frost_cut", "bandit_shoulder_ram"]},
+      {"id": "hanya_soldier_b", "name": "寒鸦营死士 · 乙", "role": "死士 · 捕网", "ai_archetype": "tactical_archer", "tint": [0.86, 0.88, 0.95], "sprite_8dir": "res://assets/sprites/wuxia_8dir/hanya_soldier_sheet.png", "facing_deg": 90.0, "spawn": null, "max_hp": 86, "max_poise": 28, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 15, "range": 5.0, "is_boss": false, "moves": ["hanya_snare_net", "spy_rapid_bolt"]},
+      {"id": "hanya_soldier_c", "name": "寒鸦营死士 · 丙", "role": "死士 · 寒鸦斩", "ai_archetype": "vanguard_bruiser", "tint": [0.86, 0.88, 0.95], "sprite_8dir": "res://assets/sprites/wuxia_8dir/hanya_soldier_sheet.png", "facing_deg": 90.0, "spawn": null, "max_hp": 98, "max_poise": 32, "ap_per_turn": 4, "move_per_ap": 3.8, "dmg": 19, "range": 2.6, "is_boss": false, "moves": ["hanya_frost_cut", "bandit_slash"]}
+    ]
+  },
+  "town_npcs": [
+    {"id": "wang_yuanwai", "name": "汪员外", "title": "扬州盐商", "sprite_8dir": "res://assets/sprites/wuxia_8dir/wang_yuanwai_sheet.png", "spawn": null, "facing_deg": 0.0, "building_id": "", "floor_idx": 0, "dialogue_id": "ch2_wang_yuanwai_talk", "hint": "[E] 与牌坊下摇扇的盐商「汪员外」搭话"},
+    {"id": "liu_ruyan_hz", "name": "柳如烟", "title": "戏班琴师", "sprite_8dir": "res://assets/sprites/wuxia_8dir/liu_ruyan_sheet.png", "spawn": null, "facing_deg": 0.0, "building_id": "hz_opera_tea_house", "floor_idx": 0, "dialogue_id": "ch2_liu_ruyan_talk", "hint": "[E] 与戏班后台的「柳如烟」说话"},
+    {"id": "cheng_gatekeeper", "name": "老葛", "title": "程府门房", "sprite_8dir": "res://assets/sprites/wuxia_8dir/waiter_xiaoer_sheet.png", "spawn": null, "facing_deg": 180.0, "building_id": "", "floor_idx": 0, "dialogue_id": "ch2_cheng_gate_talk", "hint": "[E] 程府正门"},
+    {"id": "kong_er", "name": "孔二", "title": "聚银钱庄账房", "sprite_8dir": "res://assets/sprites/wuxia_8dir/qian_suanpan_sheet.png", "spawn": null, "facing_deg": 90.0, "building_id": "hz_juyin_bank", "floor_idx": 0, "dialogue_id": "ch2_kong_er_talk", "hint": "[E] 与钱庄柜台后的账房「孔二」搭话"},
+    {"id": "bao_qi_npc", "name": "鲍七", "title": "聚银金库护院头", "sprite_8dir": "res://assets/sprites/wuxia_8dir/bao_qi_sheet.png", "spawn": null, "facing_deg": 90.0, "building_id": "hz_juyin_bank", "floor_idx": -1, "dialogue_id": "ch2_bao_qi_talk", "hint": "[E] 金库铁门前的「鲍七」"},
+    {"id": "baicaoweng_npc", "name": "百草翁", "title": "药王谷主", "sprite_8dir": "res://assets/sprites/wuxia_8dir/baicaoweng_sheet.png", "spawn": null, "facing_deg": 180.0, "building_id": "hz_opera_tea_house", "floor_idx": 1, "dialogue_id": "ch2_baicaoweng_talk", "hint": "[E] 茶戏楼二楼雅座的白发老者「百草翁」"},
+    {"id": "cheng_wanjin_npc", "name": "程万金", "title": "徽州程氏大东家", "sprite_8dir": "res://assets/sprites/wuxia_8dir/cheng_wanjin_sheet.png", "spawn": null, "facing_deg": 180.0, "building_id": "hz_cheng_mansion", "floor_idx": 0, "dialogue_id": "ch2_banquet_cheng_talk", "hint": "[E] 主位上的「程万金」"},
+    {"id": "shen_zhongping_npc", "name": "沈仲平", "title": "程氏大管事", "sprite_8dir": "res://assets/sprites/wuxia_8dir/shen_zhongping_sheet.png", "spawn": null, "facing_deg": 180.0, "building_id": "hz_cheng_mansion", "floor_idx": 0, "dialogue_id": "ch2_uncle_talk", "hint": "[E] 席间盯着你的青衫管事"},
+    {"id": "chu_huaishan_npc", "name": "褚怀山", "title": "王府押饷官", "sprite_8dir": "res://assets/sprites/wuxia_8dir/chu_huaishan_sheet.png", "spawn": null, "facing_deg": 180.0, "building_id": "hz_cheng_mansion", "floor_idx": 0, "dialogue_id": "ch2_envoy_talk", "hint": "[E] 上席那位不喝酒的武官"},
+    {"id": "cheng_study_door", "name": "程府书房", "title": "内院", "sprite_8dir": "", "spawn": null, "facing_deg": 0.0, "building_id": "hz_cheng_mansion", "floor_idx": 1, "dialogue_id": "ch2_cheng_study_talk", "hint": "[E] 推开内院书房的门"}
+  ],
+  "wine_jars": [],
+  "containers": [
+    {"id": "ch2_vault_ledger_chest", "name": "聚银金库 · 总账铁柜", "kind": "strongbox", "building_id": "hz_juyin_bank", "floor_idx": -1, "pos": null, "locked": true, "lock_dc": 8, "key_id": "key_juyin_vault", "is_private": true, "owner_id": "cheng_wanjin", "silver": 120, "items": [{"id": "clue_ch2_cheng_master_ledger", "qty": 1}, {"id": "misc_silver_ingot", "qty": 2}]},
+    {"id": "ch2_baicao_medicine_box", "name": "百草翁随身药箱", "kind": "chest", "building_id": "hz_opera_tea_house", "floor_idx": 1, "pos": null, "locked": true, "lock_dc": 7, "key_id": "", "is_private": true, "owner_id": "baicaoweng", "silver": 30, "items": [{"id": "clue_ch2_hanchan_batch", "qty": 1}, {"id": "con_jinchuang", "qty": 2}]},
+    {"id": "ch2_cheng_study_cabinet", "name": "程府书房 · 紫檀暗柜", "kind": "strongbox", "building_id": "hz_cheng_mansion", "floor_idx": 1, "pos": null, "locked": true, "lock_dc": 8, "key_id": "key_cheng_study", "is_private": true, "owner_id": "cheng_wanjin", "silver": 200, "items": [{"id": "clue_ch2_cheng_private_ledger", "qty": 1}, {"id": "key_cheng_pass", "qty": 1}]}
+  ],
+  "story_cgs": {
+    "ch2_huizhou_arrival": {
+      "path": "res://assets/cg/cg_ch2_01_huizhou_gate.png",
+      "title": "第二章 · 徽州白墙",
+      "caption": "马头墙一重高过一重，巷子窄得只容一顶轿子。整座城的银子都姓程。"
+    },
+    "ch2_banquet": {
+      "path": "res://assets/cg/cg_ch2_02_cheng_banquet.png",
+      "title": "第二章 · 盐引大会",
+      "caption": "程府前厅灯火通明，满座盐商举杯。上席坐着一个不喝酒的武官，青衫管事站在东家身后，一直看着门口。"
+    }
+  },
+  "item_defs": {
+    "clue_ch2_invite": {"name": "程府盐引大会请帖", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "烫金请帖，凭此可入程府盐引大会前厅。"},
+    "clue_ch2_cheng_master_ledger": {"name": "程氏总账", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "聚银钱庄金库铁柜中的程氏盐号总账，内有宁靖王府押饷官印记。"},
+    "clue_ch2_cheng_private_ledger": {"name": "程万金私账", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "程府书房紫檀暗柜中的手抄私账，记录洗银去向与王府往来。"},
+    "clue_ch2_hanchan_antidote": {"name": "寒蝉散解方", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "药王谷秘制寒蝉散的解毒药方。"},
+    "clue_ch2_hanchan_batch": {"name": "一批寒蝉散", "category": "consumable", "rarity": "rare", "value": 45, "weight_alert": 3, "desc": "百草翁随身药箱中的寒蝉散成药，可作投掷毒药。"},
+    "clue_ch2_hanya_seal_live": {"name": "寒鸦营活铁印", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "徽州城外寒鸦营死士身上缴获的冷锻铁印。"},
+    "key_juyin_vault": {"name": "聚银金库铁钥", "category": "key", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "鲍七随身携带的聚银钱庄总账铁柜钥匙。"},
+    "key_cheng_study": {"name": "程府书房暗柜钥", "category": "key", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "开启程万金内院书房紫檀暗柜的铜钥。"},
+    "key_cheng_pass": {"name": "程家通行手令", "category": "key", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "程氏盐号出入后门与水路船只的通行腰牌。"}
+  },
+  "on_item_acquired": {
+    "clue_ch2_invite": [
+      {"op": "set_flag", "flag": "has_ch2_invite"}
+    ],
+    "clue_ch2_cheng_master_ledger": [
+      {"op": "set_flag", "flag": "has_ch2_ledger"},
+      {"op": "set_flag", "flag": "ch2_ningjing_revealed"},
+      {"op": "set_flag", "flag": "story_ningjing_revealed"},
+      {"op": "inc_counter", "key": "evidence_laundering", "delta": 1, "once_flag": "_ev_laundering_ch2"}
+    ],
+    "clue_ch2_cheng_private_ledger": [
+      {"op": "set_flag", "flag": "has_ch2_ledger"},
+      {"op": "set_flag", "flag": "ch2_ningjing_revealed"},
+      {"op": "set_flag", "flag": "story_ningjing_revealed"},
+      {"op": "inc_counter", "key": "evidence_laundering", "delta": 1, "once_flag": "_ev_laundering_ch2"}
+    ],
+    "clue_ch2_hanchan_antidote": [
+      {"op": "set_flag", "flag": "has_hanchan_antidote"}
+    ],
+    "key_juyin_vault": [
+      {"op": "set_flag", "flag": "has_juyin_vault_key"}
+    ]
+  },
+  "on_npc_dead": {
+    "bao_qi": [
+      {"op": "add_item", "item_id": "key_juyin_vault", "qty": 1, "unique": true}
+    ],
+    "baicaoweng": [
+      {"op": "add_item", "item_id": "clue_ch2_hanchan_antidote", "qty": 1, "unique": true},
+      {"op": "set_flag", "flag": "has_hanchan_antidote"},
+      {"op": "set_flag", "flag": "ch2_baicao_resolved"}
+    ],
+    "cheng_wanjin": [
+      {"op": "add_item", "item_id": "key_cheng_study", "qty": 1, "unique": true},
+      {"op": "unlock_container", "container_id": "ch2_cheng_study_cabinet"},
+      {"op": "set_flag", "flag": "ch2_cheng_resolved"}
+    ],
+    "chu_huaishan": [
+      {"op": "set_flag", "flag": "ch2_ningjing_revealed"},
+      {"op": "set_flag", "flag": "story_ningjing_revealed"}
+    ]
+  },
+  "encounter_round_events": {
+    "ch2_bamboo_ambush": [
+      {
+        "round": 3,
+        "once_key": "ch2_bamboo_ambush_r3_baiya",
+        "dialogue_id": "ch2_baiya_cameo",
+        "remove_enemies": ["hanya_captain"],
+        "count_as_player_kill": false,
+        "set_flags": ["ch2_baiya_intervened"]
+      }
+    ]
+  },
+  "action_defs": {
+    "show_cg_ch2_arrival": [
+      {"op": "show_cg", "cg_key": "ch2_huizhou_arrival", "once_flag": "ch2_arrival_cg_shown"}
+    ],
+    "ch2_give_invite": [
+      {"op": "add_item", "item_id": "clue_ch2_invite", "qty": 1, "unique": true},
+      {"op": "set_flag", "flag": "has_ch2_invite"}
+    ],
+    "ch2_enter_banquet": [
+      {"op": "set_flag", "flag": "ch2_banquet_started"},
+      {"op": "set_flag", "flag": "ch2_banquet_ready"},
+      {"op": "show_cg", "cg_key": "ch2_banquet", "once_flag": "ch2_banquet_cg_shown"},
+      {"op": "move_npc", "npc_id": "cheng_wanjin_npc", "building_id": "hz_cheng_mansion", "floor_idx": 0, "pos": null},
+      {"op": "move_npc", "npc_id": "shen_zhongping_npc", "building_id": "hz_cheng_mansion", "floor_idx": 0, "pos": null},
+      {"op": "move_npc", "npc_id": "chu_huaishan_npc", "building_id": "hz_cheng_mansion", "floor_idx": 0, "pos": null},
+      {"op": "autosave", "reason": "进入程府盐引大会"}
+    ],
+    "ch2_enter_search": [
+      {"op": "set_flag", "flag": "ch2_banquet_started"},
+      {"op": "set_flag", "flag": "ch2_search_mode"},
+      {"op": "set_flag", "flag": "ch2_study_door_unlocked"},
+      {"op": "remove_npc", "npc_id": "chu_huaishan_npc"},
+      {"op": "autosave", "reason": "提刑司搜府"}
+    ],
+    "ch2_unlock_vault_backdoor": [
+      {"op": "set_flag", "flag": "ch2_vault_backdoor_open"},
+      {"op": "spawn_trigger", "id": "ch2_vault_backdoor_entry", "dialogue_id": "", "hint": "[E] 钱庄后墙暗门（通往地下金库）", "building_id": "hz_juyin_bank", "floor_idx": 0, "pos": null}
+    ],
+    "ch2_vault_lure": [
+      {"op": "set_flag", "flag": "ch2_vault_lured"},
+      {"op": "set_flag", "flag": "ch2_vault_guard_a_lured"},
+      {"op": "move_npc", "npc_id": "bao_qi_npc", "building_id": "hz_cheng_mansion", "floor_idx": 0, "pos": null}
+    ],
+    "ch2_baicao_resolve": [
+      {"op": "set_flag", "flag": "ch2_baicao_resolved"},
+      {"op": "add_item", "item_id": "clue_ch2_hanchan_antidote", "qty": 1, "unique": true, "if_not_flag": "ch2_baicao_exposed"},
+      {"op": "set_flag", "flag": "has_hanchan_antidote", "if_not_flag": "ch2_baicao_exposed"},
+      {"op": "autosave", "reason": "百草翁事件结算"}
+    ],
+    "ch2_uncle_resolve": [
+      {"op": "set_flag", "flag": "ch2_uncle_resolved"},
+      {"op": "spawn_trigger", "id": "ch2_uncle_garden_talk", "dialogue_id": "ch2_uncle_garden_talk", "hint": "[E] 后园假山：与沈仲平密谈", "building_id": "hz_cheng_mansion", "floor_idx": 0, "pos": null, "if_flag": "ch2_uncle_recognized"}
+    ],
+    "ch2_give_cheng_pass": [
+      {"op": "add_item", "item_id": "key_cheng_pass", "qty": 1, "unique": true},
+      {"op": "set_flag", "flag": "has_cheng_pass"}
+    ],
+    "ch2_cheng_resolve": [
+      {"op": "set_flag", "flag": "ch2_cheng_resolved"},
+      {"op": "remove_npc", "npc_id": "cheng_wanjin_npc", "if_flag": "ch2_cheng_raided"},
+      {"op": "add_silver", "amount": 800, "if_flag": "ch2_cheng_extorted", "once_flag": "_ch2_cheng_extorted_paid"},
+      {"op": "add_item", "item_id": "key_cheng_pass", "qty": 1, "unique": true, "if_flag": "ch2_cheng_extorted"},
+      {"op": "set_flag", "flag": "has_cheng_pass", "if_flag": "ch2_cheng_extorted"},
+      {"op": "set_flag", "flag": "npc_dead_cheng_wanjin", "if_flag": "ch2_cheng_assassinated"},
+      {"op": "remove_npc", "npc_id": "cheng_wanjin_npc", "mark_dead": true, "if_flag": "ch2_cheng_assassinated"},
+      {"op": "add_item", "item_id": "key_cheng_study", "qty": 1, "unique": true, "if_flag": "ch2_cheng_assassinated"},
+      {"op": "unlock_container", "container_id": "ch2_cheng_study_cabinet", "if_flag": "ch2_cheng_assassinated"},
+      {"op": "autosave", "reason": "处置程万金"}
+    ],
+    "ch2_finish": [
+      {"op": "set_flag", "flag": "ch2_complete"},
+      {"op": "complete_map_node", "node_id": "huizhou_city"},
+      {"op": "unlock_map_node", "node_id": "fengling_inn", "if_flag_count_gte": {"flags": ["ch2_complete", "ch3_complete", "ch4_complete"], "min": 2}},
+      {"op": "set_flag", "flag": "ch5_fengling_unlocked", "if_flag_count_gte": {"flags": ["ch2_complete", "ch3_complete", "ch4_complete"], "min": 2}},
+      {"op": "autosave", "reason": "第二章完成"}
+    ],
+    "show_cg_ch2_banquet": [
+      {"op": "show_cg", "cg_key": "ch2_banquet"}
+    ],
+    "start_ch2_vault_battle": [
+      {"op": "start_encounter", "encounter_id": "ch2_vault", "mode": "normal", "remove_enemies": ["vault_guard_a"], "if_flag": "ch2_vault_guard_a_lured"},
+      {"op": "start_encounter", "encounter_id": "ch2_vault", "mode": "normal", "if_not_flag": "ch2_vault_guard_a_lured"}
+    ],
+    "start_ch2_vault_battle_shaken": [
+      {"op": "start_encounter", "encounter_id": "ch2_vault", "mode": "shaken", "remove_enemies": ["vault_guard_a"]}
+    ],
+    "start_ch2_teahouse_battle": [
+      {"op": "start_encounter", "encounter_id": "ch2_teahouse", "mode": "normal"}
+    ],
+    "start_ch2_banquet_battle": [
+      {"op": "start_encounter", "encounter_id": "ch2_banquet", "mode": "normal"}
+    ],
+    "start_ch2_study_battle": [
+      {"op": "start_encounter", "encounter_id": "ch2_cheng_study", "mode": "normal"}
+    ],
+    "start_ch2_ambush_battle": [
+      {"op": "start_encounter", "encounter_id": "ch2_bamboo_ambush", "mode": "normal"}
+    ],
+    "start_ch2_ambush_battle_shaken": [
+      {"op": "start_encounter", "encounter_id": "ch2_bamboo_ambush", "mode": "shaken"}
+    ]
+  },
+  "dialogues": {
+    "ch2_wang_yuanwai_talk": {
+      "speaker": "汪员外 · 扬州盐商",
+      "portrait_id": "wang_yuanwai",
+      "body": "牌坊底下，一个胖盐商摇着洒金扇，袖口露出半截烫金请帖。「明晚程府开盐引大会，一张帖子值三千两。没帖子的，连程家的狗都见不着。」",
+      "options": [
+        {"text": "【巧手 · 顺手摸帖】趁他转身吆喝轿夫，从袖口抽走请帖", "skill": "qiaoshou", "threshold": 7, "requires_not_flag": "has_ch2_invite", "result_speaker": "汪员外（浑然不觉）", "result_portrait": "wang_yuanwai", "result_text": "扇子还在摇，袖口已经空了。汪员外上了轿，嘴里还在念叨三千两。\n【获得：程府盐引大会请帖】", "flag": "ch2_invite_stolen", "action": "ch2_give_invite"},
+        {"text": "【机变 · 冒充盐商】亮出青溪渡缴获的《徽州盐引密契》，自称沧州九渡来的新客", "skill": "jibian", "threshold": 5, "requires_flag": "got_salt_permit", "requires_not_flag": "has_ch2_invite", "result_speaker": "汪员外（换了笑脸）", "result_portrait": "wang_yuanwai", "result_text": "汪员外看见密契上程氏的朱印，扇子一合：「原来是自家人。我这儿多一张帖子，原是给一个死了的伙计留的。拿去，明晚席上替我美言两句。」\n【获得：程府盐引大会请帖】", "flag": "ch2_invite_forged", "action": "ch2_give_invite"},
+        {"text": "【机变 · 冒充盐商】空口自称沧州九渡来的新客，要一张帖子", "skill": "jibian", "threshold": 7, "requires_not_flag": "has_ch2_invite", "result_speaker": "汪员外（将信将疑）", "result_portrait": "wang_yuanwai", "result_text": "汪员外上下打量你半天，从袖里摸出一张帖子：「沧州九渡的人都狠，我惹不起。拿去，别说是我给的。」\n【获得：程府盐引大会请帖】", "flag": "ch2_invite_forged", "action": "ch2_give_invite"},
+        {"text": "打听程府和盐引大会", "skill": "", "threshold": 0, "result_speaker": "汪员外", "result_portrait": "wang_yuanwai", "result_text": "「程大东家今年手笔大，听说王府来了人，要包下明年一半的盐引。程府的银子都存在西街聚银钱庄，大会那晚，钱庄的护院全要调去程府撑场面。」\n【获得线索：大会当晚，聚银钱庄防守空虚】", "flag": "ch2_vault_lead"},
+        {"text": "告辞", "skill": "", "threshold": 0, "result_speaker": "汪员外", "result_portrait": "wang_yuanwai", "result_text": "「慢走。」扇子又摇了起来。", "action": "close"}
+      ]
+    },
+    "ch2_liu_ruyan_talk": {
+      "speaker": "柳如烟 · 戏班琴师",
+      "portrait_id": "liu_ruyan",
+      "body": "茶戏楼后台，柳如烟换了一身素衣，正给琵琶上弦。她看见你，手停了一下。「恩公。徽州是我的老家，程家吞了我柳家的茶号——你来这里，是要动程家？」",
+      "options": [
+        {"text": "【旧恩】请她带你们随戏班进程府", "skill": "", "threshold": 0, "requires_flag": "ch1_contract_burned", "requires_not_flag": "has_ch2_invite", "result_speaker": "柳如烟", "result_portrait": "liu_ruyan", "result_text": "「明晚程府唱堂会，戏班缺两个抬箱的、一个打板的。」她把一套戏班短褂推过来，「进了门，我在台上弹《十面埋伏》，第三段弹错一个音，就是程万金离席去内院的时候。」\n【获得：戏班腰牌（可进程府）· 柳如烟会在大会上给你报信】", "flag": "ch2_invite_via_liu", "action": "ch2_give_invite"},
+        {"text": "问她程家和寒鸦谷", "skill": "", "threshold": 0, "result_speaker": "柳如烟", "result_portrait": "liu_ruyan", "result_text": "「我爹死前说过，程家发家，是从十五年前一笔来路不明的银子开始的。那一年程万金还只是个盐贩子，第二年就买下了半个徽州。」", "flag": "ch2_liu_lead"},
+        {"text": "告辞", "skill": "", "threshold": 0, "result_speaker": "柳如烟", "result_portrait": "liu_ruyan", "result_text": "「恩公小心。徽州的墙高，墙后面的人更高。」", "action": "close"}
+      ]
+    },
+    "ch2_cheng_gate_talk": {
+      "speaker": "老葛 · 程府门房",
+      "portrait_id": "waiter_xiaoer",
+      "body": "程府朱门紧闭，门房老葛抄着手坐在门墩上。「今晚盐引大会，没帖子的一律不见。」",
+      "options": [
+        {"text": "递上请帖", "skill": "", "threshold": 0, "requires_flag": "has_ch2_invite", "requires_not_flag": "ch2_banquet_started", "result_speaker": "老葛", "result_portrait": "waiter_xiaoer", "result_text": "老葛验过帖子，侧身让开：「贵客里边请。兵器留在门房，出来再取。」\n（你们把兵刃交给门房，暗器和药囊藏在身上。）", "flag": "ch2_banquet_started", "action": "ch2_enter_banquet"},
+        {"text": "报无影当行胡掌柜的名号", "skill": "", "threshold": 0, "requires_flag": "ch1_pawn_deal", "requires_not_flag": "has_ch2_invite", "result_speaker": "老葛", "result_portrait": "waiter_xiaoer", "result_text": "「胡半仙早递过话，说沧州有位帮过程家的朋友要来。」老葛从怀里摸出一张帖子，「东家记着你的人情。」\n【获得：程府盐引大会请帖】", "flag": "ch2_invite_via_hu", "action": "ch2_give_invite"},
+        {"text": "【搜查令】萧临川亮出提刑司腰牌：奉旨查账", "skill": "", "threshold": 0, "requires_flag": "xiaolinchuan_recruited", "requires_flag_2": "has_ch2_ledger", "requires_not_flag": "ch2_banquet_started", "result_speaker": "老葛（脸色发白）", "result_portrait": "waiter_xiaoer", "result_text": "萧临川把腰牌拍在门墩上：「提刑司办案，程府上下不许走动。」老葛连滚带爬进去报信。盐引大会没开成，满座宾客从后门散了。\n【程府搜府：可直接前往内院书房】", "flag": "ch2_search_warrant", "action": "ch2_enter_search"},
+        {"text": "【威势 · 硬闯】一脚踹开侧门", "skill": "weishi", "threshold": 8, "requires_not_flag": "ch2_banquet_started", "result_speaker": "老葛", "result_portrait": "waiter_xiaoer", "result_text": "老葛还没喊出声，侧门已经倒了。前厅的护院和王府亲兵一齐拔刀。\n【原地开战：程府前厅】", "flag": "ch2_banquet_brawl", "action": "start_ch2_banquet_battle"},
+        {"text": "离开", "skill": "", "threshold": 0, "result_speaker": "老葛", "result_portrait": "waiter_xiaoer", "result_text": "老葛又抄起了手。", "action": "close"}
+      ]
+    },
+    "ch2_kong_er_talk": {
+      "speaker": "孔二 · 聚银钱庄账房",
+      "portrait_id": "qian_suanpan",
+      "body": "聚银钱庄的柜台比人还高。账房孔二从算盘上抬起眼：「存银、兑票、汇兑，找我。看金库的，找死。」",
+      "options": [
+        {"text": "【机变 · 套话】说自己是程府派来对明晚大会流水的", "skill": "jibian", "threshold": 6, "requires_not_flag": "ch2_vault_lead", "result_speaker": "孔二", "result_portrait": "qian_suanpan", "result_text": "「又来对账？鲍七明晚带人全去程府撑场面，金库就剩两个看门的，账我可不敢担。」孔二说完才觉得不对，「……你是哪个房的？」\n【获得线索：大会当晚，金库只剩两人看守】", "flag": "ch2_vault_lead"},
+        {"text": "【内察 · 听墙】假装兑银，听柜台后墙的动静", "skill": "neicha", "threshold": 7, "requires_not_flag": "ch2_vault_backdoor", "result_speaker": "沈倦", "result_portrait": "shenjuan", "result_text": "后墙那块青砖敲上去是空的，砖缝里有新抹的灰。墙后面有风——是一条通往地下的暗道。\n【获得线索：钱庄后墙暗门（可绕过金库铁门）】", "flag": "ch2_vault_backdoor", "action": "ch2_unlock_vault_backdoor"},
+        {"text": "兑十两碎银，离开", "skill": "", "threshold": 0, "result_speaker": "孔二", "result_portrait": "qian_suanpan", "result_text": "「十两，扣一钱火耗。」", "action": "close"}
+      ]
+    },
+    "ch2_bao_qi_talk": {
+      "speaker": "鲍七 · 聚银金库护院头",
+      "portrait_id": "bao_qi",
+      "body": "金库铁门前，一个满脸横肉的汉子把一架精铁算盘扛在肩上。「金库重地。再往前一步，我就替你算算你还剩几根骨头。」",
+      "options": [
+        {"text": "【机变 · 诈令】说程府前厅打起来了，东家急调金库护院", "skill": "jibian", "threshold": 7, "requires_flag": "ch2_banquet_started", "requires_not_flag": "_enc_payoff_open_ch2_vault", "result_speaker": "鲍七（骂了一声）", "result_portrait": "bao_qi", "result_text": "鲍七骂了一句，带着两个护院就往外跑。铁门后面只剩下一把锁。\n【金库守卫已调走：可直接开锁】", "flag": "ch2_vault_lured", "action": "ch2_vault_lure"},
+        {"text": "【拔刀】那就算算", "skill": "", "threshold": 0, "result_speaker": "鲍七", "result_portrait": "bao_qi", "result_text": "「好！」铁算盘砸下来，算珠崩了一地。\n【原地开战：聚银金库】", "action": "start_ch2_vault_battle"},
+        {"text": "【夜袭】大会当晚趁守卫空虚，从暗处先手", "skill": "", "threshold": 0, "requires_flag": "ch2_vault_lead", "requires_not_flag": "_enc_payoff_open_ch2_vault", "result_speaker": "鲍七（措手不及）", "result_portrait": "bao_qi", "result_text": "金库只剩鲍七和一个弩手。等他反应过来，你的刀已经到了。\n【先手奇袭：敌方首回合惊愕 -2 AP，人数减少】", "action": "start_ch2_vault_battle_shaken"},
+        {"text": "退后", "skill": "", "threshold": 0, "result_speaker": "鲍七", "result_portrait": "bao_qi", "result_text": "「算你识相。」", "action": "close"}
+      ]
+    },
+    "ch2_baicaoweng_talk": {
+      "speaker": "百草翁 · 药王谷主",
+      "portrait_id": "baicaoweng",
+      "body": "茶戏楼二楼雅座，一个白发老者慢慢剥着莲子。桌角放着一只乌木药箱，箱盖上烙着药王谷的葫芦印。他没抬头：「苏丫头，八年了。你烧了我一屋子方子，今天是来还债的？」",
+      "options": [
+        {"text": "【见识 · 当众揭穿】让苏半夏把当年烧剩的毒方残页拍在戏台上，当着满楼宾客念出来", "skill": "jianshi", "threshold": 7, "requires_flag": "party_active_subanxia", "requires_not_flag": "ch2_baicao_resolved", "result_speaker": "苏半夏", "result_portrait": "subanxia", "result_text": "「寒蝉散，七钱乌头，三钱断肠草根，以蝉蜕为引——买主，徽州程氏。」苏半夏的声音不大，戏台下却一下静了。几个盐商放下茶碗就走。百草翁剥莲子的手停在半空。\n「好，好。药王谷的名声，今天算是让你烧干净了。」\n【百草翁名声扫地：药王谷声望下降，青崖剑派听闻此事】", "flag": "ch2_baicao_exposed", "action": "ch2_baicao_resolve"},
+        {"text": "【交易】拿你们知道的程家内情，换寒蝉散的解方", "skill": "", "threshold": 0, "requires_not_flag": "ch2_baicao_resolved", "result_speaker": "百草翁", "result_portrait": "baicaoweng", "result_text": "百草翁终于抬起头，打量了沈倦很久，从药箱里抽出一张发黄的纸。「解方给你。今天的事，药王谷不知道，我也没来过徽州。」\n苏半夏在队时，她一把接过方子，一句话也没说。\n【获得：寒蝉散解方 · 苏半夏对这个交易不满】", "flag": "ch2_baicao_deal", "action": "ch2_baicao_resolve"},
+        {"text": "【见识 · 以毒攻毒】让苏半夏在他的茶里下他自己的药", "skill": "jianshi", "threshold": 7, "requires_flag": "party_active_subanxia", "requires_not_flag": "ch2_baicao_resolved", "result_speaker": "苏半夏", "result_portrait": "subanxia", "result_text": "苏半夏替他添了一次茶。半盏茶后，百草翁的手开始抖。「解药在你箱子第三格，对吧？」她把解方和解药都拿了，「这一剂要不了你的命，只是让你半年拿不稳针。」\n【获得：寒蝉散解方 · 百草翁半年不能行医制毒】", "flag": "ch2_baicao_poisoned", "action": "ch2_baicao_resolve"},
+        {"text": "【动手】寒鸦谷一百二十条命，有你一份", "skill": "", "threshold": 0, "requires_not_flag": "ch2_baicao_resolved", "result_speaker": "百草翁", "result_portrait": "baicaoweng", "result_text": "百草翁袖子一拂，一蓬青灰药粉已经落在地上。「药王谷的人，不怕你们这种拿刀的。」\n【原地开战：茶戏楼二楼（注意：毒瘴遇火会爆）】", "action": "start_ch2_teahouse_battle"},
+        {"text": "先不惊动他", "skill": "", "threshold": 0, "result_speaker": "百草翁", "result_portrait": "baicaoweng", "result_text": "莲子壳在碟子里堆成一座小山。", "action": "close"}
+      ]
+    },
+    "ch2_banquet_cheng_talk": {
+      "speaker": "程万金 · 徽州程氏大东家",
+      "portrait_id": "cheng_wanjin",
+      "body": "程万金举杯起身，满座安静。「诸位，今年的盐引，程家只开三成。剩下七成——」他朝上席那位不喝酒的武官欠了欠身，「王府要了。王爷体恤江南，银子不会亏待各位。」\n上席的武官点了点头，腰间的牌子上刻着一个「宁」字。",
+      "options": [
+        {"text": "【静观】记下这个「宁」字，继续看", "skill": "", "threshold": 0, "result_speaker": "沈倦", "result_portrait": "shenjuan", "result_text": "满座盐商纷纷起身敬酒。东家身后那个青衫管事没有跟着举杯，他一直在看你。", "flag": "ch2_saw_ning_seal", "action": "show_cg_ch2_banquet"},
+        {"text": "【威势 · 当席逼问】站起来问程万金：十五年前寒鸦谷的银子，也是王府要的？", "skill": "weishi", "threshold": 8, "result_speaker": "程万金（摔了酒杯）", "result_portrait": "cheng_wanjin", "result_text": "满座死寂。程万金把酒杯摔在地上：「拿下！」上席的武官已经站起来，手按在枪上。青衫管事趁乱从屏风后面走了。\n【原地开战：程府前厅】", "flag": "ch2_banquet_brawl", "action": "start_ch2_banquet_battle"},
+        {"text": "退到角落", "skill": "", "threshold": 0, "result_speaker": "沈倦", "result_portrait": "shenjuan", "result_text": "你退到廊柱后面，看着这满屋子的银子和笑脸。", "action": "close"}
+      ]
+    },
+    "ch2_uncle_talk": {
+      "speaker": "沈仲平 · 程氏大管事",
+      "portrait_id": "shen_zhongping",
+      "body": "青衫管事端着一杯没喝的酒走过来。五十岁上下，眉眼你说不上哪里眼熟。他的目光落在你右腕——护腕没遮住的地方，露出一截火烧的旧疤。\n「这位客官，」他的声音很稳，手却不稳，「这疤，是怎么来的？」",
+      "options": [
+        {"text": "【隐藏】拉下袖子：小时候家里走水", "skill": "", "threshold": 0, "requires_not_flag": "ch2_uncle_resolved", "result_speaker": "沈仲平", "result_portrait": "shen_zhongping", "result_text": "「……走水。」他重复了一遍，「我有个侄子，小时候也……算了，人老了，看谁都像。」他把酒一口喝干，转身回了东家身后。", "flag": "ch2_uncle_met", "action": "ch2_uncle_resolve"},
+        {"text": "【相认】解开护腕，把两条手臂都露给他看", "skill": "", "threshold": 0, "requires_not_flag": "ch2_uncle_resolved", "result_speaker": "沈仲平（酒杯落地）", "result_portrait": "shen_zhongping", "result_text": "酒杯掉在地上，碎了。旁边的人回头看，他弯腰去捡，捡了三次才捡起来。\n「倦儿。」他的声音压得只有你听得见，「散席后，后园假山。别带人。」\n铁无咎若此时在队，会死死盯着这个人的脸。", "flag": "ch2_uncle_recognized", "action": "ch2_uncle_resolve"},
+        {"text": "【机变 · 反问】一个管事，为什么关心客人的疤？", "skill": "jibian", "threshold": 7, "requires_not_flag": "ch2_uncle_resolved", "result_speaker": "沈仲平", "result_portrait": "shen_zhongping", "result_text": "他笑了一下，笑得很累。「我姓沈。十五年前，我哥哥一家死在寒鸦谷。害他们的人——」他看了一眼主位上的程万金，没有说完，「客官要是查这件事，查到程家就够了。再往上，会死人。」", "flag": "ch2_uncle_met", "action": "ch2_uncle_resolve"},
+        {"text": "不理他", "skill": "", "threshold": 0, "result_speaker": "沈仲平", "result_portrait": "shen_zhongping", "result_text": "他站了一会儿，回到东家身后。整个晚上，他的眼睛都没离开过你。", "flag": "ch2_uncle_met", "action": "close"}
+      ]
+    },
+    "ch2_uncle_garden_talk": {
+      "speaker": "沈仲平 · 后园假山",
+      "portrait_id": "shen_zhongping",
+      "body": "后园假山后面，沈仲平背对着你，手里攥着一块旧玉佩——你记得这块玉，小时候挂在二叔腰上。\n「十五年了。」他没回头，「我以为沈家只剩我一个。倦儿，听二叔一句：离开徽州，什么都别查。害你爹的是程万金，可程万金背后的人，你碰不起。」",
+      "options": [
+        {"text": "「背后的人是谁？」", "skill": "", "threshold": 0, "result_speaker": "沈仲平", "result_portrait": "shen_zhongping", "result_text": "「你今晚已经看见他的人了。」他终于回过头，眼睛是红的，「上席那个姓褚的，是王府的押饷官。程家这十五年的银子，一半进了王府的营里。你爹……就是挡了王府的路。」\n他把一块程府腰牌塞进你手里：「从后门走，没人拦你。」\n【获得：程府通行腰牌】", "flag": "ch2_uncle_token", "action": "ch2_give_cheng_pass"},
+        {"text": "「你这十五年，为什么在程家做事？」", "skill": "", "threshold": 0, "result_speaker": "沈仲平", "result_portrait": "shen_zhongping", "result_text": "「为了活。」他沉默了很久，「也为了有一天能看清是谁害了你爹。我在程家十五年，账上每一笔脏银我都记得。等时候到了……」他没说完，「走吧，倦儿。」\n（他说的每一句话都像真的。）", "flag": "ch2_uncle_alibi"},
+        {"text": "【内察】盯着他的手和眼睛，看他哪句是真的", "skill": "neicha", "threshold": 8, "result_speaker": "沈倦", "result_portrait": "shenjuan", "result_text": "提到程万金的时候，他的眼睛很稳；提到你爹的时候，他攥玉佩的指节发白，眼睛往左下看了一下。\n仵作看过很多死人的手。活人的手也会说话——这个人怕的不是程万金。\n【沈倦对二叔起疑】", "flag": "ch2_uncle_doubt"},
+        {"text": "转身离开", "skill": "", "threshold": 0, "result_speaker": "沈仲平", "result_portrait": "shen_zhongping", "result_text": "「倦儿！」他在身后叫了一声，没有追上来。", "action": "close"}
+      ]
+    },
+    "ch2_envoy_talk": {
+      "speaker": "褚怀山 · 王府押饷官",
+      "portrait_id": "chu_huaishan",
+      "body": "上席的武官面前只有一杯清茶。他坐得笔直，左手一直放在膝上——那是常年握枪的人才有的习惯。「江湖人？」他看了你一眼，「今晚是生意场，不是你们的场子。」",
+      "options": [
+        {"text": "【内察 · 认人】看他的坐姿、手茧和腰牌", "skill": "neicha", "threshold": 7, "requires_not_flag": "ch2_ningjing_revealed", "result_speaker": "沈倦", "result_portrait": "shenjuan", "result_text": "边军的坐法，右手虎口的枪茧，腰牌背面阴刻四个小字：宁靖王府。\n东南那位，原来是宁靖王。\n【揭晓：「东南」买主就是宁靖王】", "flag": "ch2_ningjing_revealed"},
+        {"text": "【机变】敬他一杯，问王府要这么多盐引做什么", "skill": "jibian", "threshold": 8, "result_speaker": "褚怀山", "result_portrait": "chu_huaishan", "result_text": "「盐引能换银子，银子能换粮，粮能养人。」他没碰你的酒，「王爷要养的人多。」\n他的话只说了一半，另一半写在他的枪茧上。", "flag": "ch2_envoy_probed"},
+        {"text": "告退", "skill": "", "threshold": 0, "result_speaker": "褚怀山", "result_portrait": "chu_huaishan", "result_text": "他已经不看你了。", "action": "close"}
+      ]
+    },
+    "ch2_cheng_study_talk": {
+      "speaker": "程万金 · 内院书房",
+      "portrait_id": "cheng_wanjin",
+      "body": "内院书房里只点了一盏灯。程万金正往一只铁匣里塞账本，听见门响，手一抖。「你是……大会上那个——来人！」\n门外没有人应。",
+      "options": [
+        {"text": "【抄家】萧临川：程万金，提刑司拿你去金陵对账", "skill": "", "threshold": 0, "requires_flag": "xiaolinchuan_recruited", "requires_flag_2": "has_ch2_ledger", "requires_not_flag": "ch2_cheng_resolved", "result_speaker": "萧临川", "result_portrait": "xiaolinchuan", "result_text": "萧临川把总账摊在他面前：「十五年前那一百五十万两，从哪一笔开始洗的，你到金陵慢慢说。」程万金瘫在椅子上。\n【程万金被押往金陵 · 程府查封 · 洗银案证据 +1】", "flag": "ch2_cheng_raided", "action": "ch2_cheng_resolve"},
+        {"text": "【勒索】把总账在灯下晃一晃：开个价", "skill": "", "threshold": 0, "requires_flag": "has_ch2_ledger", "requires_not_flag": "ch2_cheng_resolved", "result_speaker": "程万金（擦汗）", "result_portrait": "cheng_wanjin", "result_text": "「八百两！再加一块程家的通行牌，九渡十三州，程家的船你随便坐。」他把银票推过来，「账本……能还我吗？」\n「不能。」\n【获得 800 两与程氏通行牌 · 铁无咎、陆青霜若在场会不满】", "flag": "ch2_cheng_extorted", "action": "ch2_cheng_resolve"},
+        {"text": "【暗杀】示意殷九娘：别留活口，别出声", "skill": "", "threshold": 0, "requires_flag": "party_active_yinjiuniang", "requires_not_flag": "ch2_cheng_resolved", "result_speaker": "殷九娘", "result_portrait": "yinjiuniang", "result_text": "灯还亮着。程万金伏在账本上，像是累得睡着了。殷九娘在他衣领上擦干净匕首：「明天一早，徽州会说程大东家是急病走的。」\n【程万金死亡 · 无人目击 · 可搜书房暗柜】", "flag": "ch2_cheng_assassinated", "action": "ch2_cheng_resolve"},
+        {"text": "【动手】门外的护卫冲进来之前，先拿下他", "skill": "", "threshold": 0, "requires_not_flag": "ch2_cheng_resolved", "result_speaker": "程府贴身护卫", "result_portrait": "boss_cao", "result_text": "门被撞开，程家的贴身护卫横刀挡在东家身前。\n【原地开战：程府书房】", "action": "start_ch2_study_battle"},
+        {"text": "【放过】账已经拿到了，人留着，到时候一起算", "skill": "", "threshold": 0, "requires_not_flag": "ch2_cheng_resolved", "result_speaker": "程万金", "result_portrait": "cheng_wanjin", "result_text": "你转身出门。身后传来程万金压低的声音，在喊人去叫沈管事。", "flag": "ch2_cheng_spared", "action": "ch2_cheng_resolve"}
+      ]
+    },
+    "ch2_bamboo_ambush_intro": {
+      "speaker": "城外竹林",
+      "portrait_id": "shenjuan",
+      "body": "出城十里，竹林里起了雾。雾里站着一排人，黑衣，铁面，胸口都别着一枚铁印——一只展翅的乌鸦。\n和青溪渡那具浮尸胸口的烙印，一模一样。和十五年前寒鸦谷那些人，也一模一样。",
+      "options": [
+        {"text": "【拔刀】", "skill": "", "threshold": 0, "result_speaker": "寒鸦营伍长", "result_portrait": "hanya_captain", "result_text": "「沈家的种，果然还有一个。」\n【原地开战：竹林伏击】", "action": "start_ch2_ambush_battle"},
+        {"text": "【巧手 · 先手】让队伍散进竹林，从侧面先动手", "skill": "qiaoshou", "threshold": 7, "result_speaker": "沈倦", "result_portrait": "shenjuan", "result_text": "竹子挡住了他们的视线。第一个死士倒下的时候，其他人还在看雾。\n【先手奇袭：敌方首回合惊愕 -2 AP】", "action": "start_ch2_ambush_battle_shaken"}
+      ]
+    },
+    "ch2_baiya_cameo": {
+      "speaker": "竹梢上的白影",
+      "portrait_id": "",
+      "body": "（战斗第 3 回合脚本插入）\n竹梢一响，一个戴白色面具的人落下来，一刀，寒鸦营伍长的头盔裂成两半。\n他没看你们，从死士尸体上扯下那枚寒鸦铁印，收进怀里。竹叶落完的时候，人已经不见了。地上留着一根白色的鸦羽。",
+      "options": [
+        {"text": "（继续战斗）", "skill": "", "threshold": 0, "result_speaker": "殷九娘", "result_portrait": "yinjiuniang", "result_text": "殷九娘在队时：「又是他。」她握匕首的手很紧。", "flag": "ch2_baiya_seen", "action": "close"}
+      ]
+    },
+    "ch2_epilogue_camp": {
+      "speaker": "徽州城外 · 营地",
+      "portrait_id": "shenjuan",
+      "body": "篝火边，你把今晚的东西一样一样摊开：程家的总账，「宁靖王府」四个字，二叔的玉佩，一枚还带着血的寒鸦铁印。\n十五年前的事，第一次有了名字。",
+      "options": [
+        {"text": "把总账收好，看大地图", "skill": "", "threshold": 0, "result_speaker": "沈倦", "result_portrait": "shenjuan", "result_text": "「程万金只是钱袋子。」你把账本合上，「拿刀的人，还在后面。」\n【第二章完成】", "flag": "ch2_complete", "action": "ch2_finish"}
+      ]
+    }
+  }
+}

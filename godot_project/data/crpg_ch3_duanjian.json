@@ -1,0 +1,1520 @@
+{
+  "chapter_id": "ch3_duanjian",
+  "case_title": "第三章 · 断剑庄验尸",
+  "_draft_notes": "Claude 2026-12-04 草案。剧情依据 docs/故事圣经_v1.md 与 docs/分幕细纲_v1.md 第三章；实现说明见 docs/剧本_第三章_断剑庄.md。格式沿用收口轮后的 crpg_ch2_huizhou.json（含 action_defs、encounter_round_events）。新增一个字段 encounter_victory_dialogue（战斗胜利后自动弹出的对话），需要引擎支持。所有 spawn / pos 为 null，等断剑庄地图建好后填写；sprite 路径是预定命名。本文件尚未被任何代码加载。",
+  "companions": [],
+  "moves": {
+    "xie_broken_cloud": {
+      "name": "青崖断云剑",
+      "ap": 2,
+      "qi": 0,
+      "cd": 0,
+      "range": 3.0,
+      "dmg": 27,
+      "poise_dmg": 24,
+      "knockback": 1.6,
+      "type": "attack",
+      "enemy_only": true,
+      "tag": "长剑 · 破势 24",
+      "desc": "谢孤舟的剑不快，但每一剑都落在你换气的那一下。"
+    },
+    "xie_pine_guard": {
+      "name": "孤松守势",
+      "ap": 1,
+      "qi": 0,
+      "cd": 2,
+      "range": 0.0,
+      "dmg": 0,
+      "poise_dmg": 0,
+      "knockback": 0.0,
+      "poise_restore": 20,
+      "sets_counter": true,
+      "type": "stance",
+      "enemy_only": true,
+      "tag": "回架势 20 · 挂反击",
+      "desc": "剑尖下垂，整个人像崖上一棵松。谁先动谁吃亏。"
+    },
+    "hansong_vein_palm": {
+      "name": "截脉掌",
+      "ap": 2,
+      "qi": 0,
+      "cd": 1,
+      "range": 2.2,
+      "dmg": 18,
+      "poise_dmg": 32,
+      "knockback": 0.6,
+      "type": "attack",
+      "enemy_only": true,
+      "tag": "近身 · 重削架势 32",
+      "desc": "断脉手法的残式。十五年前韩松在寒鸦谷口用的就是这一掌。"
+    },
+    "hansong_cliff_shove": {
+      "name": "推山式",
+      "ap": 2,
+      "qi": 0,
+      "cd": 2,
+      "range": 2.0,
+      "dmg": 14,
+      "poise_dmg": 16,
+      "knockback": 3.6,
+      "type": "attack",
+      "enemy_only": true,
+      "tag": "击退 3.6m · 演武台边缘可坠崖",
+      "desc": "一掌把人推向演武台外的瀑布。"
+    },
+    "baiya_duanmai_cut": {
+      "name": "断脉奇刀",
+      "ap": 2,
+      "qi": 0,
+      "cd": 0,
+      "range": 2.6,
+      "dmg": 20,
+      "poise_dmg": 30,
+      "knockback": 0.4,
+      "type": "attack",
+      "enemy_only": true,
+      "tag": "近身 · 重削架势 30",
+      "desc": "和沈倦的起手式一模一样，只是快了半拍。"
+    }
+  },
+  "encounter_enemies": {
+    "ch3_gate_duel": [
+      {
+        "id": "qingya_gate_disciple_a",
+        "name": "青崖守山弟子 · 甲",
+        "role": "剑派弟子 · 比剑（不致死）",
+        "ai_archetype": "vanguard_bruiser",
+        "tint": [
+          0.92,
+          0.96,
+          0.92
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/qingya_disciple_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 90,
+        "max_poise": 32,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.8,
+        "dmg": 16,
+        "range": 2.8,
+        "is_boss": false,
+        "moves": [
+          "bandit_slash",
+          "boss_iron_guard"
+        ]
+      },
+      {
+        "id": "qingya_gate_disciple_b",
+        "name": "青崖守山弟子 · 乙",
+        "role": "剑派弟子 · 比剑（不致死）",
+        "ai_archetype": "vanguard_bruiser",
+        "tint": [
+          0.92,
+          0.96,
+          0.92
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/qingya_disciple_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 90,
+        "max_poise": 32,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.8,
+        "dmg": 16,
+        "range": 2.8,
+        "is_boss": false,
+        "moves": [
+          "bandit_slash",
+          "bandit_shoulder_ram"
+        ]
+      }
+    ],
+    "ch3_hansong_fight": [
+      {
+        "id": "han_song",
+        "name": "韩松 · 青崖大长老",
+        "role": "剑派长老 · 截脉掌推山",
+        "ai_archetype": "boss_commander",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/han_song_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 176,
+        "max_poise": 56,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.4,
+        "dmg": 24,
+        "range": 2.2,
+        "is_boss": true,
+        "moves": [
+          "hansong_vein_palm",
+          "hansong_cliff_shove",
+          "boss_iron_guard"
+        ]
+      },
+      {
+        "id": "qingya_inner_disciple_a",
+        "name": "韩松亲传弟子",
+        "role": "剑派弟子 · 连斩",
+        "ai_archetype": "vanguard_bruiser",
+        "tint": [
+          0.9,
+          0.94,
+          0.9
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/qingya_disciple_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 98,
+        "max_poise": 34,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.8,
+        "dmg": 18,
+        "range": 2.8,
+        "is_boss": false,
+        "moves": [
+          "bandit_slash",
+          "bandit_shoulder_ram"
+        ]
+      }
+    ],
+    "ch3_yanwutai": [
+      {
+        "id": "xie_guzhou",
+        "name": "谢孤舟 · 青崖剑派掌门",
+        "role": "正道盟主 · 断云剑孤松势",
+        "ai_archetype": "boss_commander",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/xie_guzhou_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 210,
+        "max_poise": 64,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.6,
+        "dmg": 27,
+        "range": 3.0,
+        "is_boss": true,
+        "moves": [
+          "xie_broken_cloud",
+          "xie_pine_guard",
+          "boss_rally"
+        ]
+      },
+      {
+        "id": "han_song",
+        "name": "韩松 · 青崖大长老",
+        "role": "剑派长老 · 截脉掌推山",
+        "ai_archetype": "boss_commander",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/han_song_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 176,
+        "max_poise": 56,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.4,
+        "dmg": 24,
+        "range": 2.2,
+        "is_boss": true,
+        "moves": [
+          "hansong_vein_palm",
+          "hansong_cliff_shove",
+          "boss_iron_guard"
+        ]
+      },
+      {
+        "id": "qingya_inner_disciple_a",
+        "name": "掌门亲传弟子 · 甲",
+        "role": "剑派弟子 · 连斩",
+        "ai_archetype": "vanguard_bruiser",
+        "tint": [
+          0.9,
+          0.94,
+          0.9
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/qingya_disciple_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 98,
+        "max_poise": 34,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.8,
+        "dmg": 18,
+        "range": 2.8,
+        "is_boss": false,
+        "moves": [
+          "bandit_slash",
+          "bandit_shoulder_ram"
+        ]
+      },
+      {
+        "id": "qingya_inner_disciple_b",
+        "name": "掌门亲传弟子 · 乙",
+        "role": "剑派弟子 · 远射",
+        "ai_archetype": "tactical_archer",
+        "tint": [
+          0.9,
+          0.94,
+          0.9
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/qingya_disciple_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 84,
+        "max_poise": 28,
+        "ap_per_turn": 4,
+        "move_per_ap": 3.8,
+        "dmg": 15,
+        "range": 7.0,
+        "is_boss": false,
+        "moves": [
+          "spy_rapid_bolt",
+          "spy_backflip"
+        ]
+      }
+    ],
+    "ch3_baiya_duel": [
+      {
+        "id": "baiya",
+        "name": "白面具人",
+        "role": "??? · 断脉奇刀",
+        "ai_archetype": "vanguard_bruiser",
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sprite_8dir": "res://assets/sprites/wuxia_8dir/baiya_sheet.png",
+        "facing_deg": 180.0,
+        "spawn": null,
+        "max_hp": 400,
+        "max_poise": 90,
+        "ap_per_turn": 4,
+        "move_per_ap": 4.4,
+        "dmg": 14,
+        "range": 2.6,
+        "is_boss": true,
+        "moves": [
+          "baiya_duanmai_cut",
+          "spy_backflip"
+        ]
+      }
+    ]
+  },
+  "item_defs": {
+    "clue_ch3_linmo_autopsy": {"name": "林墨验尸记录", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "偏殿验尸所得死因记录，证实林墨死于外力震断经脉。"},
+    "clue_ch3_pine_ink": {"name": "指甲松烟墨屑", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "自林墨指甲缝挑出的青崖掌门书房专用松烟墨屑。"},
+    "clue_ch3_linmo_note": {"name": "《孤松剑谱》借书条", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "林墨遗物包袱里的一张藏经楼借书条。"},
+    "clue_ch3_luhong_letter": {"name": "孤松剑陆鸿绝笔", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "陆鸿墓碑座暗格内的遗书，指证谢孤舟截杀并揭示图谱乃银库钥匙。"},
+    "clue_duanmai_vol2": {"name": "《断脉图谱 · 第二卷》", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "断脉刀心法与八门「生、伤、休」原卷，附谢孤舟批注。"},
+    "clue_duanmai_vol2_copy": {"name": "《断脉图谱 · 第二卷手抄本》", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "陆鸿生前手抄的第二卷副本。"},
+    "clue_ch3_ningjing_letter": {"name": "宁靖王府密信", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "藏于谢孤舟书房暗格的宁靖王府往来密信。"},
+    "clue_ch3_hansong_confession": {"name": "韩松口供", "category": "clue", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "韩松承认奉命截杀与灭口林墨的口供。"},
+    "key_xie_study": {"name": "掌门书房暗格钥", "category": "key", "rarity": "quest", "value": 0, "weight_alert": 1, "desc": "开启谢孤舟书房松木暗格的钥匙。"}
+  },
+  "on_item_acquired": {
+    "clue_ch3_linmo_autopsy": [
+      {"op": "set_flag", "flag": "has_ch3_autopsy"}
+    ],
+    "clue_ch3_hansong_confession": [
+      {"op": "set_flag", "flag": "has_ch3_autopsy"}
+    ],
+    "clue_ch3_luhong_letter": [
+      {"op": "set_flag", "flag": "has_ch3_luhong_letter"},
+      {"op": "set_flag", "flag": "story_duanmai_is_key"}
+    ],
+    "clue_duanmai_vol2": [
+      {"op": "set_flag", "flag": "ch3_vol2_obtained"}
+    ],
+    "clue_ch3_ningjing_letter": [
+      {"op": "set_flag", "flag": "story_ningjing_revealed"},
+      {"op": "set_flag", "flag": "ch2_ningjing_revealed"}
+    ]
+  },
+  "on_npc_dead": {
+    "xie_guzhou": [
+      {"op": "add_item", "item_id": "key_xie_study", "qty": 1, "unique": true},
+      {"op": "unlock_container", "container_id": "ch3_xie_study_cabinet"},
+      {"op": "set_flag", "flag": "ch3_duel_resolved"}
+    ],
+    "han_song": [
+      {"op": "set_flag", "flag": "ch3_hansong_out"},
+      {"op": "add_item", "item_id": "clue_ch3_hansong_confession", "qty": 1, "unique": true},
+      {"op": "set_flag", "flag": "has_ch3_autopsy"}
+    ],
+    "wen_boyan": [
+      {"op": "set_flag", "flag": "ch3_wen_dead"}
+    ],
+    "qingya_gate_disciple": [
+      {"op": "set_flag", "flag": "ch3_gate_disciple_killed"}
+    ]
+  },
+  "encounter_round_events": {
+    "ch3_baiya_duel": [
+      {
+        "round": 3,
+        "once_key": "ch3_baiya_duel_r3",
+        "dialogue_id": "ch3_baiya_line",
+        "remove_enemies": [
+          "baiya"
+        ],
+        "count_as_player_kill": false,
+        "set_flags": [
+          "ch3_baiya_seen"
+        ],
+        "end_encounter": true
+      }
+    ]
+  },
+  "encounter_victory_dialogue": {
+    "ch3_yanwutai": "ch3_after_duel",
+    "ch3_hansong_fight": "ch3_after_hansong"
+  },
+  "encounter_victory_actions": {
+    "ch3_gate_duel": "ch3_enter_gate"
+  },
+  "town_npcs": [
+    {
+      "id": "qingya_gate_disciple",
+      "name": "守山弟子",
+      "title": "青崖剑派",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/qingya_disciple_sheet.png",
+      "spawn": null,
+      "facing_deg": 180.0,
+      "building_id": "",
+      "floor_idx": 0,
+      "dialogue_id": "ch3_gate_talk",
+      "hint": "[E] 山门前的守山弟子"
+    },
+    {
+      "id": "linmo_corpse",
+      "name": "林墨",
+      "title": "停灵 · 青崖弟子",
+      "sprite_8dir": "",
+      "spawn": null,
+      "facing_deg": 0.0,
+      "building_id": "dj_side_hall",
+      "floor_idx": 0,
+      "dialogue_id": "ch3_linmo_autopsy",
+      "hint": "[E] 验尸"
+    },
+    {
+      "id": "xie_guzhou_npc",
+      "name": "谢孤舟",
+      "title": "青崖剑派掌门",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/xie_guzhou_sheet.png",
+      "spawn": null,
+      "facing_deg": 180.0,
+      "building_id": "dj_main_hall",
+      "floor_idx": 0,
+      "dialogue_id": "ch3_xie_audience",
+      "hint": "[E] 剑阁正殿上的「谢孤舟」"
+    },
+    {
+      "id": "han_song_npc",
+      "name": "韩松",
+      "title": "青崖大长老",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/han_song_sheet.png",
+      "spawn": null,
+      "facing_deg": 90.0,
+      "building_id": "dj_main_hall",
+      "floor_idx": 0,
+      "dialogue_id": "ch3_hansong_talk",
+      "hint": "[E] 掌门身侧的「韩松」"
+    },
+    {
+      "id": "wen_boyan_npc",
+      "name": "温伯言",
+      "title": "青崖外门长老",
+      "sprite_8dir": "res://assets/sprites/wuxia_8dir/wen_boyan_sheet.png",
+      "spawn": null,
+      "facing_deg": 0.0,
+      "building_id": "dj_scripture_tower",
+      "floor_idx": 0,
+      "dialogue_id": "ch3_wen_talk",
+      "hint": "[E] 藏经楼抄经的「温伯言」"
+    },
+    {
+      "id": "luhong_grave",
+      "name": "孤松剑陆鸿之墓",
+      "title": "思过崖",
+      "sprite_8dir": "",
+      "spawn": null,
+      "facing_deg": 0.0,
+      "building_id": "",
+      "floor_idx": 0,
+      "dialogue_id": "ch3_luhong_grave",
+      "hint": "[E] 思过崖下的孤坟"
+    },
+    {
+      "id": "xie_study_cabinet_trigger",
+      "name": "掌门书房",
+      "title": "剑阁后进",
+      "sprite_8dir": "",
+      "spawn": null,
+      "facing_deg": 0.0,
+      "building_id": "dj_master_study",
+      "floor_idx": 0,
+      "dialogue_id": "ch3_xie_study",
+      "hint": "[E] 书架后的暗格"
+    },
+    {
+      "id": "yanwutai_stele",
+      "name": "演武台",
+      "title": "临崖",
+      "sprite_8dir": "",
+      "spawn": null,
+      "facing_deg": 0.0,
+      "building_id": "",
+      "floor_idx": 0,
+      "dialogue_id": "ch3_yanwutai_expose",
+      "hint": "[E] 敲响演武台的聚众钟"
+    }
+  ],
+  "wine_jars": [],
+  "containers": [
+    {
+      "id": "ch3_xie_study_cabinet",
+      "name": "掌门书房 · 松木暗格",
+      "kind": "strongbox",
+      "building_id": "dj_master_study",
+      "floor_idx": 0,
+      "pos": null,
+      "locked": true,
+      "lock_dc": 8,
+      "key_id": "key_xie_study",
+      "is_private": true,
+      "owner_id": "xie_guzhou",
+      "silver": 150,
+      "items": [
+        {
+          "id": "clue_duanmai_vol2",
+          "qty": 1
+        },
+        {
+          "id": "clue_ch3_ningjing_letter",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "ch3_linmo_belongings",
+      "name": "林墨遗物包袱",
+      "kind": "chest",
+      "building_id": "dj_side_hall",
+      "floor_idx": 0,
+      "pos": null,
+      "locked": false,
+      "lock_dc": 0,
+      "key_id": "",
+      "is_private": false,
+      "owner_id": "",
+      "silver": 3,
+      "items": [
+        {
+          "id": "clue_ch3_linmo_note",
+          "qty": 1
+        }
+      ]
+    }
+  ],
+  "story_cgs": {
+    "ch3_bamboo_gate": {
+      "path": "res://assets/cg/cg_ch3_01_bamboo_gate.png",
+      "title": "第三章 · 翠微竹海",
+      "caption": "竹子一直长到云里。石阶尽头的山门上挂着一块匾：剑在人在。匾下面跪着一个哭的小弟子。"
+    },
+    "ch3_yanwutai": {
+      "path": "res://assets/cg/cg_ch3_02_yanwutai.png",
+      "title": "第三章 · 演武台",
+      "caption": "演武台一半悬在崖外，瀑布在脚下响。全庄弟子都到了，谢孤舟站在台中央，剑还没出鞘。"
+    }
+  },
+  "action_defs": {
+    "show_cg_ch3_gate": [
+      {
+        "op": "show_cg",
+        "cg_key": "ch3_bamboo_gate"
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch3_arrived"
+      }
+    ],
+    "ch3_enter_gate": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_entered"
+      },
+      {
+        "op": "log",
+        "text": "你们走进了断剑庄。"
+      },
+      {
+        "op": "autosave",
+        "reason": "进入断剑庄"
+      }
+    ],
+    "ch3_enter_night": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_entered"
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch3_night_sneak"
+      },
+      {
+        "op": "log",
+        "text": "夜里，你们从后山竹径摸进了断剑庄。"
+      }
+    ],
+    "start_ch3_gate_duel": [
+      {
+        "op": "start_encounter",
+        "encounter_id": "ch3_gate_duel",
+        "mode": "normal"
+      }
+    ],
+    "ch3_autopsy_resolve": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_autopsy_done"
+      },
+      {
+        "op": "add_item",
+        "item_id": "clue_ch3_linmo_autopsy",
+        "qty": 1,
+        "unique": true,
+        "if_any_flags": [
+          "ch3_autopsy_vein",
+          "ch3_autopsy_rough"
+        ]
+      },
+      {
+        "op": "add_item",
+        "item_id": "clue_ch3_pine_ink",
+        "qty": 1,
+        "unique": true,
+        "if_flag": "ch3_autopsy_ink"
+      },
+      {
+        "op": "set_flag",
+        "flag": "has_ch3_autopsy",
+        "if_any_flags": [
+          "ch3_autopsy_vein",
+          "ch3_autopsy_rough"
+        ]
+      }
+    ],
+    "ch3_report_resolve": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_reported"
+      },
+      {
+        "op": "spawn_trigger",
+        "id": "ch3_xie_private_deal",
+        "dialogue_id": "ch3_xie_private_deal",
+        "hint": "[E] 谢孤舟请你到偏厅一叙",
+        "building_id": "dj_main_hall",
+        "floor_idx": 0,
+        "pos": null,
+        "if_flag": "ch3_reported_truth"
+      }
+    ],
+    "start_ch3_hansong_fight": [
+      {
+        "op": "start_encounter",
+        "encounter_id": "ch3_hansong_fight",
+        "mode": "normal"
+      }
+    ],
+    "ch3_grave_resolve": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_grave_found"
+      },
+      {
+        "op": "set_flag",
+        "flag": "story_duanmai_is_key"
+      },
+      {
+        "op": "add_item",
+        "item_id": "clue_ch3_luhong_letter",
+        "qty": 1,
+        "unique": true
+      },
+      {
+        "op": "add_item",
+        "item_id": "clue_duanmai_vol2_copy",
+        "qty": 1,
+        "unique": true
+      },
+      {
+        "op": "set_flag",
+        "flag": "has_ch3_luhong_letter"
+      },
+      {
+        "op": "spawn_trigger",
+        "id": "ch3_bamboo_night",
+        "dialogue_id": "ch3_bamboo_night_intro",
+        "hint": "[E] 下山的竹径",
+        "building_id": "",
+        "floor_idx": 0,
+        "pos": null,
+        "once_flag": "_ch3_bamboo_spawned"
+      },
+      {
+        "op": "set_flag",
+        "flag": "_ch3_bamboo_spawned"
+      },
+      {
+        "op": "autosave",
+        "reason": "陆鸿遗书"
+      }
+    ],
+    "ch3_steal_vol2": [
+      {
+        "op": "unlock_container",
+        "container_id": "ch3_xie_study_cabinet"
+      },
+      {
+        "op": "add_item",
+        "item_id": "clue_duanmai_vol2",
+        "qty": 1,
+        "unique": true
+      },
+      {
+        "op": "add_item",
+        "item_id": "clue_ch3_ningjing_letter",
+        "qty": 1,
+        "unique": true
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch3_vol2_obtained"
+      },
+      {
+        "op": "set_flag",
+        "flag": "story_ningjing_revealed"
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch2_ningjing_revealed"
+      }
+    ],
+    "ch3_deal_resolve": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_deal_resolved"
+      },
+      {
+        "op": "add_item",
+        "item_id": "clue_duanmai_vol2",
+        "qty": 1,
+        "unique": true,
+        "if_any_flags": [
+          "ch3_xie_deal",
+          "ch3_xie_deal_fake"
+        ]
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch3_vol2_obtained",
+        "if_any_flags": [
+          "ch3_xie_deal",
+          "ch3_xie_deal_fake"
+        ]
+      },
+      {
+        "op": "remove_npc",
+        "npc_id": "yanwutai_stele",
+        "if_flag": "ch3_xie_deal"
+      },
+      {
+        "op": "autosave",
+        "reason": "与谢孤舟的交易"
+      }
+    ],
+    "ch3_wen_ally": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_wen_allied"
+      }
+    ],
+    "start_ch3_yanwutai": [
+      {
+        "op": "show_cg",
+        "cg_key": "ch3_yanwutai"
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch3_xie_exposed"
+      },
+      {
+        "op": "start_encounter",
+        "encounter_id": "ch3_yanwutai",
+        "mode": "normal",
+        "remove_enemies": [
+          "han_song"
+        ],
+        "if_flag": "ch3_hansong_out"
+      },
+      {
+        "op": "start_encounter",
+        "encounter_id": "ch3_yanwutai",
+        "mode": "normal",
+        "if_not_flag": "ch3_hansong_out"
+      }
+    ],
+    "start_ch3_yanwutai_shaken": [
+      {
+        "op": "show_cg",
+        "cg_key": "ch3_yanwutai"
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch3_xie_exposed"
+      },
+      {
+        "op": "start_encounter",
+        "encounter_id": "ch3_yanwutai",
+        "mode": "shaken",
+        "remove_enemies": [
+          "qingya_inner_disciple_b",
+          "han_song"
+        ],
+        "if_flag": "ch3_hansong_out"
+      },
+      {
+        "op": "start_encounter",
+        "encounter_id": "ch3_yanwutai",
+        "mode": "shaken",
+        "remove_enemies": [
+          "qingya_inner_disciple_b"
+        ],
+        "if_not_flag": "ch3_hansong_out"
+      }
+    ],
+    "ch3_duel_resolve": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_duel_resolved"
+      },
+      {
+        "op": "remove_npc",
+        "npc_id": "xie_guzhou_npc",
+        "mark_dead": true,
+        "if_flag": "ch3_xie_killed"
+      },
+      {
+        "op": "set_flag",
+        "flag": "npc_dead_xie_guzhou",
+        "if_flag": "ch3_xie_killed"
+      },
+      {
+        "op": "remove_npc",
+        "npc_id": "xie_guzhou_npc",
+        "if_any_flags": [
+          "ch3_xie_crippled",
+          "ch3_xie_handed"
+        ]
+      },
+      {
+        "op": "add_item",
+        "item_id": "key_xie_study",
+        "qty": 1,
+        "unique": true
+      },
+      {
+        "op": "unlock_container",
+        "container_id": "ch3_xie_study_cabinet"
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch3_luqing_candidate",
+        "if_flag": "party_active_luqingshuang"
+      },
+      {
+        "op": "autosave",
+        "reason": "演武台之后"
+      }
+    ],
+    "ch3_hansong_resolve": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_hansong_out"
+      },
+      {
+        "op": "set_flag",
+        "flag": "npc_dead_han_song",
+        "if_flag": "ch3_hansong_killed"
+      },
+      {
+        "op": "remove_npc",
+        "npc_id": "han_song_npc",
+        "mark_dead": true,
+        "if_flag": "ch3_hansong_killed"
+      },
+      {
+        "op": "remove_npc",
+        "npc_id": "han_song_npc",
+        "if_flag": "ch3_hansong_spared"
+      },
+      {
+        "op": "set_flag",
+        "flag": "has_ch3_autopsy",
+        "if_flag": "ch3_hansong_spared"
+      },
+      {
+        "op": "add_item",
+        "item_id": "clue_ch3_hansong_confession",
+        "qty": 1,
+        "unique": true,
+        "if_flag": "ch3_hansong_spared"
+      }
+    ],
+    "start_ch3_baiya_duel": [
+      {
+        "op": "start_encounter",
+        "encounter_id": "ch3_baiya_duel",
+        "mode": "normal"
+      }
+    ],
+    "ch3_finish": [
+      {
+        "op": "set_flag",
+        "flag": "ch3_complete"
+      },
+      {
+        "op": "complete_map_node",
+        "node_id": "duanjian_manor"
+      },
+      {
+        "op": "unlock_map_node",
+        "node_id": "fengling_inn",
+        "if_flag_count_gte": {
+          "flags": [
+            "ch2_complete",
+            "ch3_complete",
+            "ch4_complete"
+          ],
+          "min": 2
+        }
+      },
+      {
+        "op": "set_flag",
+        "flag": "ch5_fengling_unlocked",
+        "if_flag_count_gte": {
+          "flags": [
+            "ch2_complete",
+            "ch3_complete",
+            "ch4_complete"
+          ],
+          "min": 2
+        }
+      },
+      {
+        "op": "autosave",
+        "reason": "第三章完成"
+      }
+    ],
+    "ch3_after_baiya": [
+      {
+        "op": "spawn_trigger",
+        "id": "ch3_epilogue",
+        "dialogue_id": "ch3_epilogue_camp",
+        "hint": "[E] 山脚营地",
+        "building_id": "",
+        "floor_idx": 0,
+        "pos": null
+      },
+      {
+        "op": "autosave",
+        "reason": "竹海夜遇"
+      }
+    ]
+  },
+  "dialogues": {
+    "ch3_gate_talk": {
+      "speaker": "守山弟子 · 青崖剑派",
+      "portrait_id": "qingya_disciple",
+      "body": "石阶尽头，山门紧闭。一个十五六岁的小弟子守在匾下，眼睛是肿的。「庄里今天不见客。林师兄昨夜练功走了火……掌门说，一概不许外人进。」",
+      "options": [
+        {
+          "text": "【引荐信】递上清风武馆周镇山的亲笔信",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "wuguan_allied",
+          "requires_not_flag": "ch3_entered",
+          "result_speaker": "守山弟子",
+          "result_portrait": "qingya_disciple",
+          "result_text": "小弟子认得周师伯的印，犹豫了一下，还是开了门。「周师伯的朋友……那请进吧。掌门在剑阁。」",
+          "flag": "ch3_entry_letter",
+          "action": "ch3_enter_gate"
+        },
+        {
+          "text": "【见识 · 仵作】我是青溪渡的仵作。走火入魔和被人打死，尸体上看得出来",
+          "skill": "jianshi",
+          "threshold": 6,
+          "requires_not_flag": "ch3_entered",
+          "result_speaker": "守山弟子",
+          "result_portrait": "qingya_disciple",
+          "result_text": "小弟子愣住了，过了很久才小声说：「林师兄……不会走火的。他是我们这一辈练得最稳的。」\n他转身进去通报。一炷香后，门开了：「掌门说，既然是仵作，就请验一验。」\n【以仵作身份进入断剑庄：谢孤舟请你验尸】",
+          "flag": "ch3_entry_coroner",
+          "action": "ch3_enter_gate"
+        },
+        {
+          "text": "【踢馆】陆青霜上前一步：「断剑庄弃徒陆青霜，回来讨教。」",
+          "skill": "weishi",
+          "threshold": 7,
+          "requires_flag": "party_active_luqingshuang",
+          "requires_not_flag": "ch3_entered",
+          "result_speaker": "守山弟子",
+          "result_portrait": "qingya_disciple",
+          "result_text": "「陆、陆师姐？」小弟子脸都白了，回头喊了一声。两个年长些的守山弟子拔剑出来：「弃徒也敢回山？按规矩，过了我们这一关再说。」\n【比剑开战：点到为止，胜者可入山门】",
+          "flag": "ch3_entry_duel",
+          "action": "start_ch3_gate_duel"
+        },
+        {
+          "text": "【巧手 · 夜走后山】先退下山，入夜后从后山竹径摸进去",
+          "skill": "qiaoshou",
+          "threshold": 7,
+          "requires_not_flag": "ch3_entered",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "后山的竹子密得像墙。夜里，你们绕过两处暗哨，翻进了剑阁后院。\n【夜潜进入断剑庄：庄内弟子多已歇下】",
+          "flag": "ch3_entry_sneak",
+          "action": "ch3_enter_night"
+        },
+        {
+          "text": "离开",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "守山弟子",
+          "result_portrait": "qingya_disciple",
+          "result_text": "小弟子又低下头，盯着自己的鞋。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch3_linmo_autopsy": {
+      "speaker": "偏殿停灵 · 林墨",
+      "portrait_id": "shenjuan",
+      "body": "偏殿里点着两盏长明灯。林墨躺在门板上，二十岁出头，脸色发青，嘴角有干掉的血。旁边的老执事说：「练功走火，经脉逆冲。」\n沈倦把袖子挽起来。",
+      "options": [
+        {
+          "text": "【见识 · 验伤】查他胸口和腋下的经脉走向",
+          "skill": "jianshi",
+          "threshold": 7,
+          "requires_not_flag": "ch3_autopsy_vein",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "膻中、期门、天池三处皮下淤血，一处比一处深，连成一条线。走火是从里往外冲，伤在经脉里；这是从外往里截，伤在皮肉底下。\n「不是走火。是有人用掌力一路截断了他的经脉。」\n老执事的脸变了：「这……这是断脉手法。庄里会这个的，只有大长老。」\n【获得：林墨验尸记录（死于断脉手法）】",
+          "flag": "ch3_autopsy_vein",
+          "action": "ch3_autopsy_resolve"
+        },
+        {
+          "text": "【内察 · 看指甲】翻看他的手",
+          "skill": "neicha",
+          "threshold": 6,
+          "requires_not_flag": "ch3_autopsy_ink",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "右手食指和中指的指甲缝里有黑色的粉末，闻着有松香。不是练功房的炭灰，是松烟墨——上等的，庄里只有掌门书房用。\n他死前去过掌门的书房。\n【获得：指甲中的松烟墨】",
+          "flag": "ch3_autopsy_ink",
+          "action": "ch3_autopsy_resolve"
+        },
+        {
+          "text": "【粗验】不靠细查，按仵作的老规矩看一遍",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "ch3_autopsy_done",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "瞳孔、口唇、指尖、胸口——走火的人死前会抓自己的胸口，他的手是平放的。\n「他不是自己死的。」再细的，要更仔细地看才知道。\n【获得：林墨验尸记录（他杀，手法未明）】",
+          "flag": "ch3_autopsy_rough",
+          "action": "ch3_autopsy_resolve"
+        },
+        {
+          "text": "盖上白布",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你把白布拉回他脸上。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch3_xie_audience": {
+      "speaker": "谢孤舟 · 青崖剑派掌门",
+      "portrait_id": "xie_guzhou",
+      "body": "剑阁正殿。谢孤舟六十出头，须发半白，坐得端正，说话很慢。韩松站在他身侧，一身灰袍，两手拢在袖子里。\n「沈仵作。林墨是我看着长大的。你验过了，怎么说？」",
+      "options": [
+        {
+          "text": "「他杀。凶手会断脉手法。」",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "ch3_autopsy_vein",
+          "requires_not_flag": "ch3_reported",
+          "result_speaker": "谢孤舟",
+          "result_portrait": "xie_guzhou",
+          "result_text": "殿里静了一下。韩松的袖子动了动。\n谢孤舟点头：「此事我会彻查。沈仵作远来辛苦，先在客舍歇下。」他没看韩松，但所有人都看见了他没看韩松。\n散了之后，一个执事追上来：掌门请你晚些到偏厅一叙。",
+          "flag": "ch3_reported_truth",
+          "action": "ch3_report_resolve"
+        },
+        {
+          "text": "「他杀。」（不说手法）",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "ch3_autopsy_done",
+          "requires_not_flag": "ch3_reported",
+          "result_speaker": "谢孤舟",
+          "result_portrait": "xie_guzhou",
+          "result_text": "「他杀？」谢孤舟沉默片刻，「庄里的事，庄里会办。沈仵作辛苦，客舍歇息，明日送你下山。」\n他在送客。",
+          "flag": "ch3_reported_vague",
+          "action": "ch3_report_resolve"
+        },
+        {
+          "text": "「练功走火。」（说谎，先不打草惊蛇）",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "ch3_reported",
+          "result_speaker": "谢孤舟",
+          "result_portrait": "xie_guzhou",
+          "result_text": "「果然如此。可惜了。」谢孤舟命人取二十两谢银。韩松拢在袖子里的手松开了。\n陆青霜若在队，一路没跟你说话。",
+          "flag": "ch3_reported_lie",
+          "action": "ch3_report_resolve"
+        },
+        {
+          "text": "【内察】先不答，看他们两个人",
+          "skill": "neicha",
+          "threshold": 7,
+          "requires_not_flag": "ch3_hansong_suspect",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "谢孤舟问话时眼睛一直看着你，没有一次看韩松。韩松右手虎口和掌根的茧子是平的——那是练掌的手，不是练剑的手。\n一个在躲，一个在等。",
+          "flag": "ch3_hansong_suspect"
+        },
+        {
+          "text": "告退",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "谢孤舟",
+          "result_portrait": "xie_guzhou",
+          "result_text": "「请便。」",
+          "action": "close"
+        }
+      ]
+    },
+    "ch3_hansong_talk": {
+      "speaker": "韩松 · 青崖大长老",
+      "portrait_id": "han_song",
+      "body": "韩松在廊下喂鸽子。他没回头：「验尸的？庄里的规矩，外人不要乱走。」",
+      "options": [
+        {
+          "text": "【威势 · 逼问】「林墨死前去过掌门书房。你是去收尸的，还是去灭口的？」",
+          "skill": "weishi",
+          "threshold": 8,
+          "requires_flag": "ch3_autopsy_vein",
+          "requires_not_flag": "ch3_xie_exposed",
+          "result_speaker": "韩松",
+          "result_portrait": "han_song",
+          "result_text": "鸽子一下子全飞了。韩松转过身，袖子里的手已经抬起来。「你话太多了。」\n【原地开战：韩松与其亲传弟子】",
+          "flag": "ch3_hansong_confronted",
+          "action": "start_ch3_hansong_fight"
+        },
+        {
+          "text": "【机变】问他十五年前去没去过北边",
+          "skill": "jibian",
+          "threshold": 7,
+          "result_speaker": "韩松",
+          "result_portrait": "han_song",
+          "result_text": "「十五年前？」他终于回头看了你一眼，「我在思过崖闭关三年，哪儿也没去。」\n思过崖。陆鸿的坟也在思过崖。",
+          "flag": "ch3_hansong_alibi"
+        },
+        {
+          "text": "离开",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "韩松",
+          "result_portrait": "han_song",
+          "result_text": "他继续撒他的谷子。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch3_after_hansong": {
+      "speaker": "韩松（跪地）",
+      "portrait_id": "han_song",
+      "body": "韩松单膝跪在地上，嘴角在流血。「是我杀的林墨。他看见了不该看的东西。」他喘了口气，「十五年前寒鸦谷口……也是我带的人。掌门的令。你要杀我，杀吧。」",
+      "options": [
+        {
+          "text": "【留活口】点他的穴，留到当着全庄的面说",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你封了他三处大穴。他会活着，活着走上演武台。\n【韩松被制住：演武台揭穿时他是人证】",
+          "flag": "ch3_hansong_spared",
+          "action": "ch3_hansong_resolve"
+        },
+        {
+          "text": "【杀】寒鸦谷口有沈家十七个镖师，是你截下的",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你没有说话。他也没有再说话。\n陆青霜若在队：「……他也算我半个师叔。」她别过头去。",
+          "flag": "ch3_hansong_killed",
+          "action": "ch3_hansong_resolve"
+        }
+      ]
+    },
+    "ch3_wen_talk": {
+      "speaker": "温伯言 · 青崖外门长老",
+      "portrait_id": "wen_boyan",
+      "body": "藏经楼一层，一个瘦老头在灯下抄经，手指上全是墨。「外门的人管不了内门的事。」他头也不抬，「不过你若是来查林墨的，我可以告诉你，他死前那天下午，来借过一本《孤松剑谱》——陆鸿的剑谱。」",
+      "options": [
+        {
+          "text": "【机变 · 拉拢】「温长老，陆鸿是冤死的。你信不信？」",
+          "skill": "jibian",
+          "threshold": 7,
+          "requires_not_flag": "ch3_wen_allied",
+          "result_speaker": "温伯言",
+          "result_portrait": "wen_boyan",
+          "result_text": "笔停了。他抬起头，眼睛很亮：「我信了十五年，没人敢说。你要是有证据，就去演武台敲钟。钟一响，全庄都得到。到时候，外门十二个长老，我替你站第一个。」\n【温伯言结盟：演武台揭穿时清流长老当场站到你这边】",
+          "flag": "ch3_wen_allied",
+          "action": "ch3_wen_ally"
+        },
+        {
+          "text": "陆青霜：「温师叔。」",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "party_active_luqingshuang",
+          "requires_not_flag": "ch3_wen_allied",
+          "result_speaker": "温伯言",
+          "result_portrait": "wen_boyan",
+          "result_text": "温伯言看了陆青霜很久，放下笔。「长高了。你师父的坟，在思过崖下面第三棵松树后头。这些年只有我去扫。」\n「你要做什么，我都站你这边。」\n【温伯言结盟】",
+          "flag": "ch3_wen_allied",
+          "action": "ch3_wen_ally"
+        },
+        {
+          "text": "告辞",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "温伯言",
+          "result_portrait": "wen_boyan",
+          "result_text": "他又低下头抄经。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch3_luhong_grave": {
+      "speaker": "思过崖 · 孤坟",
+      "portrait_id": "shenjuan",
+      "body": "思过崖下，第三棵松树后面，一块没有刻字的石碑。碑前的土是新扫的。",
+      "options": [
+        {
+          "text": "陆青霜走到碑前",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "party_active_luqingshuang",
+          "requires_not_flag": "ch3_grave_found",
+          "result_speaker": "陆青霜",
+          "result_portrait": "luqingshuang",
+          "result_text": "她跪下去，磕了三个头，然后把手伸进碑座底下的缝里。「师父说过，剑谱的最后一页，他放在离自己最近的地方。」\n她摸出一个油布包。里面是一卷手抄的剑谱，和一封信。\n「谢掌门令我率弟子赴寒鸦谷截杀镖队，鸿不从。此谱后半非武学，乃寒鸦谷库钥，万不可落入东南之手。」\n她把信读完，很久没有站起来。\n【获得：陆鸿绝笔、《断脉图谱》第二卷手抄本】\n【揭示：图谱后半部是寒鸦谷银库的钥匙】",
+          "flag": "ch3_grave_luqing",
+          "action": "ch3_grave_resolve"
+        },
+        {
+          "text": "【内察】碑座的土比四周松，底下是空的",
+          "skill": "neicha",
+          "threshold": 6,
+          "requires_not_flag": "ch3_grave_found",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "碑座底下有一道缝，伸手进去，是一个油布包：一卷手抄的剑谱，和一封信。\n「谢掌门令我率弟子赴寒鸦谷截杀镖队，鸿不从。此谱后半非武学，乃寒鸦谷库钥，万不可落入东南之手。」\n【获得：陆鸿绝笔、《断脉图谱》第二卷手抄本】\n【揭示：图谱后半部是寒鸦谷银库的钥匙】",
+          "flag": "ch3_grave_found_check",
+          "action": "ch3_grave_resolve"
+        },
+        {
+          "text": "【撬开碑座】（会被庄里的人知道有人动过坟）",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "ch3_grave_found",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "石碑被撬歪了。碑座里有一个油布包：一卷手抄的剑谱，和一封信。\n「谢掌门令我率弟子赴寒鸦谷截杀镖队，鸿不从。此谱后半非武学，乃寒鸦谷库钥，万不可落入东南之手。」\n【获得：陆鸿绝笔、《断脉图谱》第二卷手抄本 · 青崖剑派声望下降】",
+          "flag": "ch3_grave_pried",
+          "action": "ch3_grave_resolve"
+        },
+        {
+          "text": "离开",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "松风吹过崖下。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch3_xie_private_deal": {
+      "speaker": "谢孤舟 · 偏厅",
+      "portrait_id": "xie_guzhou",
+      "body": "偏厅里只有谢孤舟一个人，桌上一壶茶、一个木匣。\n「沈倦。」他第一次叫你的名字，「你是沈敬山的儿子，我一进门就看出来了，你起刀前的那个肩膀，和他一模一样。」\n他把木匣推过来：「这是《断脉图谱》第二卷。拿走它，林墨的事、十五年前的事，到此为止。陆鸿的徒弟，我可以让她回庄，恢复门墙。」",
+      "options": [
+        {
+          "text": "【接受】拿走木匣，答应他到此为止",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "ch3_deal_resolved",
+          "result_speaker": "谢孤舟",
+          "result_portrait": "xie_guzhou",
+          "result_text": "「明智。」谢孤舟替你倒了一杯茶。\n陆青霜若在队，她站在门口，一个字也没说，转身走了。\n【获得：《断脉图谱》第二卷 · 青崖剑派声望上升 · 陆青霜认同大跌 · 演武台揭穿不再可用】",
+          "flag": "ch3_xie_deal",
+          "action": "ch3_deal_resolve"
+        },
+        {
+          "text": "【机变 · 假意答应】先拿到木匣，回头再算账",
+          "skill": "jibian",
+          "threshold": 8,
+          "requires_not_flag": "ch3_deal_resolved",
+          "result_speaker": "谢孤舟",
+          "result_portrait": "xie_guzhou",
+          "result_text": "你收下木匣，喝了他的茶，说了他想听的话。他看你的眼神，像在看一个识时务的后辈。\n他不知道你明天会去敲演武台的钟。\n【获得：《断脉图谱》第二卷 · 演武台揭穿仍可用】",
+          "flag": "ch3_xie_deal_fake",
+          "action": "ch3_deal_resolve"
+        },
+        {
+          "text": "【拒绝】「我爹死在你的人手里。这个账，不在匣子里。」",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "ch3_deal_resolved",
+          "result_speaker": "谢孤舟",
+          "result_portrait": "xie_guzhou",
+          "result_text": "谢孤舟把木匣收了回去，慢慢喝完那杯茶。「那你就下山吧。明天天亮之前。」\n门外的脚步声多了起来。",
+          "flag": "ch3_xie_deal_refused",
+          "action": "ch3_deal_resolve"
+        }
+      ]
+    },
+    "ch3_xie_study": {
+      "speaker": "掌门书房",
+      "portrait_id": "shenjuan",
+      "body": "书房里一股松烟墨的味道。书架第三层后面，有一个松木暗格。",
+      "options": [
+        {
+          "text": "【巧手】撬开暗格",
+          "skill": "qiaoshou",
+          "threshold": 8,
+          "requires_not_flag": "ch3_vol2_obtained",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "暗格里压着一个木匣，匣里是《断脉图谱》第二卷的原本，页边有谢孤舟的朱笔批注。匣底还有一封信，信封上盖着「宁靖王府」的火漆：「……第二卷事成，盐道三成如约。」\n【获得：《断脉图谱》第二卷（原本，带谢孤舟批注）、宁靖王府密信】\n【揭示：「东南」买主就是宁靖王】",
+          "flag": "ch3_vol2_stolen",
+          "action": "ch3_steal_vol2"
+        },
+        {
+          "text": "用谢孤舟身上的钥匙打开",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "ch3_duel_resolved",
+          "requires_not_flag": "ch3_vol2_obtained",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "钥匙转了一圈。木匣、第二卷、宁靖王府的密信，都在。\n【获得：《断脉图谱》第二卷（原本）、宁靖王府密信】",
+          "flag": "ch3_vol2_opened",
+          "action": "ch3_steal_vol2"
+        },
+        {
+          "text": "离开",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你把书架推回原位。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch3_yanwutai_expose": {
+      "speaker": "演武台 · 聚众钟",
+      "portrait_id": "shenjuan",
+      "body": "钟响了九下。全庄弟子从各处赶来，围满了演武台。谢孤舟最后一个到，站在台中央，剑还没出鞘。\n「沈仵作，」他说，「你敲钟，是要说什么？」",
+      "options": [
+        {
+          "text": "【全部亮出】林墨的验尸记录、陆鸿的绝笔，一起摆在台上",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "has_ch3_autopsy",
+          "requires_flag_2": "has_ch3_luhong_letter",
+          "requires_not_flag": "ch3_xie_exposed",
+          "result_speaker": "温伯言",
+          "result_portrait": "wen_boyan",
+          "result_text": "验尸记录传到第三排的时候，人群开始骚动；陆鸿的信传到温伯言手里，他念出了声。念到「鸿不从」三个字，外门的十几个长老一起往前走了一步。\n谢孤舟终于拔剑。韩松站到了他身边。\n【铁证俱全：谢孤舟一方人心大乱，开场架势大跌，亲传弟子少一人】",
+          "flag": "ch3_expose_full",
+          "action": "start_ch3_yanwutai_shaken"
+        },
+        {
+          "text": "【验尸】当众讲清林墨的死因",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "has_ch3_autopsy",
+          "requires_not_flag": "ch3_xie_exposed",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "「膻中、期门、天池，三处截脉。」你说，「这是断脉手法。庄里会这个的人，站在掌门身边。」\n所有人都看向韩松。谢孤舟拔剑：「妖言惑众。」\n【原地开战：演武台】",
+          "flag": "ch3_expose_autopsy",
+          "action": "start_ch3_yanwutai"
+        },
+        {
+          "text": "【绝笔】陆青霜当众念师父的信",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "has_ch3_luhong_letter",
+          "requires_not_flag": "ch3_xie_exposed",
+          "result_speaker": "陆青霜",
+          "result_portrait": "luqingshuang",
+          "result_text": "陆青霜若在队，她念；不在队，你念。「谢掌门令我率弟子赴寒鸦谷截杀镖队，鸿不从。」\n台下有老弟子哭出了声。谢孤舟拔剑：「陆鸿叛师，死有余辜。」\n【原地开战：演武台】",
+          "flag": "ch3_expose_letter",
+          "action": "start_ch3_yanwutai"
+        },
+        {
+          "text": "离开（钟还没敲）",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "你把手从钟绳上拿开。",
+          "action": "close"
+        }
+      ]
+    },
+    "ch3_after_duel": {
+      "speaker": "演武台 · 谢孤舟（败）",
+      "portrait_id": "xie_guzhou",
+      "body": "谢孤舟的剑断在台上。他半跪着，看着崖下的瀑布。\n「我做掌门三十年，青崖的弟子没有一个饿过肚子。」他说，「一百多个镖师，换江南正道三十年太平。沈倦，换了你坐这个位置，你也会算这笔账。」",
+      "options": [
+        {
+          "text": "【废武功】交给全庄处置，让他活着看青崖改规矩",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "温伯言",
+          "result_portrait": "wen_boyan",
+          "result_text": "你点了他丹田下三寸。谢孤舟晃了一下，没有倒。\n温伯言上前一步：「外门十二长老议定，谢孤舟废去掌门之位，囚思过崖。」\n陆青霜若在队，温伯言转向她：「陆鸿的徒弟，你愿不愿意留下来，替你师父把这个门派洗干净？」\n【谢孤舟被废 · 青崖剑派改制 · 正道路线前置达成】",
+          "flag": "ch3_xie_crippled",
+          "action": "ch3_duel_resolve"
+        },
+        {
+          "text": "【杀】这笔账不用我来算",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "刀落下去的时候，台下没有人出声。\n温伯言叹了口气，让人去取掌门的钥匙。\n【谢孤舟死亡 · 青崖剑派改制 · 正道路线前置达成，但青崖声望少涨】",
+          "flag": "ch3_xie_killed",
+          "action": "ch3_duel_resolve"
+        },
+        {
+          "text": "【交给清流长老】「他是你们的掌门，你们来定。」",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "ch3_wen_allied",
+          "result_speaker": "温伯言",
+          "result_portrait": "wen_boyan",
+          "result_text": "温伯言接过谢孤舟的断剑：「青崖的事，青崖自己了。」他命人把谢孤舟押往思过崖。\n全庄弟子向你行了一礼。\n【谢孤舟由青崖自行处置 · 青崖剑派声望大涨 · 正道路线前置达成】",
+          "flag": "ch3_xie_handed",
+          "action": "ch3_duel_resolve"
+        }
+      ]
+    },
+    "ch3_baiya_line": {
+      "speaker": "白面具人",
+      "portrait_id": "",
+      "body": "（竹海夜战第 3 回合脚本插入，战斗随即结束）\n三招。他的刀和你的刀，起手的肩膀一模一样。\n他忽然收刀，退进竹影里，白面具下的声音很平：「你拿得到第二卷。拿得到第四卷吗？」",
+      "options": [
+        {
+          "text": "（殷九娘）……沈鸦？",
+          "skill": "",
+          "threshold": 0,
+          "requires_flag": "party_active_yinjiuniang",
+          "result_speaker": "殷九娘",
+          "result_portrait": "yinjiuniang",
+          "result_text": "他停了一步，没有回头。竹叶落下来，人已经不见了。\n殷九娘站在原地，很久才说：「死士营里有个孩子，叫沈鸦。他们说他是沈家的少爷。」",
+          "flag": "ch3_baiya_named",
+          "action": "ch3_after_baiya"
+        },
+        {
+          "text": "（他走了）",
+          "skill": "",
+          "threshold": 0,
+          "requires_not_flag": "party_active_yinjiuniang",
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "竹叶落下来，人已经不见了。地上一根白色鸦羽。\n那个起手式，是你爹教你的。",
+          "action": "ch3_after_baiya"
+        }
+      ]
+    },
+    "ch3_epilogue_camp": {
+      "speaker": "竹海山脚 · 营地",
+      "portrait_id": "shenjuan",
+      "body": "下山的路上没人说话。营火边，你把第二卷摊开。后半卷的经脉图画得很怪，穴位连起来不像人身，像一座门。\n陆鸿说得对。这不是武功，是钥匙。",
+      "options": [
+        {
+          "text": "合上图谱",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "沈倦",
+          "result_portrait": "shenjuan",
+          "result_text": "「第一卷，第二卷。」你说，「还差两把。」\n【第三章完成】",
+          "flag": "ch3_complete",
+          "action": "ch3_finish"
+        }
+      ]
+    },
+    "ch3_bamboo_night_intro": {
+      "speaker": "下山竹径 · 夜",
+      "portrait_id": "shenjuan",
+      "body": "夜里下山，竹海里起了风。走到半山，风停了。前面的石阶上站着一个人，白面具，手里一把没有鞘的刀。",
+      "options": [
+        {
+          "text": "【拔刀】",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "白面具人",
+          "result_portrait": "",
+          "result_text": "他没说话，刀先到了。\n【竹海夜战】",
+          "action": "start_ch3_baiya_duel"
+        },
+        {
+          "text": "「你是谁？」",
+          "skill": "",
+          "threshold": 0,
+          "result_speaker": "白面具人",
+          "result_portrait": "",
+          "result_text": "他还是没说话，刀先到了。\n【竹海夜战】",
+          "action": "start_ch3_baiya_duel"
+        }
+      ]
+    }
+  }
+}

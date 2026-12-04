@@ -1,0 +1,1 @@
+请完整读取 C:\Users\82362\.gemini\antigravity\scratch\md_cleanup_prompt_20261204.md ，这是本次任务的全部要求。读完后严格按其中的总规矩，从阶段 1 开始执行；每个阶段结束都停下来，列出改动清单等我确认，再进入下一阶段。
