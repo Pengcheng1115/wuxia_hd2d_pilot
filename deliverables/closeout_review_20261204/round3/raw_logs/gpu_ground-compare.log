@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_groundB_final/gredo_1_qingxi_plaza_final.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_groundB_final/gredo_2_yanyu_street_dry_final.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_groundB_final/gredo_3_yanyu_street_rainA_final.png
+GROUND_REDO_METRICS: {"gredo_1_qingxi_plaza_final.png":{"dark_ratio":0.0,"mean_luma":0.363,"roi_blowout_pct":0.0},"gredo_2_yanyu_street_dry_final.png":{"dark_ratio":0.002,"mean_luma":0.272,"roi_blowout_pct":0.0},"gredo_3_yanyu_street_rainA_final.png":{"dark_ratio":0.0,"mean_luma":0.204,"roi_blowout_pct":0.0}}

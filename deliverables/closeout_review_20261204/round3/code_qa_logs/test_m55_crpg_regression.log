@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] 00_scene_boot_and_subsystems — party=3 enemies=4 npcs=50
+[PASS] 01_bug1_weapon_dmg_skill_and_prediction — bonus=[0,4,8] pred=[15,18,21] actual=[15,18,21]
+[PASS] 02_bug5_enemy_counter_stance_triggers — counter_consumed=true sj_hp=122->114 log_ok=true
+[PASS] 03_bug5_off_surface_dot_decay — poise=54 hp=122->112->102 turns=(1,1,1)->(0,0,0)
+[PASS] 04_bug5_party_wipe_defeat_and_recovery — defeat_shown=true all_revived=true
+[PASS] 05_bug2_live_stealth_spotted_and_cooldown — spotted=true broken=true cd=2.00 blocked=true bark=true pill_2d=true
+[PASS] 06_bug4_dialogue_dynamic_equip_skill_check — weishi=9->11->9 pre_pass=false post_pass=true
+[PASS] 07_item_icons_24_real_indoor_shops_and_combat_log — icons_24_missing=0 items_bad=0 real_zhao=true(9) real_pawn=true(10) shops_buy=true log_ok=true
+[PASS] 08_pickpocket_alert_persistence — api=get_pickpocket_used_alert alert=0->3 modal_reopen=3
+[PASS] 09_container_cutaway_floor_sync — vis_out=11 cellar_hid_out=true cellar_shown_in=true
+[PASS] 10_p0_1_private_loot_caught_modal_persists — active_mode=caught
+[PASS] 11_p0_2_broken_no_counter_and_counter_kill_advances_turn — broken_no_ctr=true sj_dead=true turn=0->1
+[PASS] 12_p0_3_ambush_zero_exit_and_p1_2_in_place_provoke — zero_exit=true sj_x=34.3 cao_pulled=false
+[PASS] 13_p1_3_thievery_stealth_and_bribe_hardening — poor=true own=true smoke=true modal=true comp=true wit_alert=3->5 rmb_cd=true
+[PASS] 14_p1_4_combat_symmetry_predictions_and_cutaway — ctr_warn=true aoe_poise=true opp=true throw_rng=true dead_in=true lqs_ctr=18->24
+[PASS] 15_m56_r1_inspect_buttons_and_stealth_parity — combat_hide=true ambush_btn=true cover_blk=true max_cones=24
+[PASS] 16_m56_r3_hotkey_modal_guards_and_travel_log — m_caught=true m_dlg=true m_btl=true i_busy=true m_toggle=true/true travel_log=true
+M55_REGRESSION_SUMMARY: {"failed":0,"passed":17,"results":[{"detail":"party=3 enemies=4 npcs=50","name":"00_scene_boot_and_subsystems","ok":true},{"detail":"bonus=[0,4,8] pred=[15,18,21] actual=[15,18,21]","name":"01_bug1_weapon_dmg_skill_and_prediction","ok":true},{"detail":"counter_consumed=true sj_hp=122->114 log_ok=true","name":"02_bug5_enemy_counter_stance_triggers","ok":true},{"detail":"poise=54 hp=122->112->102 turns=(1,1,1)->(0,0,0)","name":"03_bug5_off_surface_dot_decay","ok":true},{"detail":"defeat_shown=true all_revived=true","name":"04_bug5_party_wipe_defeat_and_recovery","ok":true},{"detail":"spotted=true broken=true cd=2.00 blocked=true bark=true pill_2d=true","name":"05_bug2_live_stealth_spotted_and_cooldown","ok":true},{"detail":"weishi=9->11->9 pre_pass=false post_pass=true","name":"06_bug4_dialogue_dynamic_equip_skill_check","ok":true},{"detail":"icons_24_missing=0 items_bad=0 real_zhao=true(9) real_pawn=true(10) shops_buy=true log_ok=true","name":"07_item_icons_24_real_indoor_shops_and_combat_log","ok":true},{"detail":"api=get_pickpocket_used_alert alert=0->3 modal_reopen=3","name":"08_pickpocket_alert_persistence","ok":true},{"detail":"vis_out=11 cellar_hid_out=true cellar_shown_in=true","name":"09_container_cutaway_floor_sync","ok":true},{"detail":"active_mode=caught","name":"10_p0_1_private_loot_caught_modal_persists","ok":true},{"detail":"broken_no_ctr=true sj_dead=true turn=0->1","name":"11_p0_2_broken_no_counter_and_counter_kill_advances_turn","ok":true},{"detail":"zero_exit=true sj_x=34.3 cao_pulled=false","name":"12_p0_3_ambush_zero_exit_and_p1_2_in_place_provoke","ok":true},{"detail":"poor=true own=true smoke=true modal=true comp=true wit_alert=3->5 rmb_cd=true","name":"13_p1_3_thievery_stealth_and_bribe_hardening","ok":true},{"detail":"ctr_warn=true aoe_poise=true opp=true throw_rng=true dead_in=true lqs_ctr=18->24","name":"14_p1_4_combat_symmetry_predictions_and_cutaway","ok":true},{"detail":"combat_hide=true ambush_btn=true cover_blk=true max_cones=24","name":"15_m56_r1_inspect_buttons_and_stealth_parity","ok":true},{"detail":"m_caught=true m_dlg=true m_btl=true i_busy=true m_toggle=true/true travel_log=true","name":"16_m56_r3_hotkey_modal_guards_and_travel_log","ok":true}],"total":17}
+exit=0 sec=7

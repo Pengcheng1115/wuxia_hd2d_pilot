@@ -1,0 +1,17 @@
+{
+  "gredo_1_qingxi_plaza_final.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.363,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_2_yanyu_street_dry_final.png": {
+    "dark_ratio": 0.002,
+    "mean_luma": 0.272,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_3_yanyu_street_rainA_final.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.204,
+    "roi_blowout_pct": 0.0
+  }
+}

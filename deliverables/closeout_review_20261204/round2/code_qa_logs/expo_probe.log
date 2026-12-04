@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+capture_mode=false start_mult=1.0
+ENTER_CELLAR(frames@60fps): 1.35 1.67 1.97 2.25 2.52 2.76 2.99 3.21 3.41 3.59 3.77 3.93 4.08 4.22 4.35 4.48 4.59 4.70 4.80 4.89 4.98 5.06 5.14 5.21 5.27 5.34 5.39 5.45 5.50 5.54 5.59 5.63 5.67 5.70 5.74 5.77 5.80 5.82 5.85 5.87 | floor=-1 cellar_light=true cut=apothecary_cellar sun=0.54
+settled_in_cellar mult=6.19876861572266
+EXIT_TO_PLAZA(frames@60fps): 5.85 5.53 5.23 4.95 4.68 4.44 4.21 3.99 3.79 3.61 3.43 3.27 3.12 2.98 2.85 2.72 2.61 2.50 2.40 2.31 2.22 2.14 2.06 1.99 1.93 1.86 1.81 1.75 1.70 1.66 1.61 1.57 1.53 1.50 1.46 1.43 1.40 1.38 1.35 1.33 | floor=1 cellar_light=false cut= sun=2.0
+exit=0

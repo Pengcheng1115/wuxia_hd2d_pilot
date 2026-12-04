@@ -1,0 +1,2259 @@
+{
+  "active_world_node": "qingxi_town",
+  "audio_state": {
+    "ambience_muted": false,
+    "bgm_muted": false,
+    "master_volume": 0.85
+  },
+  "containers_state": {
+    "corpses": [],
+    "pickpocket_alert": {},
+    "world_containers": {
+      "cnt_bridge_salt_chest": {
+        "items": [
+          {
+            "id": "con_thunder_bomb",
+            "qty": 1
+          },
+          {
+            "id": "arm_salt_leather",
+            "qty": 1
+          },
+          {
+            "id": "misc_silver_ingot",
+            "qty": 1
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 28
+      },
+      "cnt_cellar_secret_box": {
+        "items": [
+          {
+            "id": "trk_hanya_scroll",
+            "qty": 1
+          },
+          {
+            "id": "con_thunder_bomb",
+            "qty": 2
+          },
+          {
+            "id": "misc_silver_ingot",
+            "qty": 2
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 68
+      },
+      "cnt_east_noodle_basket": {
+        "items": [
+          {
+            "id": "con_qingxi_noodle",
+            "qty": 2
+          },
+          {
+            "id": "con_soup_bun",
+            "qty": 1
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 5
+      },
+      "cnt_east_plaza_sack": {
+        "items": [
+          {
+            "id": "tool_lockpick",
+            "qty": 2
+          },
+          {
+            "id": "con_poison_dart",
+            "qty": 1
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 12
+      },
+      "cnt_escort_old_trunk": {
+        "items": [
+          {
+            "id": "boot_cloud_step",
+            "qty": 1
+          },
+          {
+            "id": "trk_coroner_lantern",
+            "qty": 1
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 24
+      },
+      "cnt_herb_drawer": {
+        "items": [
+          {
+            "id": "con_yulu_pill",
+            "qty": 1
+          },
+          {
+            "id": "con_jinchuang",
+            "qty": 2
+          },
+          {
+            "id": "con_antidote_powder",
+            "qty": 2
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 12
+      },
+      "cnt_inn_2f_chest": {
+        "items": [
+          {
+            "id": "con_smoke_bomb",
+            "qty": 2
+          },
+          {
+            "id": "trk_silver_compass",
+            "qty": 1
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 32
+      },
+      "cnt_inn_lobby_strongbox": {
+        "items": [
+          {
+            "id": "misc_abacus",
+            "qty": 1
+          },
+          {
+            "id": "misc_jade_hairpin",
+            "qty": 1
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 46
+      },
+      "cnt_inn_wine_cask": {
+        "items": [
+          {
+            "id": "con_aged_wine",
+            "qty": 2
+          },
+          {
+            "id": "con_huadiao",
+            "qty": 2
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 0
+      },
+      "cnt_north_bank_basket": {
+        "items": [
+          {
+            "id": "misc_fresh_carp",
+            "qty": 2
+          },
+          {
+            "id": "wpn_fish_fillet_knife",
+            "qty": 1
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 4
+      },
+      "cnt_notice_post_satchel": {
+        "items": [
+          {
+            "id": "tool_lockpick",
+            "qty": 1
+          },
+          {
+            "id": "con_smoke_bomb",
+            "qty": 1
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 8
+      },
+      "cnt_salt_warehouse_chest": {
+        "items": [
+          {
+            "id": "arm_chain_vest",
+            "qty": 1
+          },
+          {
+            "id": "con_thunder_bomb",
+            "qty": 1
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 55
+      },
+      "cnt_silk_shop_coffer": {
+        "items": [
+          {
+            "id": "arm_silk_gown",
+            "qty": 1
+          },
+          {
+            "id": "misc_jade_hairpin",
+            "qty": 1
+          },
+          {
+            "id": "misc_silk_bolt",
+            "qty": 1
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 38
+      },
+      "cnt_smithy_anvil_box": {
+        "items": [
+          {
+            "id": "wpn_willow_blade",
+            "qty": 1
+          },
+          {
+            "id": "tool_lockpick",
+            "qty": 2
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 15
+      },
+      "cnt_tea_pavilion_box": {
+        "items": [
+          {
+            "id": "con_songluo_tea",
+            "qty": 2
+          },
+          {
+            "id": "con_osmanthus_cake",
+            "qty": 1
+          },
+          {
+            "id": "misc_tea_brick",
+            "qty": 1
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 6
+      },
+      "cnt_west_plaza_pouch": {
+        "items": [
+          {
+            "id": "tool_lockpick",
+            "qty": 1
+          },
+          {
+            "id": "con_osmanthus_cake",
+            "qty": 1
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 14
+      },
+      "cnt_wharf_barrel": {
+        "items": [
+          {
+            "id": "con_jinchuang",
+            "qty": 1
+          },
+          {
+            "id": "boot_straw_sandal",
+            "qty": 1
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 9
+      },
+      "cnt_wharf_smuggle_crate": {
+        "items": [
+          {
+            "id": "clue_wharf_manifest",
+            "qty": 1
+          },
+          {
+            "id": "con_huadiao",
+            "qty": 2
+          },
+          {
+            "id": "misc_silver_ingot",
+            "qty": 1
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 35
+      },
+      "cnt_wuguan_hall_trunk": {
+        "items": [
+          {
+            "id": "trk_iron_ring",
+            "qty": 1
+          },
+          {
+            "id": "con_yulu_pill",
+            "qty": 1
+          }
+        ],
+        "locked": true,
+        "opened": false,
+        "silver": 30
+      },
+      "cnt_wuguan_weapon_rack": {
+        "items": [
+          {
+            "id": "wpn_bamboo_staff",
+            "qty": 1
+          },
+          {
+            "id": "boot_wuguan_cloth",
+            "qty": 1
+          },
+          {
+            "id": "con_jinchuang",
+            "qty": 1
+          }
+        ],
+        "locked": false,
+        "opened": false,
+        "silver": 0
+      }
+    }
+  },
+  "dynamic_triggers": {},
+  "factions": {
+    "applied_events": {},
+    "history_log": [],
+    "recent_events": {
+      "chengshi": "江湖初逢，尚无恩怨记录。",
+      "jiuyou": "江湖初逢，尚无恩怨记录。",
+      "moying": "江湖初逢，尚无恩怨记录。",
+      "qingya": "江湖初逢，尚无恩怨记录。",
+      "tixingsi": "江湖初逢，尚无恩怨记录。",
+      "xueyilou": "江湖初逢，尚无恩怨记录。",
+      "yaowang": "江湖初逢，尚无恩怨记录。"
+    },
+    "reps": {
+      "chengshi": 0,
+      "jiuyou": -10,
+      "moying": 5,
+      "qingya": 5,
+      "tixingsi": -5,
+      "xueyilou": -5,
+      "yaowang": 0
+    }
+  },
+  "flags": {
+    "party_active_luqingshuang": true,
+    "party_active_shenjuan": true,
+    "party_active_subanxia": true
+  },
+  "items_db": {
+    "bag_revision": 7,
+    "corpse_extracted": [],
+    "equipped": {
+      "luqingshuang": {
+        "armor": "arm_snow_mantle",
+        "boots": "boot_wuguan_cloth",
+        "trinket": "",
+        "weapon": "wpn_broken_greatsword"
+      },
+      "shenjuan": {
+        "armor": "arm_coroner_cloak",
+        "boots": "boot_river_greaves",
+        "trinket": "trk_coroner_lantern",
+        "weapon": "wpn_coroner_blade"
+      },
+      "subanxia": {
+        "armor": "arm_herb_robe",
+        "boots": "boot_cloud_step",
+        "trinket": "trk_jade_pendant",
+        "weapon": "wpn_silver_needle_case"
+      }
+    },
+    "npc_inventories": {},
+    "party_bag": [
+      {
+        "id": "con_jinchuang",
+        "qty": 3,
+        "stolen": false
+      },
+      {
+        "id": "con_huadiao",
+        "qty": 2,
+        "stolen": false
+      },
+      {
+        "id": "con_thunder_bomb",
+        "qty": 1,
+        "stolen": false
+      },
+      {
+        "id": "con_poison_dart",
+        "qty": 1,
+        "stolen": false
+      },
+      {
+        "id": "tool_lockpick",
+        "qty": 3,
+        "stolen": false
+      },
+      {
+        "id": "clue_shen_token",
+        "qty": 1,
+        "stolen": false
+      },
+      {
+        "id": "con_soup_bun",
+        "qty": 2,
+        "stolen": false
+      }
+    ],
+    "silver": 88
+  },
+  "npc_runtime_overrides": {},
+  "party": [
+    {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "hp": 122,
+      "id": "shenjuan",
+      "is_npc": false,
+      "max_hp": 122,
+      "max_poise": 54,
+      "max_qi": 100,
+      "poise": 54,
+      "poison_turns": 0,
+      "pos": [
+        -30.0,
+        -3.39841151237488,
+        26.0
+      ],
+      "provoked": false,
+      "qi": 35,
+      "wet_turns": 0
+    },
+    {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.575793087482452,
+        0.0,
+        0.817595422267914
+      ],
+      "hp": 110,
+      "id": "subanxia",
+      "is_npc": false,
+      "max_hp": 110,
+      "max_poise": 45,
+      "max_qi": 100,
+      "poise": 45,
+      "poison_turns": 0,
+      "pos": [
+        -28.7487411499023,
+        -3.3890233039856,
+        26.1637573242188
+      ],
+      "provoked": false,
+      "qi": 45,
+      "wet_turns": 0
+    },
+    {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.334763318300247,
+        0.0,
+        -0.942302286624908
+      ],
+      "hp": 114,
+      "id": "luqingshuang",
+      "is_npc": false,
+      "max_hp": 114,
+      "max_poise": 55,
+      "max_qi": 100,
+      "poise": 55,
+      "poison_turns": 0,
+      "pos": [
+        -27.7355861663818,
+        -3.38712596893311,
+        25.7388496398926
+      ],
+      "provoked": false,
+      "qi": 40,
+      "wet_turns": 0
+    }
+  ],
+  "quest_log": {
+    "ch1_unlocked": false,
+    "entries_by_quest": {
+      "mq_qingxi_corpse": [
+        "青溪渡单孔石拱桥下漂来一具紧攥沈家旧镖牌的无名湿尸，桥头已被九幽盐帮头目黑面曹封锁。"
+      ],
+      "sq_huasanye_ally": [
+        "听说醉月客栈一楼窗角有位穿酱褐马甲的江湖百晓生正盯着二楼动静，或许能拉他入伙。"
+      ],
+      "sq_salt_cellar": [
+        "青溪渡上下游夜航吃水极深，若能顺藤摸瓜查清地下盐窖，必能挖出十五年前官银去向。"
+      ],
+      "sq_town_whispers": [
+        "青溪渡虽小，却汇集了盐商、暗卫与江湖耳目，多方打探必有所获。"
+      ],
+      "sq_wuguan_aid": [
+        "街对面清风武馆向来与九幽盐帮水火不容，或许能登门争取周镇山出手牵制。"
+      ]
+    },
+    "recent_updates": [],
+    "recorded_notes": {},
+    "tracked_quest_id": "mq_qingxi_corpse"
+  },
+  "reserve_party": [],
+  "saved_at": "2026-12-04 21:29:20",
+  "summary": {
+    "dusk": false,
+    "location": "青溪药铺 · 地下私盐暗窖",
+    "party_count": 3,
+    "quest_stage": "浮尸惊渡",
+    "reserve_count": 0,
+    "silver": 88
+  },
+  "units_state": {
+    "apothecary_chen": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "apothecary_chen",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -45.0,
+        0.280000001192093,
+        17.7999992370605
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "blacksmith_zhao": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hp": 100,
+      "id": "blacksmith_zhao",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -69.0,
+        0.280000001192093,
+        -16.3999996185303
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "boatman_wu": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.965925872325897,
+        0.0,
+        -0.258819073438644
+      ],
+      "hp": 100,
+      "id": "boatman_wu",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -8.80000019073486,
+        0.140000000596046,
+        18.7999992370605
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "boss_cao": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 145,
+      "id": "boss_cao",
+      "is_dynamic": false,
+      "is_npc": false,
+      "max_hp": 145,
+      "max_poise": 50,
+      "max_qi": 100,
+      "poise": 50,
+      "poison_turns": 0,
+      "pos": [
+        -0.400000005960464,
+        1.62000000476837,
+        0.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "cellar_overseer": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "cellar_overseer",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -26.3999996185303,
+        -3.35999989509583,
+        25.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "guard_bridge": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 85,
+      "id": "guard_bridge",
+      "is_dynamic": false,
+      "is_npc": false,
+      "max_hp": 85,
+      "max_poise": 34,
+      "max_qi": 100,
+      "poise": 34,
+      "poison_turns": 0,
+      "pos": [
+        -4.80000019073486,
+        1.13999998569489,
+        0.550000011920929
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "guard_plaza": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -0.707106828689575,
+        0.0,
+        0.707106828689575
+      ],
+      "hp": 80,
+      "id": "guard_plaza",
+      "is_dynamic": false,
+      "is_npc": false,
+      "max_hp": 80,
+      "max_poise": 30,
+      "max_qi": 100,
+      "poise": 30,
+      "poison_turns": 0,
+      "pos": [
+        -9.60000038146973,
+        0.150000005960464,
+        -6.19999980926514
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "huasanye": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.866025388240814,
+        0.0,
+        0.5
+      ],
+      "hp": 100,
+      "id": "huasanye",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -49.4000015258789,
+        0.280000001192093,
+        -14.6000003814697
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "inn2f_spy": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -0.939692616462708,
+        0.0,
+        0.342020153999329
+      ],
+      "hp": 100,
+      "id": "inn2f_spy",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -32.4000015258789,
+        3.9300000667572,
+        -17.2000007629395
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "inn_guard": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -0.99619472026825,
+        0.0,
+        0.087155744433403
+      ],
+      "hp": 100,
+      "id": "inn_guard",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -32.4000015258789,
+        0.280000001192093,
+        -19.6000003814697
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "innkeeper_sun": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hp": 100,
+      "id": "innkeeper_sun",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -46.7999992370605,
+        0.280000001192093,
+        -23.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "master_zhou": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hp": 100,
+      "id": "master_zhou",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        44.0,
+        0.280000001192093,
+        -27.7999992370605
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_artisan_herb": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.000000000000000122460635382238,
+        0.0,
+        -1.0
+      ],
+      "hp": 100,
+      "id": "npc_artisan_herb",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -35.5999984741211,
+        0.119999997317791,
+        10.6000003814697
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_artisan_silk": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.000000000000000122460635382238,
+        0.0,
+        -1.0
+      ],
+      "hp": 100,
+      "id": "npc_artisan_silk",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        42.0,
+        0.119999997317791,
+        50.5
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_artisan_smith": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_artisan_smith",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -56.5999984741211,
+        0.119999997317791,
+        -7.19999980926514
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_artisan_tea": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hp": 100,
+      "id": "npc_artisan_tea",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -39.2000007629395,
+        0.119999997317791,
+        -50.5999984741211
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_bridge_watch1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_bridge_watch1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -13.8000001907349,
+        0.119999997317791,
+        -3.40000009536743
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_bridge_watch2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_bridge_watch2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        11.3999996185303,
+        0.119999997317791,
+        -1.79999995231628
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_disciple_1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.913545429706573,
+        0.0,
+        -0.406736642122269
+      ],
+      "hp": 100,
+      "id": "npc_disciple_1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        34.7000007629395,
+        0.119999997317791,
+        -14.1000003814697
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_disciple_2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.898794054985046,
+        0.0,
+        -0.438371151685715
+      ],
+      "hp": 100,
+      "id": "npc_disciple_2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        39.2999992370605,
+        0.119999997317791,
+        -14.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_disciple_3": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -0.898794054985046,
+        0.0,
+        -0.438371151685715
+      ],
+      "hp": 100,
+      "id": "npc_disciple_3",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        48.7000007629395,
+        0.119999997317791,
+        -14.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_disciple_4": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -0.913545429706573,
+        0.0,
+        -0.406736642122269
+      ],
+      "hp": 100,
+      "id": "npc_disciple_4",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        53.2999992370605,
+        0.119999997317791,
+        -14.1000003814697
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_disciple_5": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_disciple_5",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        42.0,
+        0.119999997317791,
+        -18.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_disciple_6": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_disciple_6",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        46.0,
+        0.119999997317791,
+        -18.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_fisher_1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_fisher_1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -8.89999961853027,
+        0.119999997317791,
+        -13.5
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_fisher_2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_fisher_2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        8.89999961853027,
+        0.119999997317791,
+        -11.5
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_fisher_3": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_fisher_3",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -8.80000019073486,
+        0.119999997317791,
+        33.4000015258789
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_hawker_east1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_hawker_east1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        14.5,
+        0.119999997317791,
+        11.3999996185303
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_hawker_east2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_hawker_east2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        18.3999996185303,
+        0.119999997317791,
+        7.59999990463257
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_hawker_inn": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hp": 100,
+      "id": "npc_hawker_inn",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -49.0,
+        0.119999997317791,
+        -9.10000038146973
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_hawker_tea1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_hawker_tea1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -20.3999996185303,
+        0.119999997317791,
+        10.1999998092651
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_hawker_west1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_hawker_west1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -10.6000003814697,
+        0.119999997317791,
+        5.40000009536743
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_hawker_west2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_hawker_west2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -10.6000003814697,
+        0.119999997317791,
+        -9.39999961853027
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_notice_1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.000000000000000122460635382238,
+        0.0,
+        -1.0
+      ],
+      "hp": 100,
+      "id": "npc_notice_1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -27.6000003814697,
+        0.119999997317791,
+        -4.5
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_notice_2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.173648193478584,
+        0.0,
+        -0.984807789325714
+      ],
+      "hp": 100,
+      "id": "npc_notice_2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -26.2000007629395,
+        0.119999997317791,
+        -4.59999990463257
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_patron_e1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_patron_e1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        13.8000001907349,
+        0.119999997317791,
+        5.19999980926514
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_patron_e2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_patron_e2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        15.6000003814697,
+        0.119999997317791,
+        5.19999980926514
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_patron_inn": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.000000000000000122460635382238,
+        0.0,
+        -1.0
+      ],
+      "hp": 100,
+      "id": "npc_patron_inn",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -33.5,
+        0.119999997317791,
+        -3.40000009536743
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_patron_w1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_patron_w1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -19.3999996185303,
+        0.119999997317791,
+        6.80000019073486
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_patron_w2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_patron_w2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -14.1999998092651,
+        0.119999997317791,
+        6.19999980926514
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_patron_w3": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.707106828689575,
+        0.0,
+        0.707106828689575
+      ],
+      "hp": 100,
+      "id": "npc_patron_w3",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -18.2000007629395,
+        0.119999997317791,
+        7.40000009536743
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_plaza_chat1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.866025388240814,
+        0.0,
+        0.5
+      ],
+      "hp": 100,
+      "id": "npc_plaza_chat1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -20.3999996185303,
+        0.119999997317791,
+        -5.19999980926514
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_porter_1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_porter_1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -8.60000038146973,
+        0.119999997317791,
+        20.6000003814697
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_porter_2": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_porter_2",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -13.8000001907349,
+        0.119999997317791,
+        29.7999992370605
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_porter_3": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_porter_3",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        29.0,
+        0.119999997317791,
+        16.2000007629395
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_porter_4": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "npc_porter_4",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -21.2000007629395,
+        0.119999997317791,
+        1.60000002384186
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "npc_stroller_1": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hp": 100,
+      "id": "npc_stroller_1",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -22.2000007629395,
+        0.119999997317791,
+        -8.19999980926514
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "pawn_keeper": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.000000000000000122460635382238,
+        0.0,
+        -1.0
+      ],
+      "hp": 100,
+      "id": "pawn_keeper",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -41.0,
+        0.280000001192093,
+        62.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "qian_suanpan": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -0.342020153999329,
+        0.0,
+        0.939692616462708
+      ],
+      "hp": 100,
+      "id": "qian_suanpan",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -33.5999984741211,
+        3.9300000667572,
+        -15.1999998092651
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "spy_archer": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 72,
+      "id": "spy_archer",
+      "is_dynamic": false,
+      "is_npc": false,
+      "max_hp": 72,
+      "max_poise": 26,
+      "max_qi": 100,
+      "poise": 26,
+      "poison_turns": 0,
+      "pos": [
+        4.80000019073486,
+        1.14999997615814,
+        0.0
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "storyteller_tea": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hp": 100,
+      "id": "storyteller_tea",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -41.0,
+        0.779999971389771,
+        -60.5
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "street_waiter": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        0.422618269920349,
+        0.0,
+        0.906307816505432
+      ],
+      "hp": 100,
+      "id": "street_waiter",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -38.0,
+        0.100000001490116,
+        -8.5
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "waiter_xiaoer": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -0.5735764503479,
+        0.0,
+        0.819152057170868
+      ],
+      "hp": 100,
+      "id": "waiter_xiaoer",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        -34.5999984741211,
+        0.280000001192093,
+        -21.3999996185303
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    },
+    "warehouse_guard": {
+      "alive": true,
+      "broken_turns": 0,
+      "burning_turns": 0,
+      "combat_hidden": false,
+      "corpse_loot_spawned": false,
+      "encounter_id": "",
+      "encounter_profile_applied": false,
+      "facing": [
+        -1.0,
+        0.0,
+        0.0000000000000000612303176911189
+      ],
+      "hp": 100,
+      "id": "warehouse_guard",
+      "is_dynamic": false,
+      "is_npc": true,
+      "max_hp": 100,
+      "max_poise": 40,
+      "max_qi": 100,
+      "poise": 40,
+      "poison_turns": 0,
+      "pos": [
+        40.4000015258789,
+        0.280000001192093,
+        17.3999996185303
+      ],
+      "provoked": false,
+      "qi": 30,
+      "wet_turns": 0
+    }
+  },
+  "version": 2,
+  "world": {
+    "active_cutaway_floor": -1,
+    "active_cutaway_id": "apothecary_cellar",
+    "active_party_idx": 0,
+    "active_world_node": "qingxi_town",
+    "dist": 21.5,
+    "dusk_mode": false,
+    "focus": [
+      -29.9990768432617,
+      -2.04801845550537,
+      25.9998817443848
+    ],
+    "pitch_deg": -34.0,
+    "split_party": false,
+    "yaw_deg": -22.0
+  },
+  "world_map_state": {
+    "completed_nodes": [],
+    "unlocked_nodes": [
+      "qingxi_town",
+      "yanyu_boat"
+    ]
+  }
+}

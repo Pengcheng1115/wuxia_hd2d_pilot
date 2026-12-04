@@ -1,0 +1,47 @@
+{
+  "gredo_1_qingxi_plaza_old.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.376,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_1_qingxi_plaza_optA.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.356,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_1_qingxi_plaza_optB.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.355,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_2_yanyu_street_dry_old.png": {
+    "dark_ratio": 0.002,
+    "mean_luma": 0.279,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_2_yanyu_street_dry_optA.png": {
+    "dark_ratio": 0.002,
+    "mean_luma": 0.268,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_2_yanyu_street_dry_optB.png": {
+    "dark_ratio": 0.002,
+    "mean_luma": 0.266,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_3_yanyu_street_rainA_old.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.215,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_3_yanyu_street_rainA_optA.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.204,
+    "roi_blowout_pct": 0.0
+  },
+  "gredo_3_yanyu_street_rainA_optB.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.203,
+    "roi_blowout_pct": 0.0
+  }
+}

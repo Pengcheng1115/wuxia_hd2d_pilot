@@ -1,0 +1,9 @@
+check_project exit=0
+compile exit=0 secs=2
+test_stage1_polish exit=0 secs=12
+test_ch2_ch3_dryrun exit=0 secs=13
+test_m55_crpg_regression exit=0 secs=9
+test_m6_quest_party exit=0 secs=10
+test_m6_complete exit=0 secs=19
+test_ch1_yanyu exit=0 secs=15
+DONE

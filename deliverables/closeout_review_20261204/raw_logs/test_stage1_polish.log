@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] T1_ch2_ch3_action_defs_and_isolated — ch2=19/52 ch3=18/66 collision_blocked=true isolated=true/true
+[PASS] T2_data_action_core_ops — silver=88->238->188 npc_mv=true trig=true map=true save=true cap_skip=true rem=true
+[PASS] T3_data_action_encounter_recruit_cg_travel — rec=true cg=true travel=true enc=true rem=true poise_norm=74>shaken=44
+[PASS] T4_dialogue_requires_flag_2 — hidden_1=true shown_2=true
+[PASS] T5_party_active_flag_excludes_reserve — active=true reserve=false rejoined=true
+[PASS] T6_battle_round_scripted_dialogue — r3=true dlg=true flag=true removed=true resumed=true
+[PASS] T7_quest_bar_auto_switch_ch1 — main=mq_qingxi_corpse->mq_ch1_yanyu_plot side=sq_salt_cellar->mq_ch1_yanyu_plot
+[PASS] T8_prologue_patches_dialogue_cleanup_fonts — title=true cellar=true corpse=true review15=true bad_sys=0 bad_tag=0 missing_glyphs=0 chars=1475
+[PASS] T9_world_map_8_nodes — count=8 title_ok=true names_ok=true
+[PASS] T10_p11_data_state_save_load_restore — map=true trig=true/true move=true/true rem=true cnt=true rollback=true
+WARNING: [WuxiaCRPG] 未知对话动作未处理: 'totally_nonexistent_action_xyz' (flag='')
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _on_dialogue_action (res://scripts/crpg/qingxi_crpg_scene.gd:2433)
+       [1] _run_all_tests (res://tests/test_stage1_polish.gd:478)
+       [2] _spawn_fresh_scene (res://tests/test_stage1_polish.gd:83)
+[PASS] T11_p13_hooks_ch3_fields_p2_guards — dead=true item=true p23=true p21=true vic_act=true vic_dlg=true end_enc=true/true
+STAGE1_POLISH_SUMMARY: passed=11 failed=0

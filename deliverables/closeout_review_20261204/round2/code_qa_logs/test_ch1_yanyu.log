@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] T0_dual_chunk_overlaps_mesh_and_rect — overlaps=0/0 mesh=682->804(<950) cold=true/true mounted=true rect_x=[-106.5..326.5]
+[PASS] T1_cross_x110_title_audio_and_open_corridor — walk_x=107.2->111.0 wnode=yanyu_boat arrived=true title='青溪渡 - 晨雾清溪'->'烟雨画舫渡 · 运河水街 - 烟雨水街' east_conn=true corridor_clear=true audio_yanyu=true
+[PASS] T2_seven_factions_idempotent_tiers_and_ui — 7f=true tiers=true idemp=true hist=true ser=true j_tab=true
+[PASS] T3_yinjiuniang_3path_5party_assist_and_passive — 3paths=true/true/true 5p=true twin0=true swap=true assist=true moves=true passive=true(dmg 20->53 qi+26) pred=true kill_ap=true
+[PASS] T4_yanyu_boat_water_ai_creek_and_payoff_guard — creek=true start=true payoff=true no_refarm=true ai=true won=true
+[PASS] T5_yanyu_watergate_flood_payoff_ai_and_guard — flood=true moying=true start=true payoff=true no_refarm=true ai=true won=true
+[PASS] T6_ch1_anti_softlock_relics_and_solo_fallback — dead_blk=true relics=true solo=true/true mq=completed wg=completed pawn=completed
+[PASS] T7_save_v1_to_v2_and_cross_chunk_restore — rollback_npc=true rollback_chests=true v1_mig=true v99_ref=true yanyu_load=true unl=true pos_x=212.5 rep=27/-38 roster=4+1
+[PASS] T8_world_map_dual_town_fast_travel — unlocked=["qingxi_town", "yanyu_boat"] to_qx=true(x=-16.5) to_yy=true(x=138.0)
+[PASS] T9_m6_4code_boundary_p2_regressions — 28m=true reinf_corpse=true hua_hostile=true dual_splash=true
+[PASS] T10_lxgw_wenkai_zero_missing_glyphs_ch1 — checked_cjk=1172 missing=0 ()
+[PASS] T11_r1_review_p0_p1_regressions — scroll=true(y=1338..1896) spy_edict=true boss_shell=true(dmg=true twin=true liu=true ret=true win=true) fac_newest=true map_tip=true
+[PASS] T12_r2_review_fixes_regressions — peak_mesh=886(<950) face=true single_corpse=true ret_twin=true wipe_sh=true water_rx=true v1_qrst=true pill_2f=true map_ew=true
+[PASS] T13_r3_review_boss_retreat_and_v1_rollback — v1_dirty_rb=true(silver=88) mid_boss_retreat=true
+[PASS] T14_r4_water_dusk_params_and_boss_shell_wound_retreat — dusk3=true(n=3) wparams=true shell_wound=true(ret=130->sneak=105)
+[PASS] T15_r5_final_p1_regressions — no_ghost_f=true no_cross_b=true poise_persist=true(p=6) water_pred=true
+=== CH1 YANYU REGRESSION SUMMARY (16 PASS / 0 FAIL) ===
+  [PASS] T0_dual_chunk_overlaps_mesh_and_rect — overlaps=0/0 mesh=682->804(<950) cold=true/true mounted=true rect_x=[-106.5..326.5]
+  [PASS] T1_cross_x110_title_audio_and_open_corridor — walk_x=107.2->111.0 wnode=yanyu_boat arrived=true title='青溪渡 - 晨雾清溪'->'烟雨画舫渡 · 运河水街 - 烟雨水街' east_conn=true corridor_clear=true audio_yanyu=true
+  [PASS] T2_seven_factions_idempotent_tiers_and_ui — 7f=true tiers=true idemp=true hist=true ser=true j_tab=true
+  [PASS] T3_yinjiuniang_3path_5party_assist_and_passive — 3paths=true/true/true 5p=true twin0=true swap=true assist=true moves=true passive=true(dmg 20->53 qi+26) pred=true kill_ap=true
+  [PASS] T4_yanyu_boat_water_ai_creek_and_payoff_guard — creek=true start=true payoff=true no_refarm=true ai=true won=true
+  [PASS] T5_yanyu_watergate_flood_payoff_ai_and_guard — flood=true moying=true start=true payoff=true no_refarm=true ai=true won=true
+  [PASS] T6_ch1_anti_softlock_relics_and_solo_fallback — dead_blk=true relics=true solo=true/true mq=completed wg=completed pawn=completed
+  [PASS] T7_save_v1_to_v2_and_cross_chunk_restore — rollback_npc=true rollback_chests=true v1_mig=true v99_ref=true yanyu_load=true unl=true pos_x=212.5 rep=27/-38 roster=4+1
+  [PASS] T8_world_map_dual_town_fast_travel — unlocked=["qingxi_town", "yanyu_boat"] to_qx=true(x=-16.5) to_yy=true(x=138.0)
+  [PASS] T9_m6_4code_boundary_p2_regressions — 28m=true reinf_corpse=true hua_hostile=true dual_splash=true
+  [PASS] T10_lxgw_wenkai_zero_missing_glyphs_ch1 — checked_cjk=1172 missing=0 ()
+  [PASS] T11_r1_review_p0_p1_regressions — scroll=true(y=1338..1896) spy_edict=true boss_shell=true(dmg=true twin=true liu=true ret=true win=true) fac_newest=true map_tip=true
+  [PASS] T12_r2_review_fixes_regressions — peak_mesh=886(<950) face=true single_corpse=true ret_twin=true wipe_sh=true water_rx=true v1_qrst=true pill_2f=true map_ew=true
+  [PASS] T13_r3_review_boss_retreat_and_v1_rollback — v1_dirty_rb=true(silver=88) mid_boss_retreat=true
+  [PASS] T14_r4_water_dusk_params_and_boss_shell_wound_retreat — dusk3=true(n=3) wparams=true shell_wound=true(ret=130->sneak=105)
+  [PASS] T15_r5_final_p1_regressions — no_ghost_f=true no_cross_b=true poise_persist=true(p=6) water_pred=true
+exit=0 elapsed=15s

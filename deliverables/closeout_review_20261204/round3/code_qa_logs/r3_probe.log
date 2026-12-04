@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+capture_mode=false
+A_on_street_over_cellar: mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.00 sun=2.00 amb=0.52 tm=0.95 battle=false enc=
+overlay meshes=3 ["@MeshInstance3D@38 pos=(-22.0, 0.03, 25.9) size=(8.0, 0.08, 18.2) layers=1", "@MeshInstance3D@39 pos=(-26.2, 0.07, 26.1) size=(0.34, 0.14, 18.6) layers=1", "@MeshInstance3D@40 pos=(-17.8, 0.07, 26.1) size=(0.34, 0.14, 18.6) layers=1"]
+---- B_ENTER_CELLAR(play path)
+  f00 mult=1.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.11 sun=0.54 amb=0.62 tm=1.08 battle=false enc=  <<MISMATCH cellar-light with non-cellar mult
+  f01 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.21 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  f02 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.32 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  f03 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.42 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  f04 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.53 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  f05 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.64 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  f06 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.74 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  f07 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.85 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  f08 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=0.95 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  f09 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=1.00 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+  fill @OmniLight3D@1682 pos=(-40.0, -1.3, 21.0) cull=1 range=11.0 energy=8.0 shadow=false
+  fill @OmniLight3D@1683 pos=(-32.0, -1.3, 21.0) cull=1 range=11.0 energy=8.0 shadow=false
+  fill @OmniLight3D@1684 pos=(-24.0, -1.3, 21.0) cull=1 range=11.0 energy=8.0 shadow=false
+  fill @OmniLight3D@1685 pos=(-40.0, -1.3, 30.5) cull=1 range=11.0 energy=8.0 shadow=false
+  fill @OmniLight3D@1686 pos=(-32.0, -1.3, 30.5) cull=1 range=11.0 energy=8.0 shadow=false
+  fill @OmniLight3D@1687 pos=(-24.0, -1.3, 30.5) cull=1 range=11.0 energy=8.0 shadow=false
+C lit_by_fill(layers&1) near={ "MeshInstance3D": 11 }
+C not_lit(layers&1==0) near={ "UNIT:ContactShadowSoleCore": 4, "UNIT:SpriteXRay": 3, "UNIT:SpriteQuad": 4 }
+C unit_children_on_layer1=[] total=0
+C surface_geom_above_ground_within_9m_of_fill(visible,layer1) count=11 sample=["Batch_145", "Batch_128", "Batch_126", "Batch_113", "Batch_112", "Batch_111", "Batch_110", "Batch_12", "Batch_11", "CutBatch_wall_W_3", "CutBatch_wall_S_1"]
+B_settled: mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=1.00 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+D save_in_cellar ok=true msg=【纪档已存】江湖纪档 · 甲（2026-12-04 21:29:20）
+---- E_EXIT_TO_PLAZA(play path)
+  f00 mult=2.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.89 sun=0.50 amb=0.52 tm=0.95 battle=false enc=  <<MISMATCH surface-light with cellar mult
+  f01 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.79 sun=0.57 amb=0.52 tm=0.95 battle=false enc=
+  f02 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.68 sun=0.68 amb=0.52 tm=0.95 battle=false enc=
+  f03 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.58 sun=0.81 amb=0.52 tm=0.95 battle=false enc=
+  f04 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.47 sun=0.97 amb=0.52 tm=0.95 battle=false enc=
+  f05 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.36 sun=1.14 amb=0.52 tm=0.95 battle=false enc=
+  f06 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.26 sun=1.31 amb=0.52 tm=0.95 battle=false enc=
+  f07 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.15 sun=1.48 amb=0.52 tm=0.95 battle=false enc=
+  f08 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.05 sun=1.64 amb=0.52 tm=0.95 battle=false enc=
+  f09 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.00 sun=1.78 amb=0.52 tm=0.95 battle=false enc=
+  f10 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.00 sun=1.89 amb=0.52 tm=0.95 battle=false enc=
+  f11 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.00 sun=1.96 amb=0.52 tm=0.95 battle=false enc=
+  f12 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.00 sun=2.00 amb=0.52 tm=0.95 battle=false enc=
+E save_on_plaza ok=true
+F load_cellar_save ok=true
+---- F_after_load_cellar
+  f00 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=1.00 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+G load_plaza_save ok=true
+---- G_after_load_plaza
+  f00 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.00 sun=2.00 amb=0.52 tm=0.95 battle=false enc=
+---- H0_snap_cellar
+  f00 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=1.00 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+H start_named_encounter(cellar) -> { "ok": true, "encounter_id": "cellar", "enemy_count": 3 }
+---- H1_in_cellar_battle
+  f00 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=1.00 sun=0.54 amb=0.62 tm=1.08 battle=true enc=cellar
+---- H2_after_exit_battle
+  f00 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=1.00 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+---- I_yanyu
+  f00 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.00 sun=1.28 amb=0.62 tm=0.96 battle=false enc=
+---- J0_cellar_again
+  f00 mult=2.00 fl=-1 cel_light=true fill=true overlay=false ceil_cut=1.00 sun=0.54 amb=0.62 tm=1.08 battle=false enc=
+---- J1_snap_cellar_to_yanyu
+  f00 mult=1.00 fl=1 cel_light=false fill=false overlay=true ceil_cut=0.00 sun=1.28 amb=0.62 tm=0.96 battle=false enc=
+exit=0

@@ -1,0 +1,32 @@
+{
+  "confirm_3a_canal_night_old.png": {
+    "dark_ratio": 0.014,
+    "mean_luma": 0.235,
+    "roi_blowout_pct": 0.01
+  },
+  "confirm_3a_canal_night_waterB_rainA.png": {
+    "dark_ratio": 0.024,
+    "mean_luma": 0.185,
+    "roi_blowout_pct": 0.0
+  },
+  "confirm_3b_street_day_waterB_rainA.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.307,
+    "roi_blowout_pct": 0.0
+  },
+  "confirm_3b_street_night_waterB_rainA.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.207,
+    "roi_blowout_pct": 0.0
+  },
+  "confirm_3b_street_old.png": {
+    "dark_ratio": 0.002,
+    "mean_luma": 0.272,
+    "roi_blowout_pct": 0.0
+  },
+  "confirm_3c_canal_day_waterB_rainA.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.247,
+    "roi_blowout_pct": 0.0
+  }
+}

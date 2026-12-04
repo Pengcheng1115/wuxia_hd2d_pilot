@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+=== M6 COMPLETE REGRESSION SUMMARY (12 PASS / 0 FAIL) ===
+  [PASS] T0_mesh_budget_and_font_fallback — mesh_base=685 (<950), brush_fallback=true
+  [PASS] T1_M66_audio_director_7tracks_and_spatial_mix — tracks=7/7 day_canal=true inn=true cellar=true dusk=true btl=true
+  [PASS] T2_R3_P2_reserve_rim_and_unlock_toast_visible — res_night=true toast_vis=true log='【卷宗结案】水门暗渠 · 徽州洗银账 — 洗银铁证'
+  [PASS] T3_M63_inn2f_dialogue_ai_avatars_and_cleanup — dlg=true caught_blk=true avatars=true menu_port=true latch_hid=true ai=true live_mesh=709(<950) zero_bars=true corpse=true
+  [PASS] T4_M63_cellar_real_ai_surface_y_peak_mesh_and_state — dlg=true boss_full=true names=true lit=true/true art=true ray=true br_iso=true gp_clr=true live_mesh=724 post_mesh=713
+  [PASS] T5_M64_dead_npc_block_water_log_gate_and_fallback — dead_blk=true/true solo_pre_blk=true solo_post_open=true drops=true zhou=true main=true
+  [PASS] T6_M65_full_rollback_pointer_safety_and_bak_guard — rollback=true ptr_safe=true plain=true restored=true miss_key_bak=true trunc_bak=true empty_bak=true fut=true modal=true n_sync=true
+  [PASS] T7_M64_huasanye_dead_notebook_and_zero_clone_reload — dead_flag=false zero_clone=true
+  [PASS] T8_R3_P1_ambush_preserve_and_retreat_boss_reload — ambush_keep=true pre_meta_clr=true retreat_boss=true
+  [PASS] T9_R4_QA_save_stealth_dead_npc_steal_fight — st_clr=true def_blk=true/true dead3=true steal_enc=true
+  [PASS] T10_R2_P1_knockback_load_keyb_surface_ambush_glint — kb_y=-3.36/0.28 ld_mot=true keyb_blk=true surf_iso=true amb_win=true glint=true boat_gate=true
+  [PASS] T11_R2_final_p1_p2_hardening — cs=true lant=true prov_hua=true inn_once=true wipe_rst=true cel_once=true cao4=true open_guard=true(true/true/true/true/true/true/true) prov_wipe=true(z=true(绝笔待拾->登门拜会) h=true xinn=true xbr=true) cg_cap=true/true

@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_1_qingxi_plaza_old.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_1_qingxi_plaza_optA.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_1_qingxi_plaza_optB.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_2_yanyu_street_dry_old.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_2_yanyu_street_dry_optA.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_2_yanyu_street_dry_optB.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_3_yanyu_street_rainA_old.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_3_yanyu_street_rainA_optA.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/stage2_compare/gredo_3_yanyu_street_rainA_optB.png
+GROUND_REDO_METRICS: {"gredo_1_qingxi_plaza_old.png":{"dark_ratio":0.0,"mean_luma":0.376,"roi_blowout_pct":0.0},"gredo_1_qingxi_plaza_optA.png":{"dark_ratio":0.0,"mean_luma":0.356,"roi_blowout_pct":0.0},"gredo_1_qingxi_plaza_optB.png":{"dark_ratio":0.0,"mean_luma":0.355,"roi_blowout_pct":0.0},"gredo_2_yanyu_street_dry_old.png":{"dark_ratio":0.002,"mean_luma":0.279,"roi_blowout_pct":0.0},"gredo_2_yanyu_street_dry_optA.png":{"dark_ratio":0.002,"mean_luma":0.268,"roi_blowout_pct":0.0},"gredo_2_yanyu_street_dry_optB.png":{"dark_ratio":0.002,"mean_luma":0.266,"roi_blowout_pct":0.0},"gredo_3_yanyu_street_rainA_old.png":{"dark_ratio":0.0,"mean_luma":0.215,"roi_blowout_pct":0.0},"gredo_3_yanyu_street_rainA_optA.png":{"dark_ratio":0.0,"mean_luma":0.204,"roi_blowout_pct":0.0},"gredo_3_yanyu_street_rainA_optB.png":{"dark_ratio":0.0,"mean_luma":0.203,"roi_blowout_pct":0.0}}

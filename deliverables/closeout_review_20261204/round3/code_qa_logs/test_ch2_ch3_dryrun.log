@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] D0_live_scene_isolates_ch2_ch3 — dlgs=28 acts=0
+[PASS] D1_ch2_dryrun_all_19_actions_and_hooks — ran=19/19 errs=[] vault_lured=true baiya=true ev_cnt=true dead=true
+[PASS] D2_ch3_dryrun_all_18_actions_and_ch3_fields — ran=18/18 errs=[] vic_act=true vic_dlg=true baiya_end=true fin=true
+[PASS] D3_ch2_ch3_font_0_missing_glyphs — chars=1124 missing=0
+CH2_CH3_DRYRUN_SUMMARY: passed=4 failed=0
+exit=0 sec=11

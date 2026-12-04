@@ -1,0 +1,6 @@
+test_stage1_polish exit=0 12s
+test_ch2_ch3_dryrun exit=0 15s
+test_m55_crpg_regression exit=0 9s
+test_m6_quest_party exit=0 11s
+test_m6_complete exit=0 20s
+test_ch1_yanyu exit=0 15s

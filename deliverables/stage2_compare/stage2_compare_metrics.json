@@ -1,0 +1,93 @@
+{
+  "_perf_rain_optB_fps": 144.7,
+  "g1_qingxi_plaza_old.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.364,
+    "roi_blowout_pct": 0.0
+  },
+  "g1_qingxi_plaza_optA.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.373,
+    "roi_blowout_pct": 0.0
+  },
+  "g1_qingxi_plaza_optB.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.361,
+    "roi_blowout_pct": 0.0
+  },
+  "g1_yanyu_street_old.png": {
+    "dark_ratio": 0.001,
+    "mean_luma": 0.347,
+    "roi_blowout_pct": 0.0
+  },
+  "g1_yanyu_street_optA.png": {
+    "dark_ratio": 0.001,
+    "mean_luma": 0.346,
+    "roi_blowout_pct": 0.0
+  },
+  "g1_yanyu_street_optB.png": {
+    "dark_ratio": 0.001,
+    "mean_luma": 0.321,
+    "roi_blowout_pct": 0.0
+  },
+  "g2_qingxi_bridge_water_old.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.341,
+    "roi_blowout_pct": 0.0
+  },
+  "g2_qingxi_bridge_water_optA.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.373,
+    "roi_blowout_pct": 0.0
+  },
+  "g2_qingxi_bridge_water_optB.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.364,
+    "roi_blowout_pct": 0.0
+  },
+  "g2_yanyu_canal_water_old.png": {
+    "dark_ratio": 0.013,
+    "mean_luma": 0.26,
+    "roi_blowout_pct": 0.0
+  },
+  "g2_yanyu_canal_water_optA.png": {
+    "dark_ratio": 0.013,
+    "mean_luma": 0.245,
+    "roi_blowout_pct": 0.0
+  },
+  "g2_yanyu_canal_water_optB.png": {
+    "dark_ratio": 0.013,
+    "mean_luma": 0.241,
+    "roi_blowout_pct": 0.0
+  },
+  "g3_yanyu_canal_night_old.png": {
+    "dark_ratio": 0.177,
+    "mean_luma": 0.158,
+    "roi_blowout_pct": 0.0
+  },
+  "g3_yanyu_canal_night_optA.png": {
+    "dark_ratio": 0.028,
+    "mean_luma": 0.195,
+    "roi_blowout_pct": 0.0
+  },
+  "g3_yanyu_canal_night_optB.png": {
+    "dark_ratio": 0.008,
+    "mean_luma": 0.211,
+    "roi_blowout_pct": 0.0
+  },
+  "g3_yanyu_street_rain_old.png": {
+    "dark_ratio": 0.001,
+    "mean_luma": 0.347,
+    "roi_blowout_pct": 0.0
+  },
+  "g3_yanyu_street_rain_optA.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.193,
+    "roi_blowout_pct": 0.0
+  },
+  "g3_yanyu_street_rain_optB.png": {
+    "dark_ratio": 0.0,
+    "mean_luma": 0.204,
+    "roi_blowout_pct": 0.0
+  }
+}
