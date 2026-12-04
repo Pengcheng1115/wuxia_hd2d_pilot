@@ -1950,6 +1950,9 @@ func _build_camera_and_crpg_ui() -> void:
 
 	var pass_bg := PanelContainer.new()
 	pass_bg.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_panel(Color(0.08, 0.18, 0.19, 0.94), Color(0.26, 0.81, 0.66, 0.90), 1, 3, 6, 2))
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		pass_bg.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		pass_bg.size_flags_vertical = Control.SIZE_SHRINK_END
 	hero_top.add_child(pass_bg)
 	_battle_passive_lbl = Label.new()
 	_battle_passive_lbl.text = "天赋 · 验骨拆招"
@@ -1957,6 +1960,8 @@ func _build_camera_and_crpg_ui() -> void:
 		_battle_passive_lbl.add_theme_font_override("font", _font_body)
 	_battle_passive_lbl.add_theme_font_size_override("font_size", 11)
 	_battle_passive_lbl.add_theme_color_override("font_color", Color(0.66, 0.97, 0.88))
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		_battle_passive_lbl.add_theme_color_override("font_color", Color(0.62, 0.68, 0.64))
 	pass_bg.add_child(_battle_passive_lbl)
 
 	var ap_row := HBoxContainer.new()
@@ -4302,6 +4307,19 @@ func _start_unit_turn(u) -> void:
 		call_deferred("_run_enemy_ai", u)
 
 
+static func _cn_numeral(n: int) -> String:
+	var d := ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
+	if n <= 0:
+		return "零"
+	if n < 10:
+		return d[n]
+	if n < 20:
+		return "十" + (d[n % 10] if n % 10 != 0 else "")
+	if n < 100:
+		return d[int(floor(n / 10.0))] + "十" + (d[n % 10] if n % 10 != 0 else "")
+	return str(n)
+
+
 func _refresh_battle_ui() -> void:
 	_refresh_party_ui()
 	if not _in_battle or _turn_order.is_empty():
@@ -4326,6 +4344,14 @@ func _refresh_battle_ui() -> void:
 		rd_lbl.add_theme_font_override("font", _font_body)
 	rd_lbl.add_theme_font_size_override("font_size", 13)
 	rd_lbl.add_theme_color_override("font_color", Color(0.95, 0.88, 0.66))
+	if pol_ui:
+		rd_lbl.text = "第\n%s\n回" % _cn_numeral(_battle_round)
+		if _font_brush:
+			rd_lbl.add_theme_font_override("font", _font_brush)
+		rd_lbl.add_theme_font_size_override("font_size", 13)
+		rd_lbl.add_theme_constant_override("line_spacing", -4)
+		rd_lbl.add_theme_color_override("font_color", Color(0.90, 0.84, 0.70))
+		rd_box.tooltip_text = "第 %d 回合" % _battle_round
 	rd_box.add_child(rd_lbl)
 	_turn_order_box.add_child(rd_box)
 
@@ -4334,7 +4360,7 @@ func _refresh_battle_ui() -> void:
 		var i := (_turn_idx + offset) % total_n
 		if offset > 0 and i == 0:
 			var sep_lbl := Label.new()
-			sep_lbl.text = "│下轮│"
+			sep_lbl.text = "下轮" if pol_ui else "│下轮│"
 			if _font_body:
 				sep_lbl.add_theme_font_override("font", _font_body)
 			sep_lbl.add_theme_font_size_override("font_size", 11)
@@ -4347,7 +4373,7 @@ func _refresh_battle_ui() -> void:
 		var card := PanelContainer.new()
 		card.custom_minimum_size = Vector2(76 if is_cur else 68, 74 if is_cur else 70)
 		if pol_ui:
-			card.custom_minimum_size = Vector2(118 if is_cur else 104, 50)
+			card.custom_minimum_size = Vector2(112 if is_cur else 96, 48)
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
 		card.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_b2_artifact_panel("gold" if is_cur else "iron", 4, 3))
 		var cap_u = u
@@ -4486,7 +4512,14 @@ func _refresh_battle_ui() -> void:
 			role_lb.add_theme_font_override("font", _font_body)
 		role_lb.add_theme_font_size_override("font_size", 10)
 		role_lb.add_theme_color_override("font_color", Color(0.95, 0.80, 0.44) if is_cur else (Color(0.32, 0.80, 0.62) if u.is_player else Color(0.88, 0.36, 0.32)))
-		cvb.add_child(role_lb)
+		if pol_ui:
+			role_lb.queue_free()
+			lb.add_theme_color_override("font_color", Color(0.96, 0.90, 0.76) if is_cur else Color(0.80, 0.82, 0.80))
+			if is_cur and _font_brush:
+				lb.add_theme_font_override("font", _font_brush)
+				lb.add_theme_font_size_override("font_size", 17)
+		else:
+			cvb.add_child(role_lb)
 
 		var mini_hp_bg := ColorRect.new()
 		mini_hp_bg.custom_minimum_size = Vector2(54, 4 if pol_ui else 3)
@@ -4495,6 +4528,8 @@ func _refresh_battle_ui() -> void:
 		var mini_hp := ColorRect.new()
 		mini_hp.size = Vector2(54.0 * clampf(float(u.hp) / float(maxi(1, u.max_hp)), 0.0, 1.0), 4.0 if pol_ui else 3.0)
 		mini_hp.color = Color(0.26, 0.84, 0.56) if u.is_player else Color(0.88, 0.28, 0.22)
+		if pol_ui:
+			mini_hp.color = Color(0.36, 0.70, 0.58) if u.is_player else Color(0.78, 0.30, 0.24)
 		mini_hp_bg.add_child(mini_hp)
 
 		_turn_order_box.add_child(card)
@@ -4505,7 +4540,10 @@ func _refresh_battle_ui() -> void:
 		next_rd_lbl.add_theme_font_override("font", _font_body)
 	next_rd_lbl.add_theme_font_size_override("font_size", 11)
 	next_rd_lbl.add_theme_color_override("font_color", Color(0.56, 0.68, 0.68))
-	_turn_order_box.add_child(next_rd_lbl)
+	if pol_ui:
+		next_rd_lbl.queue_free()
+	else:
+		_turn_order_box.add_child(next_rd_lbl)
 	if pol_ui:
 		_battle_top_bar.call_deferred("reset_size")
 
@@ -4545,6 +4583,10 @@ func _refresh_battle_ui() -> void:
 				var div := ColorRect.new()
 				div.custom_minimum_size = Vector2(2, 76)
 				div.color = Color(0.83, 0.76, 0.58, 0.72)
+				if pol_ui:
+					div.custom_minimum_size = Vector2(1, 60)
+					div.color = Color(0.45, 0.48, 0.46, 0.45)
+					div.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				_skill_buttons_box.add_child(div)
 
 			var mid := slot_moves[mid_idx]
@@ -4557,7 +4599,7 @@ func _refresh_battle_ui() -> void:
 			var disabled_now: bool = (int(cur.ap) < ap_c) or (int(cur.qi) < qi_c) or (cd_rem > 0)
 
 			var btn := Button.new()
-			btn.custom_minimum_size = Vector2(88, 96)
+			btn.custom_minimum_size = Vector2(84, 84) if pol_ui else Vector2(88, 96)
 			btn.disabled = disabled_now
 			btn.clip_contents = true
 			var sock_n := CRPGWuxiaTheme.make_recessed_socket(
@@ -4595,7 +4637,7 @@ func _refresh_battle_ui() -> void:
 			var hk_lbl := Label.new()
 			# Crisp B2 dark backing badges behind hotkey ("1..8") & AP cost ("1AP/2AP") matching design_B2_combat.png!
 			var hk_bg := ColorRect.new()
-			hk_bg.color = Color(0.02, 0.04, 0.055, 0.88)
+			hk_bg.color = Color(0.0, 0.0, 0.0, 0.0) if pol_ui else Color(0.02, 0.04, 0.055, 0.88)
 			hk_bg.position = Vector2(3, 3)
 			hk_bg.size = Vector2(16, 15)
 			hk_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -4609,10 +4651,12 @@ func _refresh_battle_ui() -> void:
 				hk_lbl.add_theme_font_override("font", _font_body)
 			hk_lbl.add_theme_font_size_override("font_size", 11)
 			hk_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.54) if is_sel else Color(0.84, 0.93, 0.93))
+			if pol_ui:
+				hk_lbl.add_theme_color_override("font_color", Color(0.95, 0.85, 0.60) if is_sel else Color(0.58, 0.62, 0.60))
 			btn.add_child(hk_lbl)
 
 			var ap_bg := ColorRect.new()
-			ap_bg.color = Color(0.02, 0.04, 0.055, 0.88)
+			ap_bg.color = Color(0.0, 0.0, 0.0, 0.0) if pol_ui else Color(0.02, 0.04, 0.055, 0.88)
 			ap_bg.position = Vector2(50, 3)
 			ap_bg.size = Vector2(35, 15)
 			ap_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -4627,11 +4671,19 @@ func _refresh_battle_ui() -> void:
 				ap_lbl.add_theme_font_override("font", _font_body)
 			ap_lbl.add_theme_font_size_override("font_size", 10)
 			ap_lbl.add_theme_color_override("font_color", Color(1.0, 0.62, 0.42) if cd_rem > 0 else (Color(1.0, 0.86, 0.46) if is_sel else Color(0.54, 0.94, 0.82)))
+			if pol_ui:
+				ap_lbl.text = ("冷%d" % cd_rem) if cd_rem > 0 else ("◆".repeat(ap_c) if ap_c > 0 else "免")
+				ap_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				ap_lbl.position = Vector2(44, 2)
+				ap_lbl.size = Vector2(36, 15)
+				ap_lbl.add_theme_font_size_override("font_size", 9 if cd_rem <= 0 and ap_c > 0 else 11)
+				ap_lbl.add_theme_color_override("font_color", Color(0.92, 0.56, 0.42) if cd_rem > 0 else Color(0.40, 0.78, 0.66))
+				ap_lbl.tooltip_text = "%d 点气力" % ap_c
 			btn.add_child(ap_lbl)
 
 			# Dedicated dark bottom label strip (y=56..94) with crisp 13px font + dark outline (ZERO CJK glyph mushing!)
 			var lbl_strip := ColorRect.new()
-			lbl_strip.color = Color(0.016, 0.036, 0.048, 0.95)
+			lbl_strip.color = Color(0.0, 0.0, 0.0, 0.0) if pol_ui else Color(0.016, 0.036, 0.048, 0.95)
 			lbl_strip.position = Vector2(2, 56)
 			lbl_strip.size = Vector2(84, 38)
 			lbl_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -4649,6 +4701,11 @@ func _refresh_battle_ui() -> void:
 			nm_lbl.add_theme_constant_override("outline_size", 3)
 			nm_lbl.add_theme_color_override("font_outline_color", Color(0.01, 0.02, 0.03, 0.98))
 			nm_lbl.add_theme_color_override("font_color", Color(1.0, 0.94, 0.66) if is_sel else Color(0.95, 0.98, 0.98))
+			if pol_ui:
+				nm_lbl.position = Vector2(0, 58)
+				nm_lbl.size = Vector2(84, 20)
+				nm_lbl.add_theme_constant_override("outline_size", 0)
+				nm_lbl.add_theme_color_override("font_color", Color(0.98, 0.90, 0.68) if is_sel else Color(0.86, 0.87, 0.84))
 			btn.add_child(nm_lbl)
 
 			var sub_lbl := Label.new()
@@ -4661,7 +4718,10 @@ func _refresh_battle_ui() -> void:
 				sub_lbl.add_theme_font_override("font", _font_body)
 			sub_lbl.add_theme_font_size_override("font_size", 10)
 			sub_lbl.add_theme_color_override("font_color", Color(0.98, 0.86, 0.52) if is_sel else Color(0.56, 0.72, 0.74))
-			btn.add_child(sub_lbl)
+			if pol_ui:
+				sub_lbl.queue_free()
+			else:
+				btn.add_child(sub_lbl)
 
 			var cap_mid := mid
 			var cap_ap := ap_c

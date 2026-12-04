@@ -4,7 +4,44 @@ class_name CRPGWuxiaTheme
 ## 统一古风武侠 CRPG UI 主题工具库 — M4-B 正式实装方案 B2「玄铁冰裂玉匣」实体器物风
 ## 配色哲学：冷锻玄铁深墨青底(#0B1318) + 玄铁高光银青双边(#8FB2B5/#4E6E74) + 鎏银冷金点缀(#D4C295) + 翡翠玉菱(#42CFA8)
 
+## Art polish ("less AI"): flat ink panels with one hairline border, no glow, no nested bevels.
+## Muted slate-teal keeps the B2 palette; warm bronze marks only what is current or selected.
+const FLAT_INK_BG := Color(0.047, 0.060, 0.066, 0.88)
+const FLAT_LINE := Color(0.40, 0.47, 0.47, 0.50)
+const FLAT_BRONZE := Color(0.80, 0.67, 0.43, 0.90)
+
+
+static func make_flat_panel(variant: String, pad_h: int, pad_v: int) -> StyleBoxFlat:
+	var st := StyleBoxFlat.new()
+	st.bg_color = FLAT_INK_BG
+	st.border_color = FLAT_LINE
+	match variant:
+		"gold":
+			st.border_color = FLAT_BRONZE
+		"crimson":
+			st.bg_color = Color(0.34, 0.095, 0.085, 0.94)
+			st.border_color = Color(0.66, 0.46, 0.34, 0.80)
+		"socket":
+			st.bg_color = Color(0.028, 0.036, 0.040, 0.82)
+			st.border_color = Color(0.30, 0.35, 0.35, 0.45)
+		"socket_sel":
+			st.bg_color = Color(0.085, 0.080, 0.066, 0.92)
+			st.border_color = FLAT_BRONZE
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(2)
+	st.content_margin_left = pad_h
+	st.content_margin_right = pad_h
+	st.content_margin_top = pad_v
+	st.content_margin_bottom = pad_v
+	st.shadow_color = Color(0.0, 0.0, 0.0, 0.30)
+	st.shadow_size = 3 if not variant.begins_with("socket") else 0
+	st.shadow_offset = Vector2(0, 2)
+	return st
+
+
 static func make_b2_artifact_panel(variant: String = "iron", pad_h: int = 12, pad_v: int = 7) -> StyleBox:
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		return make_flat_panel(variant if variant in ["gold", "crimson", "socket", "socket_sel"] else "iron", maxi(pad_h, 8), maxi(pad_v, 6))
 	var key := "panel_iron"
 	match variant:
 		"gold":
@@ -56,6 +93,8 @@ static func make_panel(bg: Color = Color(0.043, 0.075, 0.094, 0.94), border: Col
 
 
 static func make_recessed_socket(bg: Color = Color(0.027, 0.055, 0.071, 0.96), border: Color = Color(0.30, 0.43, 0.46, 0.92), selected: bool = false) -> StyleBox:
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		return make_flat_panel("socket_sel" if selected else "socket", 4, 4)
 	var tex := _load_png_direct("res://assets/ui/b2_icons/b2_%s_9p.png" % ("socket_sel" if selected else "socket"))
 	if tex != null:
 		var st_t := StyleBoxTexture.new()
@@ -116,6 +155,25 @@ static func style_button(btn: Button, variant: String = "ink", font: Font = null
 	st_n.shadow_size = 2
 	var st_h := make_panel(bg_n.lightened(0.14), Color(0.83, 0.76, 0.58, 0.98), 2, 4, 8, 5)
 	var st_p := make_panel(bg_n.darkened(0.14), br_n, 2, 4, 8, 5)
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		# Flat hairline buttons: muted fill, 1px line, bronze line on hover; no glow or thick bevel.
+		var flat_bg: Color = FLAT_INK_BG
+		var flat_br: Color = FLAT_LINE
+		if variant == "crimson":
+			flat_bg = Color(0.34, 0.095, 0.085, 0.94)
+			flat_br = Color(0.66, 0.46, 0.34, 0.80)
+		elif variant == "gold" or variant == "jade":
+			flat_br = Color(0.52, 0.56, 0.54, 0.65)
+		st_n = make_panel(flat_bg, flat_br, 1, 2, 8, 5)
+		st_n.border_width_top = 1
+		st_n.shadow_size = 0
+		st_h = make_panel(flat_bg.lightened(0.08), FLAT_BRONZE, 1, 2, 8, 5)
+		st_h.border_width_top = 1
+		st_h.shadow_size = 0
+		st_p = make_panel(flat_bg.darkened(0.12), FLAT_BRONZE, 1, 2, 8, 5)
+		st_p.border_width_top = 1
+		st_p.shadow_size = 0
+		fg_n = Color(0.90, 0.90, 0.86)
 	var st_d := make_panel(Color(0.03, 0.05, 0.06, 0.68), Color(0.18, 0.26, 0.28, 0.50), 1, 4, 8, 5)
 	st_d.shadow_size = 0
 
@@ -142,6 +200,15 @@ static func style_qi_bar(bar: ProgressBar, font: Font = null) -> void:
 	fg.border_color = Color(0.52, 0.88, 0.94, 0.94)
 	fg.set_border_width_all(1)
 	fg.set_corner_radius_all(2)
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		bg.border_color = Color(0.30, 0.35, 0.35, 0.55)
+		bg.set_corner_radius_all(1)
+		fg.bg_color = Color(0.20, 0.42, 0.46, 0.95)
+		fg.border_width_left = 0
+		fg.border_width_right = 0
+		fg.border_width_top = 0
+		fg.border_width_bottom = 0
+		fg.set_corner_radius_all(1)
 	bar.add_theme_stylebox_override("background", bg)
 	bar.add_theme_stylebox_override("fill", fg)
 	if font:
