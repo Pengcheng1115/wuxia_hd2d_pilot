@@ -112,7 +112,10 @@ void fragment() {
 			trough_dark = smoothstep(0.48, 0.24, h_lo);
 		} else {
 			// Option B: 水墨青澜 — anisotropic horizontal stepped pixel-wave strokes (HD-2D classic)
-			vec2 q_str = vec2(floor(wp.x * 6.8) / 6.8, floor(wp.z * 13.0) / 13.0);
+			// Polish: finer stroke grid so the pixel strokes stay but no longer read as big flat blocks.
+			float gx = mix(6.8, 18.0, step(0.5, refl_soften));
+			float gz = mix(13.0, 26.0, step(0.5, refl_soften));
+			vec2 q_str = vec2(floor(wp.x * gx) / gx, floor(wp.z * gz) / gz);
 			vec2 ps1 = q_str * vec2(0.30, 0.72) + vec2(0.0, -t * 0.48);
 			vec2 ps2 = q_str * vec2(0.58, 1.25) + vec2(t * 0.08, -t * 0.32);
 			float w1 = gnoise(ps1);
@@ -128,6 +131,25 @@ void fragment() {
 		}
 
 		vec2 sl2 = vec2(h_lo - h_x, h_lo - h_z);
+		float rsw = clamp(refl_soften, 0.0, 1.0);
+		if (rsw > 0.0) {
+			// Lighting normal from smooth (unquantized) waves plus two layers of fine moving ripples:
+			// the sun/sky now breaks into small glints instead of whole flat cells lighting up (blocky reflections).
+			vec2 sp1 = wp.xz * vec2(0.30, 0.72) + vec2(0.0, -t * 0.48);
+			vec2 sp2 = wp.xz * vec2(0.58, 1.25) + vec2(t * 0.08, -t * 0.32);
+			float es = 0.12;
+			float s0 = gnoise(sp1) * 0.56 + gnoise(sp2) * 0.44;
+			float sx = gnoise(sp1 + vec2(es * 0.30, 0.0)) * 0.56 + gnoise(sp2 + vec2(es * 0.58, 0.0)) * 0.44;
+			float sz = gnoise(sp1 + vec2(0.0, es * 0.72)) * 0.56 + gnoise(sp2 + vec2(0.0, es * 1.25)) * 0.44;
+			vec2 fr1 = wp.xz * vec2(3.1, 4.6) + vec2(t * 0.55, -t * 1.10);
+			vec2 fr2 = wp.xz * vec2(5.3, 3.7) + vec2(-t * 0.80, -t * 0.62);
+			float ef = 0.05;
+			float f0 = gnoise(fr1) * 0.5 + gnoise(fr2) * 0.5;
+			float fx = gnoise(fr1 + vec2(ef * 3.1, 0.0)) * 0.5 + gnoise(fr2 + vec2(ef * 5.3, 0.0)) * 0.5;
+			float fz = gnoise(fr1 + vec2(0.0, ef * 4.6)) * 0.5 + gnoise(fr2 + vec2(0.0, ef * 3.7)) * 0.5;
+			vec2 sl_smooth = vec2(s0 - sx, s0 - sz) + vec2(f0 - fx, f0 - fz) * 0.55;
+			sl2 = mix(sl2, sl_smooth, rsw);
+		}
 		// True DEPTH_TEXTURE + canal-center depth gradient (shallow emerald bank -> rich deep ink-teal center; strictly darker than sunlit stone!)
 		float center_deep_boost = (1.0 - smoothstep(0.18, 0.92, bnorm2)) * 1.35 * (1.0 - is_sluice2);
 		float depth_grad = eff_d2 + center_deep_boost;
@@ -170,6 +192,10 @@ void fragment() {
 			col2 *= mix(1.0, sl_ao, is_sluice2);
 		}
 
+		// Polish: broad slow tone patches so large water areas are not one flat teal.
+		float macro_tone = gnoise(wp.xz * vec2(0.075, 0.060) + vec2(t * 0.020, -t * 0.035));
+		col2 *= mix(1.0, 0.86 + 0.26 * macro_tone, rsw * 0.70);
+
 		// Organic broken pixel-styled shoreline, pier & boat-hull foam (NO rigid straight 1px outline!)
 		float f_noise2 = gnoise(q_xz * vec2(1.45, 1.30) + vec2(0.0, -t * 0.44));
 		float f_macro = gnoise(q_xz * vec2(0.42, 0.38) + vec2(4.3, -t * 0.22));
@@ -196,14 +222,21 @@ void fragment() {
 			night_boat_glow_w = exp(-pow(max(hgap2 - 0.1, 0.0) / 1.9, 1.8)) * smoothstep(20.5, 15.0, fb_z2) * is_yanyu2;
 		}
 
+		// Polish: depth-based foam only counts near the banks; open water with a shallow or unreliable depth read stays clear.
+		depth_foam2 *= mix(1.0, smoothstep(0.72, 0.94, bnorm2), rsw);
 		float foam_raw = max(max(depth_foam2 * 0.85, bank_foam2), boat_foam2);
 		float foam_m2 = smoothstep(0.34, 0.68, foam_raw * foam_break);
 		vec3 foam_c2 = mix(vec3(0.84, 0.90, 0.90), vec3(0.50, 0.62, 0.72), dusk * 0.58);
-		col2 = mix(col2, foam_c2, foam_m2 * 0.54);
+		col2 = mix(col2, foam_c2, foam_m2 * mix(0.54, 0.70, rsw));
+		// Polish: thin bright lace right at the waterline (stone banks, steps, piers).
+		float lace = (1.0 - smoothstep(0.02, 0.16, eff_d2 + (f_noise2 - 0.5) * 0.10)) * (1.0 - is_sluice2) * boat_mask_suppress;
+		lace *= smoothstep(0.40, 0.62, gnoise(wp.xz * vec2(3.4, 3.0) + vec2(0.0, -t * 0.7)));
+		lace *= smoothstep(0.84, 0.97, bnorm2);
+		col2 = mix(col2, foam_c2 * 1.04, clamp(lace * rsw * 0.62, 0.0, 0.62));
 
 		// Clean stylized ripple normal (expressive facets without noisy muddy blobs)
 		float n_amp = (water_style_mode == 1) ? 2.6 : 2.9;
-		n_amp *= mix(1.0, 0.55, clamp(refl_soften, 0.0, 1.0));
+		n_amp *= mix(1.0, 0.80, clamp(refl_soften, 0.0, 1.0));
 		vec3 wn2 = normalize(vec3(sl2.x * n_amp, 1.0, sl2.y * n_amp));
 		vec3 vn2 = normalize((VIEW_MATRIX * vec4(wn2, 0.0)).xyz);
 		NORMAL = vn2;
@@ -222,6 +255,9 @@ void fragment() {
 		vec3 hw2 = normalize(-ldir2 + vw2);
 		float sp_w2 = pow(max(dot(wn2, hw2), 0.0), 42.0);
 		float spk2 = smoothstep(0.20, 0.68, sp_w2) * (0.40 + 0.60 * crest_stroke) * mix(1.0, 0.25, is_sluice2);
+		// Polish: the broad glint lobe lit whole patches white (the blocky reflections). Keep only tight sparkles.
+		float sp_tight = pow(max(dot(wn2, hw2), 0.0), 220.0);
+		spk2 = mix(spk2, smoothstep(0.35, 0.90, sp_tight) * 0.55 * mix(1.0, 0.25, is_sluice2), clamp(refl_soften, 0.0, 1.0));
 		vec3 glint2 = mix(vec3(0.88, 0.94, 0.94), vec3(0.62, 0.78, 0.98), dusk);
 
 		// Night-ONLY crisp narrow pixel-crest lantern shimmer right next to banks & boat windows (NO smudgy sunset noise!)
@@ -234,9 +270,11 @@ void fragment() {
 
 		ALBEDO = col2;
 		float rs2 = clamp(refl_soften, 0.0, 1.0);
-		ROUGHNESS = mix(mix(0.15, 0.30, rs2), 0.50, foam_m2);
+		// Polish: engine specular mostly off (it mirrored the bright sky into big white patches);
+		// sky colour comes from the Fresnel mix above and sparkle from the small emissive glints.
+		ROUGHNESS = mix(mix(0.15, 0.46, rs2), 0.50, foam_m2);
 		METALLIC = 0.02;
-		SPECULAR = mix(0.54, mix(0.50, 0.36, dusk), rs2);
+		SPECULAR = mix(0.54, mix(0.12, 0.08, dusk), rs2);
 		EMISSION = glint2 * (spk2 * mix(0.22, 0.52, dusk)) + night_lantern_emit + night_boat_red + body_sheen2;
 	} else {
 		float h = sample_wave_height(wp.xz, t);
