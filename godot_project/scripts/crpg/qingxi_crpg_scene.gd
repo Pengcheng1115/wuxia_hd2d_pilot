@@ -2038,6 +2038,51 @@ func _build_camera_and_crpg_ui() -> void:
 	end_btn.pressed.connect(_end_active_turn)
 	bhb.add_child(end_btn)
 
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		# Hotbar layout (centred deck, pips over the slots, end turn apart): portrait | name+qi | [AP pips / slots] | bag+stealth | end turn.
+		_battle_bottom_bar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		_battle_bottom_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		_battle_bottom_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_battle_bottom_bar.offset_left = 0
+		_battle_bottom_bar.offset_right = 0
+		_battle_bottom_bar.offset_top = -12
+		_battle_bottom_bar.offset_bottom = -12
+		_battle_portrait.custom_minimum_size = Vector2(60, 72)
+		res_vb.custom_minimum_size = Vector2(150, 0)
+		res_vb.alignment = BoxContainer.ALIGNMENT_CENTER
+		_qi_bar.custom_minimum_size = Vector2(110, 14)
+		var hot_vb := VBoxContainer.new()
+		hot_vb.add_theme_constant_override("separation", 4)
+		hot_vb.alignment = BoxContainer.ALIGNMENT_CENTER
+		bhb.add_child(hot_vb)
+		bhb.move_child(hot_vb, _skill_buttons_box.get_index())
+		res_vb.remove_child(ap_row)
+		ap_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		ap_cap.visible = false
+		hot_vb.add_child(ap_row)
+		bhb.remove_child(_skill_buttons_box)
+		_skill_buttons_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_skill_buttons_box.add_theme_constant_override("separation", 4)
+		hot_vb.add_child(_skill_buttons_box)
+		_battle_inv_btn.custom_minimum_size = Vector2(64, 34)
+		_battle_stealth_btn.custom_minimum_size = Vector2(64, 34)
+		battle_crpg_vb.alignment = BoxContainer.ALIGNMENT_CENTER
+		end_btn.custom_minimum_size = Vector2(78, 78)
+		end_btn.text = "结束\n回合"
+		end_btn.tooltip_text = "结束回合 [Space]"
+		end_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var eb_sb := CRPGWuxiaTheme.make_b2_artifact_panel("crimson", 8, 6)
+		if eb_sb is StyleBoxFlat:
+			(eb_sb as StyleBoxFlat).set_corner_radius_all(39)
+		end_btn.add_theme_stylebox_override("normal", eb_sb)
+		var eb_h := eb_sb.duplicate()
+		if eb_h is StyleBoxFlat:
+			(eb_h as StyleBoxFlat).border_color = CRPGWuxiaTheme.FLAT_BRONZE
+			(eb_h as StyleBoxFlat).bg_color = (eb_h as StyleBoxFlat).bg_color.lightened(0.10)
+		end_btn.add_theme_stylebox_override("hover", eb_h)
+		end_btn.add_theme_stylebox_override("pressed", eb_h)
+		end_btn.add_theme_stylebox_override("focus", eb_h)
+
 	# CRPG Dialogue & Interactive World Map Overlays
 	_dialogue_ui = CRPGDialogueUIScript.new()
 	var ch1_extra_portraits := {
@@ -4320,6 +4365,17 @@ static func _cn_numeral(n: int) -> String:
 	return str(n)
 
 
+func _pin_battle_hotbar() -> void:
+	# Keep the polish hotbar centred and pinned 12px above the bottom edge after its content changes.
+	if _battle_bottom_bar == null or not is_instance_valid(_battle_bottom_bar):
+		return
+	var ms: Vector2 = _battle_bottom_bar.get_combined_minimum_size()
+	_battle_bottom_bar.offset_left = -round(ms.x * 0.5)
+	_battle_bottom_bar.offset_right = round(ms.x * 0.5)
+	_battle_bottom_bar.offset_bottom = -12
+	_battle_bottom_bar.offset_top = -12 - ms.y
+
+
 func _refresh_battle_ui() -> void:
 	_refresh_party_ui()
 	if not _in_battle or _turn_order.is_empty():
@@ -4564,7 +4620,7 @@ func _refresh_battle_ui() -> void:
 			_skill_buttons_box.remove_child(c)
 		c.queue_free()
 	if pol_ui:
-		_battle_bottom_bar.call_deferred("reset_size")
+		call_deferred("_pin_battle_hotbar")
 	var moves_db: Dictionary = _data.get("moves", {})
 	if cur.is_player:
 		var slot_moves: Array[String] = []
@@ -4584,7 +4640,7 @@ func _refresh_battle_ui() -> void:
 				div.custom_minimum_size = Vector2(2, 76)
 				div.color = Color(0.83, 0.76, 0.58, 0.72)
 				if pol_ui:
-					div.custom_minimum_size = Vector2(1, 60)
+					div.custom_minimum_size = Vector2(1, 44)
 					div.color = Color(0.45, 0.48, 0.46, 0.45)
 					div.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				_skill_buttons_box.add_child(div)
@@ -4599,7 +4655,9 @@ func _refresh_battle_ui() -> void:
 			var disabled_now: bool = (int(cur.ap) < ap_c) or (int(cur.qi) < qi_c) or (cd_rem > 0)
 
 			var btn := Button.new()
-			btn.custom_minimum_size = Vector2(84, 84) if pol_ui else Vector2(88, 96)
+			btn.custom_minimum_size = Vector2(64, 64) if pol_ui else Vector2(88, 96)
+			if pol_ui:
+				btn.tooltip_text = "%s  %d 气力%s" % [String(mv.get("name", mid)), ap_c, ("" if qi_c <= 0 else "  %d 真气" % qi_c)]
 			btn.disabled = disabled_now
 			btn.clip_contents = true
 			var sock_n := CRPGWuxiaTheme.make_recessed_socket(
@@ -4630,6 +4688,13 @@ func _refresh_battle_ui() -> void:
 				ic_tr.offset_right = 63
 				ic_tr.offset_bottom = 54
 				ic_tr.custom_minimum_size = Vector2(38, 38)
+				if pol_ui:
+					# Icon fills the slot; the name moves to the hover line above the bar.
+					ic_tr.offset_left = 9
+					ic_tr.offset_top = 7
+					ic_tr.offset_right = 55
+					ic_tr.offset_bottom = 53
+					ic_tr.custom_minimum_size = Vector2(46, 46)
 				if disabled_now:
 					ic_tr.modulate = Color(0.55, 0.58, 0.60, 0.65)
 				btn.add_child(ic_tr)
@@ -4722,6 +4787,46 @@ func _refresh_battle_ui() -> void:
 				sub_lbl.queue_free()
 			else:
 				btn.add_child(sub_lbl)
+
+			if pol_ui:
+				# Slot is icon-only: hide the name strip and the text cost; show cost as pips and cooldown as an overlay.
+				lbl_strip.visible = false
+				nm_lbl.visible = false
+				ap_bg.visible = false
+				hk_bg.visible = false
+				ap_lbl.visible = cd_rem > 0
+				if cd_rem > 0:
+					var cd_shade := ColorRect.new()
+					cd_shade.color = Color(0.0, 0.0, 0.0, 0.55)
+					cd_shade.position = Vector2(3, 3)
+					cd_shade.size = Vector2(58, 58)
+					cd_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					btn.add_child(cd_shade)
+					ap_lbl.text = "%d" % cd_rem
+					ap_lbl.position = Vector2(0, 18)
+					ap_lbl.size = Vector2(64, 26)
+					ap_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+					ap_lbl.add_theme_font_size_override("font_size", 20)
+					ap_lbl.add_theme_color_override("font_color", Color(0.96, 0.78, 0.60))
+					btn.move_child(ap_lbl, btn.get_child_count() - 1)
+				else:
+					var pip_n: int = clampi(ap_c, 0, 6)
+					var pip_w: float = 5.0
+					var pip_gap: float = 3.0
+					var pips_total: float = float(pip_n) * pip_w + float(maxi(pip_n - 1, 0)) * pip_gap
+					for pi in range(pip_n):
+						var pip := ColorRect.new()
+						pip.color = Color(0.40, 0.76, 0.64, 0.95) if not disabled_now else Color(0.30, 0.36, 0.34, 0.70)
+						pip.size = Vector2(pip_w, 3.0)
+						pip.position = Vector2(32.0 - pips_total * 0.5 + float(pi) * (pip_w + pip_gap), 56.0)
+						pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+						btn.add_child(pip)
+				hk_lbl.position = Vector2(4, 2)
+				hk_lbl.size = Vector2(12, 14)
+				hk_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+				hk_lbl.add_theme_font_size_override("font_size", 10)
+				hk_lbl.add_theme_constant_override("outline_size", 3)
+				hk_lbl.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
 
 			var cap_mid := mid
 			var cap_ap := ap_c
