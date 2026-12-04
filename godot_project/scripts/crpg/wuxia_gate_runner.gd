@@ -2783,3 +2783,83 @@ static func run_ground_redo_compare_gate(s) -> void:
 	mf2.close()
 	print("GROUND_REDO_METRICS: ", JSON.stringify(metrics))
 	s.get_tree().quit(0)
+
+
+# 2026-12-04 美术质感轮：同机位 A/B 对比图。
+#   --capture-art              改后（默认）→ deliverables/art_polish_shots/on/
+#   --capture-art --polish-off 改前        → deliverables/art_polish_shots/off/
+# 每张图都按 ta_lock 曝光门禁量一遍，写进 art_polish_report.json（地窖/室内 >=0.24，室外/夜景 >=0.16，ROI 爆白 <1.5%）。
+static func run_art_polish_capture(s) -> void:
+	var tag: String = "on" if bool(s._art_polish) else "off"
+	var out_dir := ProjectSettings.globalize_path("res://../deliverables/art_polish_shots").path_join(tag)
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var floors: Dictionary = {}
+
+	s._apply_lighting_mood(false)
+	s._set_hud_hidden_for_base(false)
+	s.clear_all_barks()
+	s._items_db.add_item("key_salt_cellar", 1, false)
+
+	# 1. 白天广场战斗（与 m6_06 同机位，看战斗 UI、地面圈、景深）
+	s._snap_seamless_at(Vector3(-9.2, 0.15, 0.5), -24.0, -41.0, 20.6, Vector3(1.0, 0.0, 0.0))
+	s._enter_battle("normal")
+	await s.get_tree().process_frame
+	s._set_shot(Vector3(-7.4, 1.35, 0.3), -24.0, -41.0, 20.6)
+	await s._save_shot(out_dir, "art_01_day_battle.png", 14)
+	floors["art_01_day_battle.png"] = EXPOSURE_FLOOR_EXTERIOR
+	for e0 in s._get_battle_enemies():
+		e0.apply_damage(999, 999)
+	s._check_battle_end()
+	await s.get_tree().process_frame
+	s._clear_combat_popups()
+
+	# 2. 地窖战斗（与 m6_08 同机位）
+	var cel_r: Dictionary = s.start_named_encounter("cellar", "shaken")
+	await s.get_tree().process_frame
+	s._clear_combat_popups()
+	s.clear_all_barks()
+	s._set_shot(Vector3(-26.4, -2.20, 25.6), -6.0, -46.0, 14.8)
+	s._sync_all_sprite_facings()
+	await s._save_shot(out_dir, "art_02_cellar_battle.png", 14)
+	floors["art_02_cellar_battle.png"] = EXPOSURE_FLOOR_INTERIOR
+	# 3. 地窖北墙特写（火把、酒桶、盐袋）——只看形体，不计门禁
+	s._set_shot(Vector3(-28.0, -2.40, 21.4), 0.0, -24.0, 8.5)
+	await s._save_shot(out_dir, "art_03_cellar_north_wall_closeup.png", 10)
+	for ec in s._get_battle_enemies():
+		ec.apply_damage(999, 999)
+	s._check_battle_end()
+	await s.get_tree().process_frame
+	s._clear_combat_popups()
+
+	# 4. 夜景广场（与 m6_13a 同机位）+ 5. 夜景客栈（与 m6_13b 同机位）
+	s.clear_all_barks()
+	s._apply_lighting_mood(true)
+	s._snap_seamless_at(Vector3(-15.8, 0.15, 1.4), -24.0, -34.0, 20.2, Vector3(0.85, 0.0, -0.52))
+	s._sync_all_sprite_facings()
+	await s._save_shot(out_dir, "art_04_night_plaza.png", 12)
+	floors["art_04_night_plaza.png"] = EXPOSURE_FLOOR_EXTERIOR
+	s._set_shot(Vector3(-14.6, 1.0, 1.0), -24.0, -30.0, 9.0)
+	await s._save_shot(out_dir, "art_05_night_plaza_closeup.png", 10)
+	s._snap_seamless_at(Vector3(-40.5, 0.28, -16.8), 10.0, -35.0, 17.8, Vector3(-0.92, 0.0, 0.38), Vector3(-2.1, 1.30, 0.5))
+	s._sync_all_sprite_facings()
+	await s._save_shot(out_dir, "art_06_night_inn.png", 12)
+	floors["art_06_night_inn.png"] = EXPOSURE_FLOOR_INTERIOR
+	s._apply_lighting_mood(false)
+
+	var per: Dictionary = {}
+	var fails: Array[String] = []
+	for fn in floors.keys():
+		var m := _measure_shot_exposure(out_dir.path_join(String(fn)))
+		m["floor"] = float(floors[fn])
+		per[fn] = m
+		if float(m["mean_luma"]) < float(floors[fn]) or float(m["dark_ratio"]) >= 0.25 or float(m["roi_blowout_pct"]) >= 1.5:
+			fails.append(String(fn))
+	var rep := {"polish": tag, "cellar_encounter_ok": bool(cel_r.get("ok", false)), "exposure_ok": fails.is_empty(), "exposure_fails": fails, "per_shot": per}
+	var f := FileAccess.open(out_dir.path_join("art_polish_report.json"), FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(rep, "  "))
+		f.close()
+	print("ART_POLISH_REPORT: ", JSON.stringify(rep))
+	s.get_tree().quit(0 if fails.is_empty() else 1)

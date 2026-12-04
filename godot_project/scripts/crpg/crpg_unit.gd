@@ -287,6 +287,8 @@ func setup_from_dict(d: Dictionary, player_side: bool, font_body: Font, npc_mode
 	_sprite_mat.set_shader_parameter("env_rim_color", Color(0.92, 0.90, 0.82, 1.0))
 	_sprite_mat.set_shader_parameter("hit_flash", 0.0)
 	_sprite_mat.set_shader_parameter("night_blend", 0.0)
+	# 2026-12-04 美术质感轮：夜里少压人物本色，冷色交给月光，灯笼下能看出暖光
+	_sprite_mat.set_shader_parameter("night_albedo_keep", 1.0 if WuxiaChineseBuildingKit.ART_POLISH else 0.0)
 	_sprite_mat.set_shader_parameter("stealth_blend", 0.0)
 	var init_hue := float(d.get("hue_shift_deg", 0.0))
 	_hue_shift_deg = clampf(init_hue, -180.0, 180.0)
@@ -406,7 +408,8 @@ func set_cellar_contact_boost(in_cellar: bool) -> void:
 	if _shadow_plane != null and is_instance_valid(_shadow_plane):
 		var mul_x: float = 1.24 if in_cellar else 1.0
 		var mul_z: float = 1.28 if in_cellar else 1.0
-		_shadow_plane.scale = Vector3(_unit_scale * mul_x, 1.0, _unit_scale * mul_z)
+		var core_k: float = _sole_core_k()
+		_shadow_plane.scale = Vector3(_unit_scale * mul_x * core_k, 1.0, _unit_scale * mul_z * core_k)
 	if _shadow_decal != null and is_instance_valid(_shadow_decal):
 		var dmul: float = 1.25 if in_cellar else 1.0
 		_shadow_decal.size = Vector3(1.52 * _unit_scale * dmul, 2.6, 1.18 * _unit_scale * dmul)
@@ -598,6 +601,9 @@ func _add_contact_shadow(sc: float) -> void:
 		_SHARED_GROUND_SHADOW_MAT.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_SHARED_GROUND_SHADOW_MAT.albedo_texture = _get_shared_shadow_tex()
 		_SHARED_GROUND_SHADOW_MAT.albedo_color = Color(0.008, 0.008, 0.014, 0.94)
+		if WuxiaChineseBuildingKit.ART_POLISH:
+			# Art polish: lighter sole core so units read as standing on the floor, not on a black puck.
+			_SHARED_GROUND_SHADOW_MAT.albedo_color = Color(0.012, 0.010, 0.016, 0.70)
 		_SHARED_GROUND_SHADOW_MAT.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 		_SHARED_GROUND_SHADOW_MAT.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_SHARED_GROUND_SHADOW_MAT.render_priority = 2
@@ -606,12 +612,17 @@ func _add_contact_shadow(sc: float) -> void:
 	sp.mesh = _SHARED_GROUND_SHADOW_MESH
 	sp.material_override = _SHARED_GROUND_SHADOW_MAT
 	sp.position = Vector3(0.0, 0.062, 0.0)
-	sp.scale = Vector3(sc, 1.0, sc)
+	sp.scale = Vector3(sc * _sole_core_k(), 1.0, sc * _sole_core_k())
 	sp.layers = 2
 	sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sp.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(sp)
 	_shadow_plane = sp
+
+
+func _sole_core_k() -> float:
+	# Art polish: shrink the dark sole ellipse to sit inside the foot ring instead of filling it.
+	return 0.74 if WuxiaChineseBuildingKit.ART_POLISH else 1.0
 
 
 func _add_selection_ring(sc: float = 1.0) -> void:
@@ -632,7 +643,7 @@ func _add_selection_ring(sc: float = 1.0) -> void:
 	_ring_mat.render_priority = 9
 	_ring_mat.set_shader_parameter("mode", 0)
 	_ring_mat.set_shader_parameter("main_color", Color(0.32, 0.88, 0.78, 0.90) if is_player else Color(0.92, 0.30, 0.22, 0.88))
-	_ring_mat.set_shader_parameter("ink_color", Color(0.04, 0.038, 0.035, 0.92))
+	_ring_mat.set_shader_parameter("ink_color", Color(0.04, 0.038, 0.035, 0.55 if WuxiaChineseBuildingKit.ART_POLISH else 0.92))
 	_ring_mat.set_shader_parameter("pulse_speed", 2.2)
 	_ring_mat.set_shader_parameter("broken_state", 0.0)
 	_ring_mat.set_shader_parameter("intensity", 1.12)

@@ -26,6 +26,14 @@ uniform float lantern_halo : hint_range(0.0, 1.0) = 0.0;
 uniform float rain_dusk : hint_range(0.0, 1.0) = 0.0;
 uniform float rain_time = 0.0;
 
+// 2026-12-04 美术质感轮（默认 0 = 关，脚本在 _art_polish 时打开）
+// clarity: 中间调局部对比（石缝、木纹、布料更立体）；grain: 静态胶片颗粒（压住 CG 塑料感）
+// hl_knee: 高光软肩（盐袋、白衣不再一片死白，保留层次）；shadow_desat: 暗部降饱和（夜景不发青发紫）
+uniform float clarity : hint_range(0.0, 0.6) = 0.0;
+uniform float grain : hint_range(0.0, 0.05) = 0.0;
+uniform float hl_knee : hint_range(0.7, 1.0) = 1.0;
+uniform float shadow_desat : hint_range(0.0, 0.5) = 0.0;
+
 float pg_hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
@@ -124,8 +132,27 @@ void fragment() {
 		col = mix(col, rain_col, clamp(rain_a * mix(0.46, 0.62, rain_dusk), 0.0, 0.64));
 	}
 
+	if (clarity > 0.001) {
+		// 4-tap diagonal box at ~1.6px: detail = sharp - soft, only in mid-tones so UI-free 3D edges don't ring
+		vec2 cpx = SCREEN_PIXEL_SIZE * 1.6;
+		vec3 soft = texture(screen_tex, uv + vec2(cpx.x, cpx.y)).rgb
+			+ texture(screen_tex, uv + vec2(-cpx.x, cpx.y)).rgb
+			+ texture(screen_tex, uv + vec2(cpx.x, -cpx.y)).rgb
+			+ texture(screen_tex, uv + vec2(-cpx.x, -cpx.y)).rgb;
+		soft *= 0.25;
+		vec3 raw = texture(screen_tex, uv).rgb;
+		vec3 detail = raw - soft;
+		float cl = dot(raw, vec3(0.299, 0.587, 0.114));
+		float mid_w = smoothstep(0.04, 0.18, cl) * (1.0 - smoothstep(0.72, 0.94, cl));
+		col += clamp(detail, vec3(-0.12), vec3(0.12)) * clarity * mid_w;
+	}
+
 	if (grade_enabled > 0.001) {
 		float luma = dot(col, vec3(0.299, 0.587, 0.114));
+		if (shadow_desat > 0.001) {
+			float sd_w = 1.0 - smoothstep(0.06, 0.32, luma);
+			col = mix(col, vec3(luma), shadow_desat * sd_w);
+		}
 		vec3 cool_sh = col * vec3(0.93, 0.98, 1.08);
 		vec3 warm_hi = col * vec3(1.06, 1.01, 0.92);
 		vec3 graded = mix(cool_sh, warm_hi, smoothstep(0.14, 0.76, luma));
@@ -150,6 +177,20 @@ void fragment() {
 		graded *= (1.0 - vig_t * vig_str * smoothstep(0.03, 0.18, g_luma) * vec3(0.90, 0.97, 1.10));
 
 		col = mix(col, graded, grade_enabled);
+	}
+
+	if (hl_knee < 0.999) {
+		// Per-channel exponential shoulder: identity below the knee, rolls off toward 1.0 above it
+		float span = 1.0 - hl_knee;
+		vec3 over = max(col - vec3(hl_knee), vec3(0.0));
+		col = min(col, vec3(hl_knee)) + span * (vec3(1.0) - exp(-over / span));
+	}
+
+	if (grain > 0.0001) {
+		// Static per-pixel grain (no TIME, so screenshots stay deterministic); weighted to mid-tones like film
+		float gn = pg_hash12(floor(FRAGCOORD.xy)) + pg_hash12(floor(FRAGCOORD.xy) + vec2(41.7, 13.3)) - 1.0;
+		float gl = dot(col, vec3(0.299, 0.587, 0.114));
+		col += vec3(gn * grain * (0.35 + 0.65 * smoothstep(0.02, 0.35, gl) * (1.0 - smoothstep(0.6, 0.95, gl))));
 	}
 
 	COLOR = vec4(col, 1.0);

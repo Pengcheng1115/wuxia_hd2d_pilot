@@ -393,6 +393,7 @@ static func _build_ground_and_canal(parent: Node3D, batcher: Batcher) -> void:
 	water_mi.mesh = wpm
 	var wmat := ShaderMaterial.new()
 	wmat.shader = load("res://shaders/wuxia_water_emerald.gdshader")
+	wmat.set_shader_parameter("refl_soften", 1.0 if WuxiaChineseBuildingKit.ART_POLISH else 0.0)
 	water_mi.material_override = wmat
 	water_mi.position = Vector3(0.0, Blueprint.WATER_Y, 0.0)
 	water_mi.layers = 4 # Layer 3 only -> strictly immune to Layer-1 ContactShadowDecal & tactical decals!

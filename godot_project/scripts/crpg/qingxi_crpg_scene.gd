@@ -145,6 +145,9 @@ var _capture_ch1: bool = false
 var _capture_stage2_compare: bool = false
 var _capture_rain_confirm: bool = false
 var _capture_ground_compare: bool = false
+# 2026-12-04 美术质感轮：--capture-art 出同机位对比图；--polish-off 关掉本轮全部美术改动（出 A/B 用）
+var _capture_art: bool = false
+var _art_polish: bool = true
 var _yanyu_rain_active: bool = false
 var _legacy_trees: bool = false
 var _xray_frame_counter: int = 0
@@ -345,7 +348,10 @@ func _ready() -> void:
 	_capture_stage2_compare = "--capture-stage2-compare" in args
 	_capture_rain_confirm = "--capture-rain-confirm" in args
 	_capture_ground_compare = "--capture-ground-compare" in args
-	_capture_mode = ("--capture-m0" in args) or ("--capture-m2" in args) or ("--capture-m3" in args) or _capture_m4 or _capture_m4b or _capture_m5 or _capture_m55 or _capture_m6 or _capture_ch1 or _capture_stage2_compare or _capture_rain_confirm or _capture_ground_compare
+	_capture_art = "--capture-art" in args
+	_art_polish = not ("--polish-off" in args)
+	WuxiaChineseBuildingKit.ART_POLISH = _art_polish
+	_capture_mode = ("--capture-m0" in args) or ("--capture-m2" in args) or ("--capture-m3" in args) or _capture_m4 or _capture_m4b or _capture_m5 or _capture_m55 or _capture_m6 or _capture_ch1 or _capture_stage2_compare or _capture_rain_confirm or _capture_ground_compare or _capture_art
 
 	_orb_lit_tex = CRPGWuxiaTheme.load_b2_ap_orb("lit")
 	_orb_dim_tex = CRPGWuxiaTheme.load_b2_ap_orb("empty")
@@ -713,6 +719,11 @@ func _build_environment_and_lights() -> void:
 	_env.glow_intensity = 0.28
 	_env.glow_bloom = 0.07
 	_env.glow_hdr_threshold = 1.15
+	if _art_polish:
+		# 美术质感轮：灯笼、火把、火盆的光晕更明显；阈值仍 >1.0，白墙白衣不会发糊
+		_env.glow_intensity = 0.38
+		_env.glow_bloom = 0.05
+		_env.glow_hdr_threshold = 1.04
 	_env.set_glow_level(5, 0.0)
 	_env.set_glow_level(6, 0.0)
 	_env.fog_enabled = true
@@ -807,6 +818,12 @@ func _apply_lighting_mood(dusk: bool) -> void:
 		_fill.rotation_degrees = Vector3(-28.0, 145.0, 0.0)
 		_bounce.visible = false
 		_bounce.light_energy = 0.0
+		if _art_polish:
+			# 美术质感轮：地窖不再像晒太阳的院子——"太阳"减弱、环境光偏冷，
+			# 亮度交给看得见的火把/火盆和只照场景的补光，墙角自然暗下去
+			_env.ambient_light_color = Color(0.35, 0.36, 0.42)
+			_sun.light_energy = 0.42
+			_fill.light_energy = 0.30
 		for gr in _godrays:
 			gr.visible = false
 		if _tilt_mat:
@@ -992,6 +1009,10 @@ func _set_cellar_fill_lights(on: bool) -> void:
 			ol.light_energy = CELLAR_FILL_ENERGY
 			ol.omni_range = CELLAR_FILL_RANGE
 			ol.omni_attenuation = 0.9
+			if _art_polish:
+				# 光池更集中：火把下亮、两灯之间和墙角暗
+				ol.light_energy = CELLAR_FILL_ENERGY * 1.4
+				ol.omni_attenuation = 1.2
 			ol.shadow_enabled = false
 			ol.light_specular = 0.25
 			# 只照第 1 层（石墙、地面、道具），不照第 2 层的角色精灵，避免把人物洗成米黄
@@ -1015,10 +1036,13 @@ func _sync_cellar_road_overlay() -> void:
 func _context_exposure_target() -> float:
 	var tgt: float = 1.0
 	# 具名遭遇战按战斗表定值（优先于所在室内的取值，避免叠加过亮）
+	# 美术质感轮：地窖的"太阳"调弱、光池更集中后，整体曝光补 +9%，保住 ta_lock 0.24 亮度下限
+	var cellar_k: float = 1.15 if _art_polish else 1.0
 	if _in_battle and CTX_EXPOSURE_BATTLE.has(_active_encounter_id):
-		return float(CTX_EXPOSURE_BATTLE[_active_encounter_id])
+		var bk: float = float(CTX_EXPOSURE_BATTLE[_active_encounter_id])
+		return bk * (cellar_k if _active_encounter_id == "cellar" else 1.0)
 	if _active_cutaway_floor == -1 or _cellar_lighting_active:
-		tgt = maxf(tgt, CTX_EXPOSURE_CELLAR)
+		tgt = maxf(tgt, CTX_EXPOSURE_CELLAR * cellar_k)
 	elif not _active_cutaway_id.is_empty():
 		var ib: float = clampf(_last_indoor_light_blend, 0.0, 1.0)
 		var k_in: float = CTX_EXPOSURE_INTERIOR_DUSK if _dusk_mode else CTX_EXPOSURE_INTERIOR_DAY
@@ -1291,7 +1315,7 @@ func _build_camera_and_crpg_ui() -> void:
 	_cam_attrs.dof_blur_near_distance = 7.5
 	_cam_attrs.dof_blur_near_transition = 4.5
 	_cam_attrs.dof_blur_amount = 0.055
-	RenderingServer.camera_attributes_set_dof_blur_quality(RenderingServer.DOF_BLUR_QUALITY_LOW, true)
+	RenderingServer.camera_attributes_set_dof_blur_quality(RenderingServer.DOF_BLUR_QUALITY_MEDIUM if _art_polish else RenderingServer.DOF_BLUR_QUALITY_LOW, true)
 	_cam.attributes = _cam_attrs
 	_cam_pivot.add_child(_cam)
 	_update_camera()
@@ -1309,6 +1333,14 @@ func _build_camera_and_crpg_ui() -> void:
 	_tilt_mat.set_shader_parameter("grade_enabled", 1.0)
 	_tilt_mat.set_shader_parameter("blur_radius_px", 3.6)
 	_tilt_mat.set_shader_parameter("vignette_outdoor", 0.075)
+	if _art_polish:
+		# 美术质感轮：中间调局部对比 + 静态胶片颗粒 + 高光软肩 + 暗部降饱和 + 室内/战斗暗角加深
+		_tilt_mat.set_shader_parameter("clarity", 0.22)
+		_tilt_mat.set_shader_parameter("grain", 0.012)
+		_tilt_mat.set_shader_parameter("hl_knee", 0.88)
+		_tilt_mat.set_shader_parameter("shadow_desat", 0.12)
+		_tilt_mat.set_shader_parameter("vignette_indoor", 0.17)
+		_tilt_mat.set_shader_parameter("vignette_battle", 0.15)
 	post.material = _tilt_mat
 	_ui_layer.add_child(post)
 
@@ -1671,6 +1703,13 @@ func _build_camera_and_crpg_ui() -> void:
 	_battle_top_bar.offset_right = 450
 	_battle_top_bar.offset_top = 10
 	_battle_top_bar.offset_bottom = 96
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		# Art polish: ribbon hugs its cards (was a fixed 900px slab with empty ends) and is ~30px shorter.
+		_battle_top_bar.offset_left = 0
+		_battle_top_bar.offset_right = 0
+		_battle_top_bar.offset_bottom = 10
+		_battle_top_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		_battle_top_bar.grow_vertical = Control.GROW_DIRECTION_END
 	_battle_top_bar.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_b2_artifact_panel("iron", 12, 6))
 	_ui_layer.add_child(_battle_top_bar)
 
@@ -1688,6 +1727,9 @@ func _build_camera_and_crpg_ui() -> void:
 	_examine_plate.offset_right = 245
 	_examine_plate.offset_top = 102
 	_examine_plate.offset_bottom = 188
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		_examine_plate.offset_top = 86
+		_examine_plate.offset_bottom = 172
 	_examine_plate.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_b2_artifact_panel("gold", 14, 8))
 	_ui_layer.add_child(_examine_plate)
 
@@ -1841,7 +1883,7 @@ func _build_camera_and_crpg_ui() -> void:
 	_combat_log_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if _font_body:
 		_combat_log_body.add_theme_font_override("font", _font_body)
-	_combat_log_body.add_theme_font_size_override("font_size", 11)
+	_combat_log_body.add_theme_font_size_override("font_size", 12 if WuxiaChineseBuildingKit.ART_POLISH else 11)
 	_combat_log_body.add_theme_color_override("font_color", Color(0.86, 0.92, 0.90))
 	log_vb.add_child(_combat_log_body)
 
@@ -1856,6 +1898,10 @@ func _build_camera_and_crpg_ui() -> void:
 	_battle_bottom_bar.offset_right = 1444
 	_battle_bottom_bar.offset_top = -124
 	_battle_bottom_bar.offset_bottom = -12
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		# Art polish: deck hugs its slots (no dead gap before 行囊/结束回合).
+		_battle_bottom_bar.offset_right = 28
+		_battle_bottom_bar.grow_horizontal = Control.GROW_DIRECTION_END
 
 	var bvb := VBoxContainer.new()
 	bvb.add_theme_constant_override("separation", 3)
@@ -4263,11 +4309,14 @@ func _refresh_battle_ui() -> void:
 	var cur = _turn_order[_turn_idx]
 
 	# B2「玄铁冰裂玉匣」Top Turn-Order Portrait Ribbon (with status corner badges & 行动中/友军/敌阵 tags like design_B2_combat.png!)
+	var pol_ui: bool = WuxiaChineseBuildingKit.ART_POLISH
 	for c in _turn_order_box.get_children():
+		if pol_ui:
+			_turn_order_box.remove_child(c)
 		c.queue_free()
 
 	var rd_box := PanelContainer.new()
-	rd_box.custom_minimum_size = Vector2(48, 72)
+	rd_box.custom_minimum_size = Vector2(44, 50) if pol_ui else Vector2(48, 72)
 	rd_box.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_b2_artifact_panel("iron", 6, 4))
 	var rd_lbl := Label.new()
 	rd_lbl.text = "回合\n%02d" % _battle_round
@@ -4297,6 +4346,8 @@ func _refresh_battle_ui() -> void:
 		var is_cur := (i == _turn_idx)
 		var card := PanelContainer.new()
 		card.custom_minimum_size = Vector2(76 if is_cur else 68, 74 if is_cur else 70)
+		if pol_ui:
+			card.custom_minimum_size = Vector2(118 if is_cur else 104, 50)
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
 		card.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_b2_artifact_panel("gold" if is_cur else "iron", 4, 3))
 		var cap_u = u
@@ -4321,12 +4372,23 @@ func _refresh_battle_ui() -> void:
 		cvb.alignment = BoxContainer.ALIGNMENT_CENTER
 		cvb.add_theme_constant_override("separation", 1)
 		cvb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(cvb)
 
 		var av_holder := Control.new()
 		av_holder.custom_minimum_size = Vector2(56 if is_cur else 50, 34 if is_cur else 32)
 		av_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		cvb.add_child(av_holder)
+		if pol_ui:
+			# Art polish: portrait left + name/side/HP right, like design_B2_combat.png's ribbon.
+			var crow := HBoxContainer.new()
+			crow.add_theme_constant_override("separation", 6)
+			crow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			card.add_child(crow)
+			av_holder.custom_minimum_size = Vector2(40, 40)
+			crow.add_child(av_holder)
+			cvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			crow.add_child(cvb)
+		else:
+			card.add_child(cvb)
+			cvb.add_child(av_holder)
 
 		var av_p := _resolve_unit_avatar_path(u.unit_id)
 		if av_p != "" and ResourceLoader.exists(av_p):
@@ -4409,17 +4471,17 @@ func _refresh_battle_ui() -> void:
 		if raw_nm.length() > 5 and raw_nm != "提刑司暗卫":
 			raw_nm = raw_nm.replace("提刑司", "")
 		lb.text = raw_nm
-		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if pol_ui else HORIZONTAL_ALIGNMENT_CENTER
 		lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		if _font_body:
 			lb.add_theme_font_override("font", _font_body)
-		lb.add_theme_font_size_override("font_size", 11)
+		lb.add_theme_font_size_override("font_size", 13 if pol_ui else 11)
 		lb.add_theme_color_override("font_color", Color(1.0, 0.96, 0.84) if is_cur else Color(0.90, 0.94, 0.92))
 		cvb.add_child(lb)
 
 		var role_lb := Label.new()
 		role_lb.text = "行动中" if is_cur else ("友军" if u.is_player else "敌阵")
-		role_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		role_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if pol_ui else HORIZONTAL_ALIGNMENT_CENTER
 		if _font_body:
 			role_lb.add_theme_font_override("font", _font_body)
 		role_lb.add_theme_font_size_override("font_size", 10)
@@ -4427,11 +4489,11 @@ func _refresh_battle_ui() -> void:
 		cvb.add_child(role_lb)
 
 		var mini_hp_bg := ColorRect.new()
-		mini_hp_bg.custom_minimum_size = Vector2(54, 3)
+		mini_hp_bg.custom_minimum_size = Vector2(54, 4 if pol_ui else 3)
 		mini_hp_bg.color = Color(0.14, 0.08, 0.08, 0.94)
 		cvb.add_child(mini_hp_bg)
 		var mini_hp := ColorRect.new()
-		mini_hp.size = Vector2(54.0 * clampf(float(u.hp) / float(maxi(1, u.max_hp)), 0.0, 1.0), 3.0)
+		mini_hp.size = Vector2(54.0 * clampf(float(u.hp) / float(maxi(1, u.max_hp)), 0.0, 1.0), 4.0 if pol_ui else 3.0)
 		mini_hp.color = Color(0.26, 0.84, 0.56) if u.is_player else Color(0.88, 0.28, 0.22)
 		mini_hp_bg.add_child(mini_hp)
 
@@ -4444,6 +4506,8 @@ func _refresh_battle_ui() -> void:
 	next_rd_lbl.add_theme_font_size_override("font_size", 11)
 	next_rd_lbl.add_theme_color_override("font_color", Color(0.56, 0.68, 0.68))
 	_turn_order_box.add_child(next_rd_lbl)
+	if pol_ui:
+		_battle_top_bar.call_deferred("reset_size")
 
 	_battle_hero_lbl.text = cur.display_name.split(" · ")[0]
 	if _battle_passive_lbl != null:
@@ -4458,7 +4522,11 @@ func _refresh_battle_ui() -> void:
 
 	# M4-B B2「玄铁冰裂玉匣」8-Slot Sculpted Icon Sockets: 4 Martial [1-4] + Divider + 4 Universal Tactical [5-8]
 	for c in _skill_buttons_box.get_children():
+		if pol_ui:
+			_skill_buttons_box.remove_child(c)
 		c.queue_free()
+	if pol_ui:
+		_battle_bottom_bar.call_deferred("reset_size")
 	var moves_db: Dictionary = _data.get("moves", {})
 	if cur.is_player:
 		var slot_moves: Array[String] = []
@@ -6915,9 +6983,14 @@ func _update_camera() -> void:
 	_cam_pivot.rotation_degrees = Vector3(_pitch_deg, _yaw_deg, 0.0)
 	if _cam_attrs != null:
 		var dof_in_att: float = 0.25 if (_in_battle or not _active_cutaway_id.is_empty()) else 1.0
+		var dof_base: float = 0.055
+		if _art_polish:
+			# 美术质感轮：探索时远景虚化加强；战斗/剖切时保留一半（原来只剩 1/4，几乎看不出）
+			dof_base = 0.085
+			dof_in_att = 0.5 if (_in_battle or not _active_cutaway_id.is_empty()) else 1.0
 		_cam_attrs.dof_blur_far_distance = maxf(18.0, _dist + 16.0)
 		_cam_attrs.dof_blur_near_distance = maxf(3.0, _dist * 0.34)
-		_cam_attrs.dof_blur_amount = 0.055 * dof_in_att
+		_cam_attrs.dof_blur_amount = dof_base * dof_in_att
 	_cam.position = Vector3(0.0, 0.0, _dist)
 
 
@@ -9978,7 +10051,9 @@ func _trigger_contextual_battle_hotkey() -> void:
 
 func _dispatch_capture_gate() -> void:
 	var runner = WuxiaGateRunnerScript.new()
-	if _capture_ground_compare:
+	if _capture_art:
+		await WuxiaGateRunnerScript.run_art_polish_capture(self)
+	elif _capture_ground_compare:
 		await WuxiaGateRunnerScript.run_ground_redo_compare_gate(self)
 	elif _capture_rain_confirm:
 		await WuxiaGateRunnerScript.run_rain_waterb_confirm_gate(self)

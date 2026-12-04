@@ -127,6 +127,7 @@ static func _build_ground_and_canal(parent: Node3D, batcher: Batcher) -> void:
 	water_mi.mesh = wpm
 	var wmat := ShaderMaterial.new()
 	wmat.shader = load("res://shaders/wuxia_water_emerald.gdshader")
+	wmat.set_shader_parameter("refl_soften", 1.0 if WuxiaChineseBuildingKit.ART_POLISH else 0.0)
 	wmat.set_shader_parameter("canal_center_x", Blueprint.CANAL_CENTER_X)
 	wmat.set_shader_parameter("canal_center_z", 0.0)
 	wmat.set_shader_parameter("canal_half_width", Blueprint.CANAL_HALF_W)
@@ -330,12 +331,13 @@ static func _append_lantern_spindle(st: SurfaceTool, center: Vector3, r_mid: flo
 			var n1 := Vector3(ca1, (y1 / maxf(h, 0.1)) * 0.45, sa1).normalized()
 			var u0: float = float(si) / float(segs)
 			var u1: float = float(si + 1) / float(segs)
+			# Clockwise from outside (Godot front face); the old order rendered the globe inside-out.
 			st.set_normal(n0); st.set_uv(Vector2(u0, v1)); st.add_vertex(p01)
+			st.set_normal(n1); st.set_uv(Vector2(u1, v0)); st.add_vertex(p10)
 			st.set_normal(n1); st.set_uv(Vector2(u1, v1)); st.add_vertex(p11)
-			st.set_normal(n1); st.set_uv(Vector2(u1, v0)); st.add_vertex(p10)
 			st.set_normal(n0); st.set_uv(Vector2(u0, v1)); st.add_vertex(p01)
-			st.set_normal(n1); st.set_uv(Vector2(u1, v0)); st.add_vertex(p10)
 			st.set_normal(n0); st.set_uv(Vector2(u0, v0)); st.add_vertex(p00)
+			st.set_normal(n1); st.set_uv(Vector2(u1, v0)); st.add_vertex(p10)
 
 
 static func _build_lantern_corridors_and_props(

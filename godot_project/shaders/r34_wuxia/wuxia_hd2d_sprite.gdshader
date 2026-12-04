@@ -48,6 +48,9 @@ uniform vec3 env_rim_color : source_color = vec3(0.68, 0.82, 1.0);
 uniform float night_blend : hint_range(0.0, 1.0) = 0.0;
 uniform float stealth_blend : hint_range(0.0, 1.0) = 0.0;
 uniform float hue_shift_deg : hint_range(-180.0, 180.0) = 0.0;
+// 2026-12-04 美术质感轮：1.0 = 夜间反照率压缩改为中性灰、强度 ×0.7。冷色只由月光（平行光）带入，
+// 灯笼/火把点光照到的人物能显出暖色，不再整个人发青。0.0 = 原样（--polish-off）。
+uniform float night_albedo_keep : hint_range(0.0, 1.0) = 0.0;
 
 float sample_cell_alpha(sampler2D stex, vec2 cell_uv, vec2 delta, float hf, float vf, float col_i, float row_i) {
 	vec2 nuv = cell_uv + delta;
@@ -212,8 +215,10 @@ void fragment() {
 		float blue_hi = smoothstep(0.04, 0.18, soft_alb.b - soft_alb.r);
 		float damp_m = max(extra_hi, blue_hi);
 		vec3 desat_n = mix(soft_alb, vec3(n_luma), (0.42 + 0.34 * damp_m) * nb_pre);
-		vec3 night_robe = desat_n * vec3(0.45, 0.49, 0.56) * mix(1.0, 0.68, damp_m);
-		soft_alb = mix(soft_alb, night_robe, nb_pre * (0.56 + 0.42 * max(bright_robe_mask, blue_hi)));
+		float nak = clamp(night_albedo_keep, 0.0, 1.0);
+		vec3 night_mul = mix(vec3(0.45, 0.49, 0.56), vec3(0.52, 0.51, 0.50), nak);
+		vec3 night_robe = desat_n * night_mul * mix(1.0, 0.68, damp_m);
+		soft_alb = mix(soft_alb, night_robe, nb_pre * (0.56 + 0.42 * max(bright_robe_mask, blue_hi)) * mix(1.0, 0.70, nak));
 	}
 
 	float orm_flag = float(use_orm);

@@ -13,6 +13,8 @@ class_name WuxiaChineseBuildingKit
 const Batcher = preload("res://scripts/crpg/wuxia_material_batcher.gd")
 static var _GLB_CACHE: Dictionary = {}
 static var _CUR_BATCH: Dictionary = {}
+# 2026-12-04 美术质感轮开关（场景按 --polish-off 设成 false，出改前对比图用）
+static var ART_POLISH: bool = true
 static var _SHADOW_TEX: GradientTexture2D = null
 static var _SHADOW_VCOL_MAT: StandardMaterial3D = null
 
@@ -140,23 +142,25 @@ static func _append_cyl_to_st(st: SurfaceTool, xf: Transform3D, r_top: float, r_
 		var p_b1: Vector3 = xf * Vector3(ca1 * r_bot, -hh, sa1 * r_bot)
 		var n0: Vector3 = (nb * Vector3(ca0, 0.0, sa0)).normalized()
 		var n1: Vector3 = (nb * Vector3(ca1, 0.0, sa1)).normalized()
-		# Side quad (2 tris)
+		# Side quad (2 tris). Godot front faces are clockwise, same as _append_box_to_st:
+		# the old order was counter-clockwise, so batched barrels/posts rendered inside-out
+		# (outer wall culled, downward-facing bottom cap seen from above = black "jar mouth" ovals).
 		st.set_normal(n0); st.set_uv(Vector2(u0, 0.0)); st.add_vertex(p_t0)
+		st.set_normal(n1); st.set_uv(Vector2(u1, 1.0)); st.add_vertex(p_b1)
 		st.set_normal(n1); st.set_uv(Vector2(u1, 0.0)); st.add_vertex(p_t1)
-		st.set_normal(n1); st.set_uv(Vector2(u1, 1.0)); st.add_vertex(p_b1)
 		st.set_normal(n0); st.set_uv(Vector2(u0, 0.0)); st.add_vertex(p_t0)
-		st.set_normal(n1); st.set_uv(Vector2(u1, 1.0)); st.add_vertex(p_b1)
 		st.set_normal(n0); st.set_uv(Vector2(u0, 1.0)); st.add_vertex(p_b0)
+		st.set_normal(n1); st.set_uv(Vector2(u1, 1.0)); st.add_vertex(p_b1)
 		# Top cap
 		if r_top > 0.002:
 			st.set_normal(n_up); st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(c_top)
-			st.set_normal(n_up); st.set_uv(Vector2(0.5 + ca1 * 0.5, 0.5 + sa1 * 0.5)); st.add_vertex(p_t1)
 			st.set_normal(n_up); st.set_uv(Vector2(0.5 + ca0 * 0.5, 0.5 + sa0 * 0.5)); st.add_vertex(p_t0)
+			st.set_normal(n_up); st.set_uv(Vector2(0.5 + ca1 * 0.5, 0.5 + sa1 * 0.5)); st.add_vertex(p_t1)
 		# Bottom cap
 		if r_bot > 0.002:
 			st.set_normal(n_dn); st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(c_bot)
-			st.set_normal(n_dn); st.set_uv(Vector2(0.5 + ca0 * 0.5, 0.5 + sa0 * 0.5)); st.add_vertex(p_b0)
 			st.set_normal(n_dn); st.set_uv(Vector2(0.5 + ca1 * 0.5, 0.5 + sa1 * 0.5)); st.add_vertex(p_b1)
+			st.set_normal(n_dn); st.set_uv(Vector2(0.5 + ca0 * 0.5, 0.5 + sa0 * 0.5)); st.add_vertex(p_b0)
 
 
 static func _canonical_cut_tile(tex_key: String, world_tile_m: float) -> float:
@@ -778,6 +782,46 @@ static func _add_cellar_wall_torch(
 	c_pl.position = fl_base + dir_n * 0.42
 	parent.add_child(c_pl)
 	lights_arr.append({"light": c_pl, "base": 1.85, "floor": floor_tag})
+
+
+## 落地三足铁火盆（美术质感轮）：铁盆 + 炭床 + 三簇火焰 + 一盏暖色点光，全部合批
+static func _add_cellar_brazier(
+	parent: Node3D,
+	lights_arr: Array,
+	pos: Vector3,
+	mat_iron: Material,
+	mat_coal: Material,
+	mat_flame_outer: Material,
+	mat_flame_core: Material
+) -> void:
+	for li in range(3):
+		var ang: float = TAU * float(li) / 3.0 + 0.35
+		var leg_off := Vector3(cos(ang), 0.0, sin(ang)) * 0.24
+		var tilt_axis_deg: float = rad_to_deg(ang)
+		_add_prop_cyl(parent, pos + leg_off + Vector3(0.0, 0.30, 0.0), 0.026, 0.032, 0.62, mat_iron, Vector3(0.0, -tilt_axis_deg, 9.0), 6)
+	_add_prop_cyl(parent, pos + Vector3(0.0, 0.10, 0.0), 0.30, 0.30, 0.035, mat_iron, Vector3.ZERO, 10)
+	var bowl_c: Vector3 = pos + Vector3(0.0, 0.70, 0.0)
+	_add_prop_cyl(parent, bowl_c, 0.36, 0.20, 0.22, mat_iron, Vector3.ZERO, 12)
+	_add_prop_cyl(parent, bowl_c + Vector3(0.0, 0.12, 0.0), 0.40, 0.38, 0.045, mat_iron, Vector3.ZERO, 12)
+	_add_prop_cyl(parent, bowl_c + Vector3(0.0, 0.12, 0.0), 0.31, 0.31, 0.05, mat_coal, Vector3.ZERO, 10)
+	for fi in range(3):
+		var fa: float = TAU * float(fi) / 3.0
+		var f_off := Vector3(cos(fa), 0.0, sin(fa)) * 0.11
+		var fh: float = 0.40 + 0.08 * float(fi)
+		_add_prop_cyl(parent, bowl_c + f_off + Vector3(0.0, 0.15 + fh * 0.5, 0.0), 0.02, 0.13, fh, mat_flame_outer, Vector3.ZERO, 8)
+		_add_prop_cyl(parent, bowl_c + f_off + Vector3(0.0, 0.15 + fh * 0.42, 0.0), 0.01, 0.07, fh * 0.78, mat_flame_core, Vector3.ZERO, 8)
+	var b_pl := OmniLight3D.new()
+	b_pl.name = "CellarBrazierLight"
+	b_pl.light_color = Color(1.0, 0.60, 0.28)
+	b_pl.light_energy = 3.2
+	b_pl.omni_range = 7.5
+	b_pl.omni_attenuation = 1.35
+	b_pl.shadow_enabled = false
+	b_pl.light_specular = 0.35
+	b_pl.visible = false
+	b_pl.position = bowl_c + Vector3(0.0, 0.75, 0.0)
+	parent.add_child(b_pl)
+	lights_arr.append({"light": b_pl, "base": 3.2, "floor": -1})
 
 
 ## Hero-quality Cheng Iron-Bound Strongbox (徽州程氏铁箍密箱) — all geometry auto-batched into 0 extra MeshInstance3Ds!
@@ -2770,10 +2814,12 @@ static func _populate_interior(
 				# Sculpted forged-iron cellar wall torch sconces (restrained atmospheric firelight pools — ZERO orange blowout!)
 				var mat_flame_outer := batcher.get_solid_mat(Color(1.0, 0.46, 0.12), 0.28, Color(1.0, 0.42, 0.08), 2.10)
 				var mat_flame_core := batcher.get_solid_mat(Color(1.0, 0.88, 0.48), 0.18, Color(1.0, 0.76, 0.30), 2.65)
+				# 美术质感轮：北墙火把从 2.08m 降到 1.62m，战斗机位下不再被顶部回合条挡住
+				var torch_y: float = 1.62 if ART_POLISH else 2.08
 				for sc_info in [
-					[Vector3(-35.5, cy + 2.08, 19.28), Vector3(0.0, 0.0, 1.0), Color(1.0, 0.58, 0.24)],
-					[Vector3(-27.2, cy + 2.08, 19.28), Vector3(0.0, 0.0, 1.0), Color(1.0, 0.58, 0.24)],
-					[Vector3(-21.2, cy + 2.08, 19.28), Vector3(0.0, 0.0, 1.0), Color(1.0, 0.56, 0.22)],
+					[Vector3(-35.5, cy + torch_y, 19.28), Vector3(0.0, 0.0, 1.0), Color(1.0, 0.58, 0.24)],
+					[Vector3(-27.2, cy + torch_y, 19.28), Vector3(0.0, 0.0, 1.0), Color(1.0, 0.58, 0.24)],
+					[Vector3(-21.2, cy + torch_y, 19.28), Vector3(0.0, 0.0, 1.0), Color(1.0, 0.56, 0.22)],
 					[Vector3(-32.5, cy + 2.08, 32.72), Vector3(0.0, 0.0, -1.0), Color(1.0, 0.60, 0.26)],
 					[Vector3(-22.5, cy + 2.08, 32.72), Vector3(0.0, 0.0, -1.0), Color(1.0, 0.58, 0.24)],
 					[Vector3(-16.2, cy + 2.05, 24.16), Vector3(0.0, 0.0, 1.0), Color(1.0, 0.56, 0.22)],
@@ -2782,6 +2828,11 @@ static func _populate_interior(
 						pc, lights_arr, sc_info[0] as Vector3, sc_info[1] as Vector3,
 						mat_iron_cellar, mat_walnut, mat_flame_outer, mat_flame_core, sc_info[2] as Color
 					)
+				# 美术质感轮：两只落地铁火盆，让地窖的光有看得见的来源（光照到人物，地窖战人物不再发灰）
+				if ART_POLISH:
+					var mat_coal := batcher.get_solid_mat(Color(0.16, 0.05, 0.03), 0.92, Color(1.0, 0.30, 0.06), 1.7)
+					for bz_pos: Vector3 in [Vector3(-34.4, cy, 22.15), Vector3(-20.85, cy, 28.9)]:
+						_add_cellar_brazier(pc, lights_arr, bz_pos, mat_iron_cellar, mat_coal, mat_flame_outer, mat_flame_core)
 				# Balanced central + west cellar warm firelight fills (0 extra meshes, floor=-1 gated, eliminates crushed black floor & reveals stone/barrel depth!)
 				var cel_mid_lt := OmniLight3D.new()
 				cel_mid_lt.name = "CellarCenterWarmFill"
@@ -3466,6 +3517,7 @@ static func _populate_interior(
 			var wg_wpos_world: Vector3 = root_xf * (Vector3(0.0, plinth_h, 0.0) + wg_water_mi.position)
 			var wg_wmat := ShaderMaterial.new()
 			wg_wmat.shader = load("res://shaders/wuxia_water_emerald.gdshader")
+			wg_wmat.set_shader_parameter("refl_soften", 1.0 if WuxiaChineseBuildingKit.ART_POLISH else 0.0)
 			wg_wmat.set_shader_parameter("shallow_col", Color(0.055, 0.20, 0.19))
 			wg_wmat.set_shader_parameter("mid_col", Color(0.024, 0.11, 0.12))
 			wg_wmat.set_shader_parameter("deep_col", Color(0.008, 0.042, 0.058))

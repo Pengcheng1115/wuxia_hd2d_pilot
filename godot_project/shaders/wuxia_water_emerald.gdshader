@@ -27,7 +27,10 @@ uniform float canal_half_width = 7.5;
 uniform float canal_axis_x = 0.0;      // 0.0 = N-S canal (banks on X), 1.0 = E-W sluice (banks on Z)
 uniform float sluice_indoor = 0.0;     // 1.0 = indoor recessed Mohist sluice trough
 uniform float flower_boat_refl = 0.0;  // 1.0 = Yanyu Grand Canal with Tingyue Flower Boat reflections
-uniform int water_style_mode = 2;      // Default 2 = Option B (水墨青澜 · 经典 HD-2D 横波叠浪); 0=legacy comparison only
+uniform int water_style_mode = 2;
+// 2026-12-04 美术质感轮：1.0 = 反光柔化。横波笔触（反照率）不变，只让参与打光的法线变缓、粗糙度变高，
+// 天空/月光反射不再碎成一块块白斑；夜里再压一点镜面。0.0 = 原样（--polish-off）。
+uniform float refl_soften : hint_range(0.0, 1.0) = 0.0;      // Default 2 = Option B (水墨青澜 · 经典 HD-2D 横波叠浪); 0=legacy comparison only
 
 vec2 hash22(vec2 p) {
 	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
@@ -200,6 +203,7 @@ void fragment() {
 
 		// Clean stylized ripple normal (expressive facets without noisy muddy blobs)
 		float n_amp = (water_style_mode == 1) ? 2.6 : 2.9;
+		n_amp *= mix(1.0, 0.55, clamp(refl_soften, 0.0, 1.0));
 		vec3 wn2 = normalize(vec3(sl2.x * n_amp, 1.0, sl2.y * n_amp));
 		vec3 vn2 = normalize((VIEW_MATRIX * vec4(wn2, 0.0)).xyz);
 		NORMAL = vn2;
@@ -229,9 +233,10 @@ void fragment() {
 		vec3 body_sheen2 = mix(vec3(0.0), vec3(0.032, 0.072, 0.122), night_gate) * (0.35 + 0.65 * fres2) * mix(1.0, 0.35, is_sluice2);
 
 		ALBEDO = col2;
-		ROUGHNESS = mix(0.15, 0.50, foam_m2);
+		float rs2 = clamp(refl_soften, 0.0, 1.0);
+		ROUGHNESS = mix(mix(0.15, 0.30, rs2), 0.50, foam_m2);
 		METALLIC = 0.02;
-		SPECULAR = 0.54;
+		SPECULAR = mix(0.54, mix(0.50, 0.36, dusk), rs2);
 		EMISSION = glint2 * (spk2 * mix(0.22, 0.52, dusk)) + night_lantern_emit + night_boat_red + body_sheen2;
 	} else {
 		float h = sample_wave_height(wp.xz, t);
