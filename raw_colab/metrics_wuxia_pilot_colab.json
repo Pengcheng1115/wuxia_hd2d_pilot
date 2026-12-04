@@ -1,0 +1,329 @@
+{
+  "status": "ok",
+  "timings_s": {
+    "env_setup_s": 5.08,
+    "shape_load_s": 39.14,
+    "paint_load_s": 16.56,
+    "total_s": 1110.96
+  },
+  "models_3d": {
+    "wuxia_paifang": {
+      "image": "wuxia_paifang.png",
+      "target_faces": 22000,
+      "rgba_opaque_pct": 37.34,
+      "shape_s": 105.86,
+      "dense_faces": 676356,
+      "dense_verts": 338124,
+      "decimated_faces": 22000,
+      "decimated_verts": 10944,
+      "paint_s": 61.66,
+      "glb": "hy3d_wuxia_paifang_raw.glb",
+      "file_bytes": 2377400,
+      "sha256": "8d1028abd81bb302a93b16437d50aaa8ecb8156e25a1aec86a9a728b15f420b3",
+      "faces": 22000,
+      "verts": 18891,
+      "texture": {
+        "hy3d_wuxia_paifang_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_paifang_raw_metallic-hy3d_wuxia_paifang_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_pine_rock": {
+      "image": "wuxia_pine_rock.png",
+      "target_faces": 20000,
+      "rgba_opaque_pct": 26.76,
+      "shape_s": 105.76,
+      "dense_faces": 981448,
+      "dense_verts": 490501,
+      "decimated_faces": 20000,
+      "decimated_verts": 9776,
+      "paint_s": 59.02,
+      "glb": "hy3d_wuxia_pine_rock_raw.glb",
+      "file_bytes": 1941296,
+      "sha256": "2b172c1d20c3ec754b45cede4eb05f731519b3ea86180e9f86eb4c5a03489dd0",
+      "faces": 20000,
+      "verts": 17385,
+      "texture": {
+        "hy3d_wuxia_pine_rock_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_pine_rock_raw_metallic-hy3d_wuxia_pine_rock_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_inn": {
+      "image": "wuxia_inn.png",
+      "target_faces": 26000,
+      "rgba_opaque_pct": 52.22,
+      "shape_s": 107.78,
+      "dense_faces": 2386012,
+      "dense_verts": 1192731,
+      "decimated_faces": 26000,
+      "decimated_verts": 12698,
+      "paint_s": 66.29,
+      "glb": "hy3d_wuxia_inn_raw.glb",
+      "file_bytes": 2718752,
+      "sha256": "7f0222cb03e458a83b2cbd7710a84729c1cb232764a82cc47fa6cc2f1ac5fd3b",
+      "faces": 26000,
+      "verts": 26068,
+      "texture": {
+        "hy3d_wuxia_inn_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_inn_raw_metallic-hy3d_wuxia_inn_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_pavilion": {
+      "image": "wuxia_pavilion.png",
+      "target_faces": 22000,
+      "rgba_opaque_pct": 36.02,
+      "shape_s": 106.98,
+      "dense_faces": 1631074,
+      "dense_verts": 815284,
+      "decimated_faces": 22000,
+      "decimated_verts": 10740,
+      "paint_s": 62.76,
+      "glb": "hy3d_wuxia_pavilion_raw.glb",
+      "file_bytes": 2392596,
+      "sha256": "f1339b0fb76d8cce29d65d6f0a6e23d629d43f60bbf8d87b75fecbd44cb2d25a",
+      "faces": 22000,
+      "verts": 19052,
+      "texture": {
+        "hy3d_wuxia_pavilion_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_pavilion_raw_metallic-hy3d_wuxia_pavilion_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_bridge": {
+      "image": "wuxia_bridge.png",
+      "target_faces": 22000,
+      "rgba_opaque_pct": 29.71,
+      "shape_s": 101.38,
+      "dense_faces": 817852,
+      "dense_verts": 408862,
+      "decimated_faces": 22000,
+      "decimated_verts": 10940,
+      "paint_s": 60.95,
+      "glb": "hy3d_wuxia_bridge_raw.glb",
+      "file_bytes": 1861148,
+      "sha256": "6f0a1b84e01337eafead51a3eb063f3f3d20a271b6a5eff76085cd56b906968e",
+      "faces": 22000,
+      "verts": 16792,
+      "texture": {
+        "hy3d_wuxia_bridge_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_bridge_raw_metallic-hy3d_wuxia_bridge_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_wuguan": {
+      "image": "wuxia_wuguan.png",
+      "target_faces": 26000,
+      "rgba_opaque_pct": 49.07,
+      "shape_s": 102.76,
+      "dense_faces": 1639012,
+      "dense_verts": 819479,
+      "decimated_faces": 26000,
+      "decimated_verts": 12972,
+      "paint_s": 64.65,
+      "glb": "hy3d_wuxia_wuguan_raw.glb",
+      "file_bytes": 2439800,
+      "sha256": "9944f91a23dbcc814e1db712ac67796351eeb524e90f8f425a80f677863e2dcc",
+      "faces": 26000,
+      "verts": 22163,
+      "texture": {
+        "hy3d_wuxia_wuguan_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_wuguan_raw_metallic-hy3d_wuxia_wuguan_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_house_a": {
+      "image": "wuxia_house_a.png",
+      "target_faces": 24000,
+      "rgba_opaque_pct": 61.99,
+      "shape_s": 106.49,
+      "dense_faces": 2418954,
+      "dense_verts": 1209253,
+      "decimated_faces": 24000,
+      "decimated_verts": 11756,
+      "paint_s": 62.48,
+      "glb": "hy3d_wuxia_house_a_raw.glb",
+      "file_bytes": 2555660,
+      "sha256": "ff55e84ba372137d3020345809fde245de383b5a2d54702c695aba5c202ddd81",
+      "faces": 24000,
+      "verts": 23296,
+      "texture": {
+        "hy3d_wuxia_house_a_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_house_a_raw_metallic-hy3d_wuxia_house_a_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_shop": {
+      "image": "wuxia_shop.png",
+      "target_faces": 22000,
+      "rgba_opaque_pct": 55.87,
+      "shape_s": 106.03,
+      "dense_faces": 2829632,
+      "dense_verts": 1414338,
+      "decimated_faces": 22000,
+      "decimated_verts": 10510,
+      "paint_s": 63.58,
+      "glb": "hy3d_wuxia_shop_raw.glb",
+      "file_bytes": 2181680,
+      "sha256": "1c3312f628c84e63b9e86159e795571d6176c3d47e7a0463f1e0ef85f61bd9ef",
+      "faces": 22000,
+      "verts": 23119,
+      "texture": {
+        "hy3d_wuxia_shop_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_shop_raw_metallic-hy3d_wuxia_shop_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_bamboo_clump": {
+      "image": "wuxia_bamboo_clump.png",
+      "target_faces": 20000,
+      "rgba_opaque_pct": 41.49,
+      "shape_s": 105.32,
+      "dense_faces": 2567312,
+      "dense_verts": 1282810,
+      "decimated_faces": 20000,
+      "decimated_verts": 9130,
+      "paint_s": 69.18,
+      "glb": "hy3d_wuxia_bamboo_clump_raw.glb",
+      "file_bytes": 2367560,
+      "sha256": "13dd2cf54fa52ff3c4faaa30f0e05c11a4d02b5d856428946f2e5db2d85fc841",
+      "faces": 20000,
+      "verts": 22822,
+      "texture": {
+        "hy3d_wuxia_bamboo_clump_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_bamboo_clump_raw_metallic-hy3d_wuxia_bamboo_clump_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_willow": {
+      "image": "wuxia_willow.png",
+      "target_faces": 22000,
+      "rgba_opaque_pct": 44.28,
+      "shape_s": 105.71,
+      "dense_faces": 2805324,
+      "dense_verts": 1401412,
+      "decimated_faces": 22000,
+      "decimated_verts": 9688,
+      "paint_s": 77.53,
+      "glb": "hy3d_wuxia_willow_raw.glb",
+      "file_bytes": 3206860,
+      "sha256": "a99e7a603ff1607aaaaa4402230c41cf24e2a8e19a66bafa10b1cbd8c30e9f4d",
+      "faces": 22000,
+      "verts": 28461,
+      "texture": {
+        "hy3d_wuxia_willow_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_willow_raw_metallic-hy3d_wuxia_willow_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_lantern_post": {
+      "image": "wuxia_lantern_post.png",
+      "target_faces": 16000,
+      "rgba_opaque_pct": 18.95,
+      "shape_s": 103.42,
+      "dense_faces": 403666,
+      "dense_verts": 201809,
+      "decimated_faces": 16000,
+      "decimated_verts": 7978,
+      "paint_s": 55.84,
+      "glb": "hy3d_wuxia_lantern_post_raw.glb",
+      "file_bytes": 2040380,
+      "sha256": "3a736849bf43aee2f8b4c8a608e76368befade8e961edeb69d0f385aaea3dc5d",
+      "faces": 16000,
+      "verts": 11288,
+      "texture": {
+        "hy3d_wuxia_lantern_post_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_lantern_post_raw_metallic-hy3d_wuxia_lantern_post_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "wuxia_dock_boat": {
+      "image": "wuxia_dock_boat.png",
+      "target_faces": 18000,
+      "rgba_opaque_pct": 27.16,
+      "shape_s": 105.35,
+      "dense_faces": 448100,
+      "dense_verts": 224043,
+      "decimated_faces": 18000,
+      "decimated_verts": 8994,
+      "paint_s": 58.33,
+      "glb": "hy3d_wuxia_dock_boat_raw.glb",
+      "file_bytes": 1337196,
+      "sha256": "9b32cee11980950784a2c302ab1da67c4715a7ee52f4a5d53854feac05f29066",
+      "faces": 18000,
+      "verts": 11785,
+      "texture": {
+        "hy3d_wuxia_dock_boat_raw": [
+          1024,
+          1024
+        ],
+        "hy3d_wuxia_dock_boat_raw_metallic-hy3d_wuxia_dock_boat_raw_roughness": [
+          1024,
+          1024
+        ]
+      }
+    }
+  },
+  "hy310_env_reused": true,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "torch": "2.5.1+cu124"
+  }
+}
