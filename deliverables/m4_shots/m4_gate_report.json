@@ -1,0 +1,15 @@
+{
+  "all_6_bugs_verified": true,
+  "bug1_fixed": true,
+  "bug1_offscreen_bars_clamped": 0,
+  "bug1_offscreen_pointers_active": 4,
+  "bug2_active_unit_cutaway_ok": true,
+  "bug3_astar_pathfinding_ok": true,
+  "bug3_path_waypoints": 4,
+  "bug4_stale_error_cleared": true,
+  "bug5_range_ring_radius_m": 2.4,
+  "bug5_range_ring_readable": true,
+  "bug6_dos2_prediction_ok": true,
+  "bug6_pred_dmg": 14,
+  "universal_tactical_slots": 3
+}

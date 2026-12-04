@@ -1,0 +1,21 @@
+{
+  "font_qa": {
+    "font": "godot_project\\assets\\fonts\\LXGWWenKaiGB-Medium.ttf",
+    "font_glyph_count": 46926,
+    "checked_files": [
+      "godot_project\\data\\crpg_ch1_yanyu.json",
+      "godot_project\\scripts\\crpg\\wuxia_faction_system.gd",
+      "godot_project\\scripts\\crpg\\wuxia_yanyu_blueprint.gd",
+      "godot_project\\scripts\\crpg\\wuxia_yanyu_chunk_builder.gd",
+      "godot_project\\scripts\\crpg\\wuxia_quest_log.gd",
+      "godot_project\\scripts\\crpg\\wuxia_crpg_items.gd",
+      "godot_project\\scripts\\crpg\\wuxia_crpg_menus_ui.gd",
+      "godot_project\\scripts\\crpg\\crpg_world_map_ui.gd"
+    ],
+    "unique_non_ascii_chars": 1672,
+    "missing_count": 0,
+    "missing_chars": [],
+    "missing_by_file": {},
+    "ok": true
+  }
+}

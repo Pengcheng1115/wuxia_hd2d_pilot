@@ -1,0 +1,184 @@
+{
+  "portraits": [
+    {
+      "id": "master_zhou",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\characters\\portraits\\master_zhou_portrait.png",
+      "rc": 1,
+      "dt": 3.4,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "qian_suanpan",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\characters\\portraits\\qian_suanpan_portrait.png",
+      "rc": 1,
+      "dt": 3.6,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "innkeeper_sun",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\characters\\portraits\\innkeeper_sun_portrait.png",
+      "rc": 1,
+      "dt": 3.7,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "waiter_xiaoer",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\characters\\portraits\\waiter_xiaoer_portrait.png",
+      "rc": 1,
+      "dt": 3.8,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "apothecary_chen",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\characters\\portraits\\apothecary_chen_portrait.png",
+      "rc": 1,
+      "dt": 3.4,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "boatman_wu",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\characters\\portraits\\boatman_wu_portrait.png",
+      "rc": 1,
+      "dt": 3.4,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    }
+  ],
+  "sprites": [
+    {
+      "id": "luqingshuang",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\luqingshuang.png",
+      "rc": 1,
+      "dt": 11.5,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "huasanye",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\huasanye.png",
+      "rc": 1,
+      "dt": 11.9,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "shenjuan",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\shenjuan.png",
+      "rc": 1,
+      "dt": 12.4,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "subanxia",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\subanxia.png",
+      "rc": 1,
+      "dt": 13.5,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "qian_suanpan",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\qian_suanpan.png",
+      "rc": 1,
+      "dt": 3.6,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "boss_cao",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\boss_cao.png",
+      "rc": 1,
+      "dt": 6.2,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "spy_archer",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\spy_archer.png",
+      "rc": 1,
+      "dt": 6.7,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "salt_bandit",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\salt_bandit.png",
+      "rc": 1,
+      "dt": 7.7,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "master_zhou",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\master_zhou.png",
+      "rc": 1,
+      "dt": 3.4,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "innkeeper_sun",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\innkeeper_sun.png",
+      "rc": 1,
+      "dt": 3.4,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "waiter_xiaoer",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\waiter_xiaoer.png",
+      "rc": 1,
+      "dt": 3.7,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "apothecary_chen",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\apothecary_chen.png",
+      "rc": 1,
+      "dt": 4.2,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "boatman_wu",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\tools\\prologue_raw\\sprites_5view\\boatman_wu.png",
+      "rc": 1,
+      "dt": 4.3,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    }
+  ],
+  "cgs": [
+    {
+      "id": "cg_prologue_02_hanya_fire",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\cg\\cg_prologue_02_hanya_fire.png",
+      "rc": 1,
+      "dt": 5.1,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "cg_prologue_01_corpse_mist",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\cg\\cg_prologue_01_corpse_mist.png",
+      "rc": 1,
+      "dt": 5.5,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    },
+    {
+      "id": "cg_prologue_03_night_boat",
+      "ok": false,
+      "out": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\cg\\cg_prologue_03_night_boat.png",
+      "rc": 1,
+      "dt": 6.0,
+      "err": "Error (api_error): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \nHTTP status: 402\nFix:\n  - Review the server message and retry with --debug if more response detail is needed\nDetails:\n  {\n    \"code\": \"payment_required\"\n  }\n"
+    }
+  ]
+}

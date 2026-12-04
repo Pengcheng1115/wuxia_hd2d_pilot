@@ -1,0 +1,13 @@
+{
+  "all_m4b_gates_passed": true,
+  "archer_ranged_ai_ok": true,
+  "auto_approach_and_attack_ok": true,
+  "auto_approach_waypoints": 5,
+  "b2_8slot_icons_loaded": 8,
+  "free_move_credit_0ap_ok": true,
+  "living_npcs_count": 35,
+  "round1_4ap_ok": true,
+  "round1_start_ap": 4,
+  "screen_box_pick_chest_ok": true,
+  "sfx_bank_loaded": 15
+}

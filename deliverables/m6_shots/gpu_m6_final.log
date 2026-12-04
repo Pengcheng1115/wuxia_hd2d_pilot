@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_00_cold_start_default.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_01_quest_log_live.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_02_huasanye_recruit_dialogue.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_03_party_4heroes_explore.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_04_party_roster_modal.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_05_inn_reserve_companion.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_06_4hero_battle_huasanye_turn.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_06b_huasanye_skill_vfx.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_07_inn2f_battle_encounter.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_08_cellar_battle_encounter.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_09b_corpse_alt_and_dead_block.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_09a_corpse_fallback_loot.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_09_npc_fallback_quest_log.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_10_save_load_audio_modal.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_11_party_defeat_load_modal.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_12_ferry_ending_cg.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_13a_night_4hero_plaza.png
+M3_CAPTURED: E:/Antigravity_Projects/wuxia_hd2d_pilot/godot_project/../deliverables/m6_shots/m6_13b_night_inn_reserve.png
+M6_GATE_REPORT: {"all_m6_gates_passed":true,"audio_tracks_7_ok":true,"btl_4hero_ok":true,"cellar_encounter_ok":true,"defeat_modal_ok":true,"explore_avg_fps":185.7,"ferry_cg_ok":true,"hua_recruited_ok":true,"inn2f_encounter_ok":true,"mesh_after_encounters":721,"mesh_after_recruit":683,"mesh_before":682,"mesh_peak_cellar_live":759,"night_reserve_ok":true,"npc_fallback_ok":true,"quest_modal_ok":true,"rejoin_4_ok":true,"reserve_swap_ok":true,"reserve_visible_in_inn":true,"roster_modal_ok":true,"save_load_roundtrip_ok":true,"save_modal_ok":true,"zero_orphan_bars_ok":true}

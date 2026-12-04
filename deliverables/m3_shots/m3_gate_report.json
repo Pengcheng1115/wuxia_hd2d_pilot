@@ -1,0 +1,51 @@
+{
+  "avg_fps": 64.4,
+  "batch_stats": {
+    "input_boxes": 379,
+    "merged_meshes": 151
+  },
+  "cellar_seamless_verified": true,
+  "chunks_loaded": 1,
+  "cutaway_buildings_total": 12,
+  "cutaway_buildings_verified": 12,
+  "cutaway_verified_ids": [
+    "inn_drunken_moon",
+    "wuguan_qingfeng",
+    "apothecary_cellar",
+    "teahouse_tingyu",
+    "pawnshop_jubao",
+    "smithy_qingxi",
+    "escort_agency_old",
+    "salt_warehouse_east",
+    "silk_emporium",
+    "cheng_manor_hall",
+    "river_shrine",
+    "watermill_workshop"
+  ],
+  "draw_calls": 328.0,
+  "edge_connectors_count": 4,
+  "enemies_count": 4,
+  "inn_2f_seamless_verified": true,
+  "locomotion_gate": {
+    "ally_min_sep_m": 0.56,
+    "ally_peak_speed_mps": 2.58,
+    "ally_stop_speed_mps": 1.54,
+    "distinct_8dir_rows_seen": 4,
+    "leader_avg_speed_mps": 2.92
+  },
+  "low_01pct_fps": 39.9,
+  "low_1pct_fps": 47.9,
+  "m3_combat_vfx_verified": true,
+  "m3_nohud_bases_saved": true,
+  "map_size_m": [
+    220,
+    220
+  ],
+  "max_frame_ms": 25.06,
+  "max_screen_fade": 0.0,
+  "overlap_errors": 0,
+  "party_count": 3,
+  "portraits_loaded": 18,
+  "primitives": 145437.0,
+  "town_npcs_count": 14
+}

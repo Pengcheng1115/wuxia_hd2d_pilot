@@ -1,0 +1,25 @@
+{
+  "avg_fps": 89.2,
+  "battle_active": true,
+  "draw_calls": 523.0,
+  "enemies_count": 4,
+  "foliage_v2_active": true,
+  "interiors_verified": [
+    "inn_1f",
+    "inn_2f",
+    "wuguan_hall",
+    "shop_cellar"
+  ],
+  "locomotion_gate": {
+    "ally_min_sep_m": 0.64,
+    "ally_peak_speed_mps": 2.44,
+    "ally_stop_speed_mps": 0.12,
+    "distinct_8dir_rows_seen": 4,
+    "leader_avg_speed_mps": 2.56
+  },
+  "low_1pct_fps": 62.7,
+  "party_count": 3,
+  "portraits_loaded": 18,
+  "primitives": 666101.0,
+  "town_npcs_count": 2
+}

@@ -1,0 +1,96 @@
+{
+  "all_m6_gates_passed": false,
+  "audio_tracks_7_ok": true,
+  "btl_4hero_ok": true,
+  "cellar_encounter_ok": true,
+  "defeat_modal_ok": true,
+  "explore_avg_fps": 26.6,
+  "exposure_checked": 11,
+  "exposure_fails": [],
+  "exposure_floor_ok": true,
+  "exposure_per_shot": {
+    "m6_00_cold_start_default.png": {
+      "dark_ratio": 0.0,
+      "floor": 0.16,
+      "mean_luma": 0.343,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_02_huasanye_recruit_dialogue.png": {
+      "dark_ratio": 0.004,
+      "floor": 0.16,
+      "mean_luma": 0.323,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_03_party_4heroes_explore.png": {
+      "dark_ratio": 0.0,
+      "floor": 0.16,
+      "mean_luma": 0.34,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_05_inn_reserve_companion.png": {
+      "dark_ratio": 0.0,
+      "floor": 0.24,
+      "mean_luma": 0.304,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_06_4hero_battle_huasanye_turn.png": {
+      "dark_ratio": 0.012,
+      "floor": 0.16,
+      "mean_luma": 0.316,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_06b_huasanye_skill_vfx.png": {
+      "dark_ratio": 0.012,
+      "floor": 0.16,
+      "mean_luma": 0.318,
+      "roi_blowout_pct": 0.35
+    },
+    "m6_07_inn2f_battle_encounter.png": {
+      "dark_ratio": 0.012,
+      "floor": 0.24,
+      "mean_luma": 0.29,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_08_cellar_battle_encounter.png": {
+      "dark_ratio": 0.062,
+      "floor": 0.24,
+      "mean_luma": 0.246,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_09b_corpse_alt_and_dead_block.png": {
+      "dark_ratio": 0.0,
+      "floor": 0.16,
+      "mean_luma": 0.34,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_13a_night_4hero_plaza.png": {
+      "dark_ratio": 0.039,
+      "floor": 0.16,
+      "mean_luma": 0.206,
+      "roi_blowout_pct": 0.0
+    },
+    "m6_13b_night_inn_reserve.png": {
+      "dark_ratio": 0.007,
+      "floor": 0.24,
+      "mean_luma": 0.278,
+      "roi_blowout_pct": 0.0
+    }
+  },
+  "ferry_cg_ok": true,
+  "hua_recruited_ok": true,
+  "inn2f_encounter_ok": true,
+  "mesh_after_encounters": 710,
+  "mesh_after_recruit": 686,
+  "mesh_before": 685,
+  "mesh_peak_cellar_live": 732,
+  "night_reserve_ok": true,
+  "npc_fallback_ok": true,
+  "quest_modal_ok": true,
+  "rejoin_4_ok": true,
+  "reserve_swap_ok": true,
+  "reserve_visible_in_inn": true,
+  "roster_modal_ok": true,
+  "save_load_roundtrip_ok": true,
+  "save_modal_ok": true,
+  "zero_orphan_bars_ok": true
+}

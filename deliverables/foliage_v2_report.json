@@ -1,0 +1,23 @@
+[
+  {
+    "name": "wuxia_willow_v2",
+    "glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_willow_v2.glb",
+    "preview": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\deliverables\\turntables\\wuxia_willow_v2_preview.png",
+    "tris": 6868,
+    "height_m": 7.22
+  },
+  {
+    "name": "wuxia_bamboo_v2",
+    "glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_bamboo_v2.glb",
+    "preview": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\deliverables\\turntables\\wuxia_bamboo_v2_preview.png",
+    "tris": 4183,
+    "height_m": 6.49
+  },
+  {
+    "name": "wuxia_pine_rock_v2",
+    "glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_pine_rock_v2.glb",
+    "preview": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\deliverables\\turntables\\wuxia_pine_rock_v2_preview.png",
+    "tris": 3017,
+    "height_m": 5.39
+  }
+]

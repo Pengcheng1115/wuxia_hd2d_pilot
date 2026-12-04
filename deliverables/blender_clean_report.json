@@ -1,0 +1,182 @@
+[
+  {
+    "name": "wuxia_inn",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 26000,
+    "final_tris": 26000,
+    "dims_m": [
+      8.67,
+      7.18,
+      8.6
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_inn.glb"
+  },
+  {
+    "name": "wuxia_pavilion",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 22000,
+    "final_tris": 22000,
+    "dims_m": [
+      5.79,
+      5.0,
+      5.8
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_pavilion.glb"
+  },
+  {
+    "name": "wuxia_paifang",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 22000,
+    "final_tris": 22000,
+    "dims_m": [
+      8.61,
+      2.31,
+      6.6
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_paifang.glb"
+  },
+  {
+    "name": "wuxia_pine_rock",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 1080,
+    "raw_tris": 20000,
+    "final_tris": 20000,
+    "dims_m": [
+      4.17,
+      2.04,
+      4.8
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_pine_rock.glb"
+  },
+  {
+    "name": "wuxia_bridge",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 22000,
+    "final_tris": 22000,
+    "dims_m": [
+      3.14,
+      8.31,
+      3.4
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_bridge.glb"
+  },
+  {
+    "name": "wuxia_wuguan",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 26000,
+    "final_tris": 26000,
+    "dims_m": [
+      9.05,
+      8.45,
+      7.6
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_wuguan.glb"
+  },
+  {
+    "name": "wuxia_house_a",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 24000,
+    "final_tris": 24000,
+    "dims_m": [
+      8.14,
+      6.64,
+      8.2
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_house_a.glb"
+  },
+  {
+    "name": "wuxia_shop",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 22000,
+    "final_tris": 22000,
+    "dims_m": [
+      6.41,
+      5.4,
+      5.2
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_shop.glb"
+  },
+  {
+    "name": "wuxia_bamboo_clump",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 20000,
+    "final_tris": 6500,
+    "dims_m": [
+      5.0,
+      4.83,
+      6.38
+    ],
+    "min_z": 0.017,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_bamboo_clump.glb"
+  },
+  {
+    "name": "wuxia_willow",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 22000,
+    "final_tris": 7500,
+    "dims_m": [
+      7.87,
+      6.5,
+      7.56
+    ],
+    "min_z": -0.1509,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_willow.glb"
+  },
+  {
+    "name": "wuxia_lantern_post",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 16000,
+    "final_tris": 4800,
+    "dims_m": [
+      1.19,
+      1.24,
+      3.11
+    ],
+    "min_z": -0.0005,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_lantern_post.glb"
+  },
+  {
+    "name": "wuxia_dock_boat",
+    "status": "ok",
+    "pbr_2048_normal": true,
+    "crown_fixed_faces": 0,
+    "raw_tris": 18000,
+    "final_tris": 18000,
+    "dims_m": [
+      2.26,
+      7.54,
+      2.2
+    ],
+    "min_z": 0.0,
+    "out_glb": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\wuxia_dock_boat.glb"
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "name": "wuxia_corpse_clue",
+    "tris": 504,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_corpse_clue.glb"
+  },
+  {
+    "name": "wuxia_courtyard_wall",
+    "tris": 108,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_courtyard_wall.glb"
+  },
+  {
+    "name": "wuxia_moon_gate",
+    "tris": 144,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_moon_gate.glb"
+  },
+  {
+    "name": "wuxia_market_stall",
+    "tris": 628,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_market_stall.glb"
+  },
+  {
+    "name": "wuxia_wine_banner",
+    "tris": 100,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_wine_banner.glb"
+  },
+  {
+    "name": "wuxia_stone_well",
+    "tris": 224,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_stone_well.glb"
+  },
+  {
+    "name": "wuxia_wuguan_rack",
+    "tris": 528,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_wuguan_rack.glb"
+  },
+  {
+    "name": "wuxia_herb_rack",
+    "tris": 548,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_herb_rack.glb"
+  },
+  {
+    "name": "wuxia_wharf_pier",
+    "tris": 472,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\props\\wuxia_wharf_pier.glb"
+  },
+  {
+    "name": "int_tavern_counter",
+    "tris": 2572,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\interiors\\int_tavern_counter.glb"
+  },
+  {
+    "name": "int_apothecary_counter",
+    "tris": 492,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\interiors\\int_apothecary_counter.glb"
+  },
+  {
+    "name": "int_banquet_table",
+    "tris": 592,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\interiors\\int_banquet_table.glb"
+  },
+  {
+    "name": "int_ink_screen",
+    "tris": 72,
+    "kb": 431.7
+  },
+  {
+    "name": "int_canopy_bed",
+    "tris": 272,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\interiors\\int_canopy_bed.glb"
+  },
+  {
+    "name": "int_scholar_desk",
+    "tris": 252,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\interiors\\int_scholar_desk.glb"
+  },
+  {
+    "name": "int_kitchen_hearth",
+    "tris": 380,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\interiors\\int_kitchen_hearth.glb"
+  },
+  {
+    "name": "int_herb_cabinet",
+    "tris": 386,
+    "kb": 207.5
+  },
+  {
+    "name": "int_cellar_vat",
+    "tris": 500,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\interiors\\int_cellar_vat.glb"
+  },
+  {
+    "name": "int_palace_lantern",
+    "tris": 100,
+    "path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\wuxia_hd2d_pilot\\godot_project\\assets\\models\\interiors\\int_palace_lantern.glb"
+  }
+]

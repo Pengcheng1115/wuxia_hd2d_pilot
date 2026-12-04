@@ -1,0 +1,17 @@
+{
+  "brush": {
+    "font": "MaShanZheng-Regular.ttf",
+    "unique_chars": 41,
+    "missing": []
+  },
+  "body": {
+    "font": "LXGWWenKaiGB-Medium.ttf",
+    "unique_chars": 252,
+    "missing": []
+  },
+  "num": {
+    "font": "Bitter-Bold.ttf",
+    "unique_chars": 18,
+    "missing": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "avg_fps": 60.1,
+  "battle_active": true,
+  "draw_calls": 264.0,
+  "enemies_count": 4,
+  "foliage_v2_active": true,
+  "low_1pct_fps": 51.5,
+  "party_count": 3,
+  "primitives": 426927.0
+}
