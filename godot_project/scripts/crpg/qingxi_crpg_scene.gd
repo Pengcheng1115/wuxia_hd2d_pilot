@@ -70,15 +70,19 @@ const HOSTILE_CONFRONT_DIALOGUES: Array[String] = [
 ]
 
 const UNIVERSAL_TACTICAL_MOVES: Array[String] = ["tactical_wine_flask", "tactical_heal_salve", "tactical_guard_qi", "parry_wait"]
-# Polish hotbar: 12 slots per row, paged rows (CRPG-style), so the bar keeps room as the move list grows.
-const HOTBAR_COLS := 12
-const HOTBAR_MIN_ROWS := 3
-const HOTBAR_KEY_LABELS: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="]
-const HOTBAR_KEYCODES: Array[int] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL]
+# Polish hotbar: 8 slots per row, paged rows (CRPG-style), so the bar keeps room as the move list grows.
+const HOTBAR_COLS := 8
+const HOTBAR_MIN_ROWS := 1
+const HOTBAR_KEY_LABELS: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8"]
+const HOTBAR_KEYCODES: Array[int] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8]
 var _hotbar_row: int = 0
 var _hotbar_row_count: int = HOTBAR_MIN_ROWS
 var _hotbar_slot_moves: Array[String] = []
 var _hotbar_row_lbl: Label = null
+var _hotbar_pager: Control = null
+var _combat_log_collapsed: bool = true
+var _combat_log_latest: Label = null
+var _combat_log_hd: Label = null
 
 const TACTICAL_RING_SHADER_PATH: String = "res://shaders/wuxia_tactical_ring.gdshader"
 const LEADER_WALK_SPEED: float = 3.25
@@ -1870,10 +1874,6 @@ func _build_camera_and_crpg_ui() -> void:
 	_combat_log_panel.offset_right = -14
 	_combat_log_panel.offset_top = -156
 	_combat_log_panel.offset_bottom = -12
-	if WuxiaChineseBuildingKit.ART_POLISH:
-		# Narrower log leaves room for the 12-slot centred hotbar.
-		_combat_log_panel.custom_minimum_size = Vector2(400, 144)
-		_combat_log_panel.offset_left = -414
 	var log_vb := VBoxContainer.new()
 	log_vb.clip_contents = true
 	log_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1887,6 +1887,28 @@ func _build_camera_and_crpg_ui() -> void:
 	log_hd.add_theme_font_size_override("font_size", 13)
 	log_hd.add_theme_color_override("font_color", Color(0.90, 0.80, 0.56))
 	log_vb.add_child(log_hd)
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		# Collapsible log (collapsed by default): header toggles; collapsed shows only the newest line.
+		_combat_log_hd = log_hd
+		log_hd.mouse_filter = Control.MOUSE_FILTER_STOP
+		log_hd.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		log_hd.tooltip_text = "展开/收起战报"
+		log_hd.gui_input.connect(func(ev: InputEvent) -> void:
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				_combat_log_collapsed = not _combat_log_collapsed
+				if _sfx != null:
+					_sfx.play("ui_click")
+				_apply_combat_log_collapse()
+		)
+		_combat_log_latest = Label.new()
+		_combat_log_latest.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_combat_log_latest.custom_minimum_size = Vector2(414, 0)
+		_combat_log_latest.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if _font_body:
+			_combat_log_latest.add_theme_font_override("font", _font_body)
+		_combat_log_latest.add_theme_font_size_override("font_size", 12)
+		_combat_log_latest.add_theme_color_override("font_color", Color(0.74, 0.78, 0.76))
+		log_vb.add_child(_combat_log_latest)
 	_combat_log_body = Label.new()
 	_combat_log_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_combat_log_body.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
@@ -1899,6 +1921,8 @@ func _build_camera_and_crpg_ui() -> void:
 	_combat_log_body.add_theme_font_size_override("font_size", 12 if WuxiaChineseBuildingKit.ART_POLISH else 11)
 	_combat_log_body.add_theme_color_override("font_color", Color(0.86, 0.92, 0.90))
 	log_vb.add_child(_combat_log_body)
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		_apply_combat_log_collapse()
 
 	# M4-B Zone 4: Compact B2「玄铁冰裂玉匣」8-Slot Icon Command Deck (flush 12px from bottom, clean 22px gap to combat log!)
 	_battle_bottom_bar = PanelContainer.new()
@@ -2092,6 +2116,7 @@ func _build_camera_and_crpg_ui() -> void:
 		pager.add_theme_constant_override("separation", 0)
 		pager.alignment = BoxContainer.ALIGNMENT_CENTER
 		slot_row.add_child(pager)
+		_hotbar_pager = pager
 		var pg_up := Button.new()
 		pg_up.text = "▲"
 		pg_up.tooltip_text = "上一排招式"
@@ -2685,6 +2710,11 @@ func _rebuild_party_cards_ui() -> void:
 	var compact_4 := _party.size() >= 4
 	var card_h: float = 64.0 if compact_4 else 70.0
 	var av_px: float = 42.0 if compact_4 else 46.0
+	var pol_cards: bool = WuxiaChineseBuildingKit.ART_POLISH
+	if pol_cards:
+		# Compact party column: smaller portrait, thinner bars, so it no longer competes with the hotbar and overhead bars.
+		card_h = 48.0
+		av_px = 34.0
 
 	for idx in range(_party.size()):
 		if idx > 0:
@@ -2700,9 +2730,9 @@ func _rebuild_party_cards_ui() -> void:
 
 		var u = _party[idx]
 		var card := PanelContainer.new()
-		card.custom_minimum_size = Vector2(228, card_h)
+		card.custom_minimum_size = Vector2(196 if pol_cards else 228, card_h)
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
-		card.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_b2_artifact_panel("iron", 10, 7 if compact_4 else 9))
+		card.add_theme_stylebox_override("panel", CRPGWuxiaTheme.make_b2_artifact_panel("iron", 8 if pol_cards else 10, 5 if pol_cards else (7 if compact_4 else 9)))
 		var cap_idx := idx
 		card.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
@@ -2762,13 +2792,20 @@ func _rebuild_party_cards_ui() -> void:
 		sl.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.04, 0.95))
 		top_r.add_child(sl)
 
-		var bar_w_l := 136.0
-		var hp_bg_l := ColorRect.new(); hp_bg_l.custom_minimum_size = Vector2(bar_w_l, 7); hp_bg_l.color = Color(0.11, 0.07, 0.07, 0.96); ivb.add_child(hp_bg_l)
-		var hp_fg_l := ColorRect.new(); hp_fg_l.size = Vector2(bar_w_l, 7); hp_fg_l.color = Color(0.22, 0.76, 0.55); hp_bg_l.add_child(hp_fg_l)
-		var ps_bg_l := ColorRect.new(); ps_bg_l.custom_minimum_size = Vector2(bar_w_l, 5); ps_bg_l.color = Color(0.08, 0.10, 0.11, 0.96); ivb.add_child(ps_bg_l)
-		var ps_fg_l := ColorRect.new(); ps_fg_l.size = Vector2(bar_w_l, 5); ps_fg_l.color = Color(0.94, 0.81, 0.43); ps_bg_l.add_child(ps_fg_l)
-		var qi_bg_l := ColorRect.new(); qi_bg_l.custom_minimum_size = Vector2(bar_w_l, 4); qi_bg_l.color = Color(0.05, 0.09, 0.12, 0.96); ivb.add_child(qi_bg_l)
-		var qi_fg_l := ColorRect.new(); qi_fg_l.size = Vector2(bar_w_l * 0.4, 4); qi_fg_l.color = Color(0.28, 0.70, 0.85); qi_bg_l.add_child(qi_fg_l)
+		var bar_w_l := 112.0 if pol_cards else 136.0
+		if pol_cards:
+			nl.add_theme_font_size_override("font_size", 12)
+			nl.add_theme_constant_override("outline_size", 0)
+			sl.add_theme_font_size_override("font_size", 11)
+			sl.add_theme_constant_override("outline_size", 0)
+			sl.add_theme_color_override("font_color", Color(0.66, 0.72, 0.68))
+			ivb.add_theme_constant_override("separation", 2)
+		var hp_bg_l := ColorRect.new(); hp_bg_l.custom_minimum_size = Vector2(bar_w_l, 5 if pol_cards else 7); hp_bg_l.color = Color(0.11, 0.07, 0.07, 0.96); ivb.add_child(hp_bg_l)
+		var hp_fg_l := ColorRect.new(); hp_fg_l.size = Vector2(bar_w_l, 5 if pol_cards else 7); hp_fg_l.color = Color(0.36, 0.66, 0.52) if pol_cards else Color(0.22, 0.76, 0.55); hp_bg_l.add_child(hp_fg_l)
+		var ps_bg_l := ColorRect.new(); ps_bg_l.custom_minimum_size = Vector2(bar_w_l, 3 if pol_cards else 5); ps_bg_l.color = Color(0.08, 0.10, 0.11, 0.96); ivb.add_child(ps_bg_l)
+		var ps_fg_l := ColorRect.new(); ps_fg_l.size = Vector2(bar_w_l, 3 if pol_cards else 5); ps_fg_l.color = Color(0.80, 0.70, 0.46) if pol_cards else Color(0.94, 0.81, 0.43); ps_bg_l.add_child(ps_fg_l)
+		var qi_bg_l := ColorRect.new(); qi_bg_l.custom_minimum_size = Vector2(bar_w_l, 3 if pol_cards else 4); qi_bg_l.color = Color(0.05, 0.09, 0.12, 0.96); ivb.add_child(qi_bg_l)
+		var qi_fg_l := ColorRect.new(); qi_fg_l.size = Vector2(bar_w_l * 0.4, 3 if pol_cards else 4); qi_fg_l.color = Color(0.38, 0.60, 0.70) if pol_cards else Color(0.28, 0.70, 0.85); qi_bg_l.add_child(qi_fg_l)
 
 		_party_cards.append({"panel": card, "av_frame": av_frame, "name": nl, "stat": sl, "hp": hp_fg_l, "poise": ps_fg_l, "qi": qi_fg_l, "bar_w": bar_w_l})
 
@@ -3467,6 +3504,30 @@ func _push_combat_log(msg: String) -> void:
 		_combat_log_lines.remove_at(0)
 	if _combat_log_body != null:
 		_combat_log_body.text = "\n".join(_combat_log_lines)
+	if _combat_log_latest != null:
+		_combat_log_latest.text = "· " + msg
+
+
+func _apply_combat_log_collapse() -> void:
+	if _combat_log_panel == null or _combat_log_body == null:
+		return
+	var col := _combat_log_collapsed
+	_combat_log_body.visible = not col
+	if _combat_log_latest != null:
+		_combat_log_latest.visible = col
+	if _combat_log_hd != null:
+		_combat_log_hd.text = "战局实录  %s" % ("▲ 展开" if col else "▼ 收起")
+	_combat_log_body.custom_minimum_size = Vector2(414, 0 if col else 102)
+	_combat_log_panel.custom_minimum_size = Vector2(440, 0 if col else 144)
+	call_deferred("_pin_combat_log")
+
+
+func _pin_combat_log() -> void:
+	if _combat_log_panel == null or not is_instance_valid(_combat_log_panel):
+		return
+	var ms: Vector2 = _combat_log_panel.get_combined_minimum_size()
+	_combat_log_panel.offset_bottom = -12
+	_combat_log_panel.offset_top = -12 - ms.y
 
 
 func _refresh_ap_orbs(cur_ap: int, preview_spend: int = 0) -> void:
@@ -3542,7 +3603,7 @@ func _refresh_party_ui() -> void:
 		var u = _party[i]
 		var c: Dictionary = _party_cards[i]
 		var is_hl: bool = (u == active_turn_u) if _in_battle else (i == _active_party_idx)
-		var st := CRPGWuxiaTheme.make_b2_artifact_panel("gold" if is_hl else "iron", 10, 7 if _party.size() >= 4 else 9)
+		var st := CRPGWuxiaTheme.make_b2_artifact_panel("gold" if is_hl else "iron", 8 if WuxiaChineseBuildingKit.ART_POLISH else 10, 5 if WuxiaChineseBuildingKit.ART_POLISH else (7 if _party.size() >= 4 else 9))
 		(c["panel"] as PanelContainer).add_theme_stylebox_override("panel", st)
 		(c["stat"] as Label).text = "%d/%d" % [u.hp, u.max_hp]
 		var bw_l: float = float(c.get("bar_w", 134.0))
@@ -4730,6 +4791,9 @@ func _refresh_battle_ui() -> void:
 		_hotbar_row = clampi(_hotbar_row, 0, _hotbar_row_count - 1)
 		if _hotbar_row_lbl != null:
 			_hotbar_row_lbl.text = "%d" % (_hotbar_row + 1)
+		if _hotbar_pager != null:
+			# Arrows stay in place but read as inactive until there is a second row of moves.
+			_hotbar_pager.modulate = Color(1, 1, 1, 1.0 if _hotbar_row_count > 1 else 0.35)
 		var slot_count: int = HOTBAR_COLS if pol_ui else slot_moves.size()
 		for col in range(slot_count):
 			var mid_idx: int = (_hotbar_row * HOTBAR_COLS + col) if pol_ui else col
@@ -4967,6 +5031,13 @@ func _refresh_battle_ui() -> void:
 			r = float(smv.get("range", 3.0))
 			var stype := String(smv.get("type", "attack"))
 			ring_col = Color(0.46, 0.90, 0.78, 0.54) if (stype == "ally" or stype == "leap") else Color(0.94, 0.76, 0.42, 0.58)
+		if WuxiaChineseBuildingKit.ART_POLISH:
+			# Pale ink instead of bright teal: parchment for movement, muted jade for ally/leap, dull vermilion for attacks.
+			if _selected_move_id == "":
+				ring_col = Color(0.90, 0.86, 0.76, 0.38)
+			else:
+				var stype_p := String((moves_db.get(_selected_move_id, {}) as Dictionary).get("type", "attack"))
+				ring_col = Color(0.68, 0.80, 0.72, 0.44) if (stype_p == "ally" or stype_p == "leap") else Color(0.86, 0.58, 0.42, 0.50)
 		r = maxf(1.8, r)
 		_range_ring.position = cur.position + Vector3(0.0, 0.064 if is_tight_indoor else 0.018, 0.0)
 		_range_ring.scale = Vector3(r, 1.0, r)

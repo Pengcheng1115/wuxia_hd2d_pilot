@@ -643,6 +643,8 @@ func _add_selection_ring(sc: float = 1.0) -> void:
 	_ring_mat.render_priority = 9
 	_ring_mat.set_shader_parameter("mode", 0)
 	_ring_mat.set_shader_parameter("main_color", Color(0.32, 0.88, 0.78, 0.90) if is_player else Color(0.92, 0.30, 0.22, 0.88))
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		_ring_mat.set_shader_parameter("main_color", Color(0.56, 0.76, 0.70, 0.80) if is_player else Color(0.82, 0.38, 0.30, 0.84))
 	_ring_mat.set_shader_parameter("ink_color", Color(0.04, 0.038, 0.035, 0.55 if WuxiaChineseBuildingKit.ART_POLISH else 0.92))
 	_ring_mat.set_shader_parameter("pulse_speed", 2.2)
 	_ring_mat.set_shader_parameter("broken_state", 0.0)
@@ -725,6 +727,11 @@ func _apply_ring_visuals() -> void:
 		_ring_mat.set_shader_parameter("pulse_speed", 3.6)
 		_ring_mat.set_shader_parameter("intensity", 1.72)
 		_ring_mesh.scale = Vector3(1.30, 1.0, 1.30)
+		if WuxiaChineseBuildingKit.ART_POLISH:
+			# Calmer active ring: warm bronze, less glow.
+			_ring_mat.set_shader_parameter("main_color", Color(0.92, 0.80, 0.52, 0.92) if is_player else Color(0.90, 0.46, 0.30, 0.92))
+			_ring_mat.set_shader_parameter("intensity", 1.25)
+			_ring_mat.set_shader_parameter("pulse_speed", 2.4)
 	elif broken_turns > 0:
 		_ring_mat.set_shader_parameter("broken_state", 1.0)
 		_ring_mat.set_shader_parameter("main_color", Color(0.96, 0.62, 0.16, 0.72))
@@ -733,7 +740,7 @@ func _apply_ring_visuals() -> void:
 		_ring_mesh.scale = Vector3(0.94, 1.0, 0.94)
 	elif is_player:
 		_ring_mat.set_shader_parameter("broken_state", 0.0)
-		_ring_mat.set_shader_parameter("main_color", Color(0.28, 0.76, 0.68, 0.50))
+		_ring_mat.set_shader_parameter("main_color", Color(0.58, 0.72, 0.66, 0.46) if WuxiaChineseBuildingKit.ART_POLISH else Color(0.28, 0.76, 0.68, 0.50))
 		_ring_mat.set_shader_parameter("pulse_speed", 1.8)
 		_ring_mat.set_shader_parameter("intensity", 0.85)
 		_ring_mesh.scale = Vector3(0.92, 1.0, 0.92)
