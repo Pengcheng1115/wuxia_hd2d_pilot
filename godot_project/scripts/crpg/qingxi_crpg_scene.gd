@@ -728,6 +728,12 @@ func _build_environment_and_lights() -> void:
 	_env.ssao_intensity = 1.35
 	_env.ssao_power = 1.25
 	RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_VERY_LOW, true, 0.5, 1, 34.0, 72.0)
+	if _art_polish:
+		# Darker corners and joints (wall bases, under eaves, between crates). AO only scales ambient, not torch/sun light.
+		_env.ssao_radius = 1.15
+		_env.ssao_intensity = 2.1
+		_env.ssao_power = 1.6
+		RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 34.0, 72.0)
 	_env.glow_enabled = true
 	_env.glow_intensity = 0.28
 	_env.glow_bloom = 0.07
@@ -886,10 +892,12 @@ func _apply_lighting_mood(dusk: bool) -> void:
 		_bounce.visible = false
 		_bounce.light_energy = 0.0
 		for pl in _lantern_lights:
-			pl.light_energy = 2.55
+			pl.light_energy = 3.3
 			if pl is OmniLight3D:
 				var opl := pl as OmniLight3D
+				# Pooled lantern light: brighter close in, falls off faster (attenuation 1.25, range 12) instead of a flat wash.
 				opl.omni_range = 12.0
+				opl.omni_attenuation = 1.25
 				opl.distance_fade_enabled = true
 				opl.distance_fade_begin = 28.0
 				opl.distance_fade_length = 6.0
@@ -1050,7 +1058,7 @@ func _context_exposure_target() -> float:
 	var tgt: float = 1.0
 	# 具名遭遇战按战斗表定值（优先于所在室内的取值，避免叠加过亮）
 	# 美术质感轮：地窖的"太阳"调弱、光池更集中后，整体曝光补 +9%，保住 ta_lock 0.24 亮度下限
-	var cellar_k: float = 1.15 if _art_polish else 1.0
+	var cellar_k: float = 1.17 if _art_polish else 1.0
 	if _in_battle and CTX_EXPOSURE_BATTLE.has(_active_encounter_id):
 		var bk: float = float(CTX_EXPOSURE_BATTLE[_active_encounter_id])
 		return bk * (cellar_k if _active_encounter_id == "cellar" else 1.0)

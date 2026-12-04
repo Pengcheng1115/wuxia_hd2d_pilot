@@ -319,6 +319,8 @@ void light() {
 		float alb_luma = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
 		float dark_fire_comp = mix(1.12, 2.45, (1.0 - smoothstep(0.08, 0.36, alb_luma)) * max(nb, 0.35));
 		float local_boost = mix(1.24, 1.68, nb) * dark_fire_comp;
+		// Polish: at night, nearby lanterns read clearly on characters (warm pool on the figure).
+		local_boost *= 1.0 + 0.40 * clamp(night_albedo_keep, 0.0, 1.0) * nb;
 		float fire_rim = BACKLIGHT.g * rim_face * mix(0.32, 0.64, nb);
 		raw_add = light_irrad * (local_diff * local_boost + fire_rim);
 		// Albedo-independent warm grazing fire sheen on dark cloaks facing nearby flames (authentic HD-2D firelight!)
