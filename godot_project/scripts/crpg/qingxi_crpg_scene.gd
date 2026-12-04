@@ -4616,7 +4616,40 @@ func _refresh_battle_ui() -> void:
 			btn.add_theme_stylebox_override("disabled", sock_d)
 
 			# Bespoke 64x64 B2 Martial / Tactical Icon strictly bounded inside y=[16..54] (ZERO overlap with enlarged label strip!)
-			var ic_tex := CRPGWuxiaTheme.load_b2_skill_icon(mid)
+			var ic_tex: Texture2D = null if pol_ui else CRPGWuxiaTheme.load_b2_skill_icon(mid)
+			if pol_ui:
+				# Seal glyph: vermilion hairline square for martial moves, ink grey for universal ones.
+				var seal := Panel.new()
+				seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				seal.position = Vector2(24, 17)
+				seal.size = Vector2(36, 36)
+				var seal_sb := StyleBoxFlat.new()
+				seal_sb.bg_color = Color(0.0, 0.0, 0.0, 0.0)
+				seal_sb.set_border_width_all(1)
+				seal_sb.set_corner_radius_all(1)
+				seal_sb.border_color = Color(0.46, 0.50, 0.48, 0.55) if is_univ else Color(0.72, 0.26, 0.18, 0.80)
+				if is_sel:
+					seal_sb.border_color = Color(0.86, 0.70, 0.42, 0.95)
+				seal.add_theme_stylebox_override("panel", seal_sb)
+				if disabled_now:
+					seal.modulate = Color(1, 1, 1, 0.45)
+				btn.add_child(seal)
+				var gl := Label.new()
+				gl.text = CRPGWuxiaTheme.skill_glyph(mid, String(mv.get("name", "")))
+				gl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				gl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				gl.position = Vector2(0, 0)
+				gl.size = Vector2(36, 36)
+				if _font_brush:
+					gl.add_theme_font_override("font", _font_brush)
+				gl.add_theme_font_size_override("font_size", 26)
+				gl.add_theme_constant_override("line_spacing", 0)
+				var gcol: Color = Color(0.78, 0.80, 0.76) if is_univ else Color(0.93, 0.88, 0.78)
+				if is_sel:
+					gcol = Color(0.98, 0.86, 0.58)
+				gl.add_theme_color_override("font_color", gcol)
+				seal.add_child(gl)
 			if ic_tex != null:
 				var ic_tr := TextureRect.new()
 				ic_tr.texture = ic_tex

@@ -240,7 +240,59 @@ static func _load_png_direct(res_path: String) -> Texture2D:
 	return null
 
 
+## Art polish: one calligraphy glyph per move, drawn as a seal, in place of the glossy badge icons.
+const SKILL_GLYPHS := {
+	"bengshan_palm": "掌", "caltrop_snare": "蒺", "counter_stance": "撩", "duanmai_slash": "斩",
+	"fan_dart": "扇", "hanya_execute": "决", "ice_needle": "冰", "iron_fan_break": "镖",
+	"poison_mist": "毒", "qinggong_leap": "跃", "shove_strike": "推", "silver_needle_ap": "针",
+	"smoke_vanish": "遁", "sneak_backstab": "刺", "throw_wine": "泼", "willow_gust": "柳",
+	"wind_thrust": "风", "yang_flame_sword": "炎", "yin_cold_venom_dagger": "匕",
+	"yin_phantom_step": "步", "yin_shadow_slash": "影", "yin_throat_execute": "喉",
+	"parry_wait": "守", "tactical_guard_qi": "凝", "tactical_heal_salve": "药", "tactical_wine_flask": "酒",
+}
+
+
+static func skill_glyph(move_id: String, move_name: String) -> String:
+	if SKILL_GLYPHS.has(move_id):
+		return String(SKILL_GLYPHS[move_id])
+	return move_name.substr(0, 1) if move_name != "" else "招"
+
+
+static var _flat_diamond_cache: Dictionary = {}
+
+
+static func make_flat_diamond_texture(state: String, size_px: int = 20) -> ImageTexture:
+	# Flat lozenge: solid muted fill when lit, hairline outline when empty, bronze when previewed. No gloss.
+	var key := "%s_%d" % [state, size_px]
+	if _flat_diamond_cache.has(key):
+		return _flat_diamond_cache[key] as ImageTexture
+	var img := Image.create(size_px, size_px, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var c := float(size_px - 1) * 0.5
+	var r_out := c * 0.82
+	var fill := Color(0.42, 0.70, 0.60, 1.0)
+	if state == "preview":
+		fill = Color(0.82, 0.68, 0.42, 1.0)
+	var line := Color(0.46, 0.52, 0.50, 0.85)
+	for y in range(size_px):
+		for x in range(size_px):
+			var d := absf(float(x) - c) + absf(float(y) - c)
+			if state == "empty":
+				var a := clampf(1.0 - absf(d - (r_out - 0.6)) / 0.9, 0.0, 1.0)
+				if a > 0.0:
+					img.set_pixel(x, y, Color(line.r, line.g, line.b, line.a * a))
+			else:
+				var a2 := clampf(r_out - d + 0.5, 0.0, 1.0)
+				if a2 > 0.0:
+					img.set_pixel(x, y, Color(fill.r, fill.g, fill.b, a2))
+	var tex := ImageTexture.create_from_image(img)
+	_flat_diamond_cache[key] = tex
+	return tex
+
+
 static func load_b2_ap_orb(state: String) -> Texture2D:
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		return make_flat_diamond_texture(state, 20)
 	var p := "res://assets/ui/b2_icons/ap_diamond_%s.png" % state
 	var t := _load_png_direct(p)
 	if t != null:
