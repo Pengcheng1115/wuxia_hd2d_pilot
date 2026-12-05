@@ -39,6 +39,8 @@ uniform float shadow_desat : hint_range(0.0, 0.5) = 0.0;
 uniform vec4 scene_grade = vec4(1.0, 1.0, 1.0, 0.0);
 uniform float scene_grade_amt : hint_range(0.0, 1.0) = 0.0;
 uniform float scene_grade_hi_keep : hint_range(0.0, 1.0) = 0.0;
+// 第十轮后：亮部保留的亮度区间可调（地窖要把暗部压冷、火光处整片留暖，区间放低到 0.10–0.30）。
+uniform vec2 scene_grade_range = vec2(0.22, 0.55);
 
 float pg_hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -179,7 +181,7 @@ void fragment() {
 			vec3 sg_t = scene_grade.rgb / max(dot(scene_grade.rgb, vec3(0.299, 0.587, 0.114)), 0.001);
 			float sg_l = dot(graded, vec3(0.299, 0.587, 0.114));
 			vec3 sg = mix(graded * sg_t, vec3(sg_l) * sg_t, scene_grade.a);
-			float sg_w = scene_grade_amt * (1.0 - scene_grade_hi_keep * smoothstep(0.22, 0.55, sg_l));
+			float sg_w = scene_grade_amt * (1.0 - scene_grade_hi_keep * smoothstep(scene_grade_range.x, scene_grade_range.y, sg_l));
 			graded = mix(graded, sg, sg_w);
 		}
 

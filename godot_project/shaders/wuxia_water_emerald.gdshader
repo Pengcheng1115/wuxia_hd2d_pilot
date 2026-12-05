@@ -238,6 +238,13 @@ void fragment() {
 		// GPU checks: lifting the night river read as grey ice (0.45), then still brighter than the lantern pools (0.33).
 		// Keep it slightly below the lanterns, with a faint blue-teal bias.
 		col2 = mix(col2, col2 * vec3(0.88, 0.96, 0.96), rsw * dn);
+		// 第十轮后：运河近岸那条平的亮青浅水带：靠岸墙一侧被石岸压暗、颜色由青过渡到深墨绿，
+		// 再叠一层缓慢流动的深浅斑，近岸不再是一条均匀的亮带（只在运河上、且开了美术增强时）。
+		float near_bank = smoothstep(chw2 * 0.62, chw2 * 0.97, bank_d2) * (1.0 - is_sluice2) * is_yanyu2 * rsw;
+		float nb_mott = gnoise(wp.xz * vec2(0.55, 0.32) + vec2(t * 0.05, -t * 0.12));
+		vec3 nb_deep = mix(vec3(0.030, 0.105, 0.110), vec3(0.020, 0.050, 0.085), dusk);
+		col2 = mix(col2, nb_deep * (0.70 + 0.6 * nb_mott), near_bank * 0.80);
+		col2 *= mix(1.0, 0.58 + 0.24 * nb_mott, near_bank * smoothstep(chw2 * 0.85, chw2 * 0.99, bank_d2));
 
 		// Organic broken pixel-styled shoreline, pier & boat-hull foam (NO rigid straight 1px outline!)
 		float f_noise2 = gnoise(q_xz * vec2(1.45, 1.30) + vec2(0.0, -t * 0.44));
@@ -312,7 +319,7 @@ void fragment() {
 		float crest_sharp = pow(crest_stroke, 1.65);
 		vec3 night_lantern_emit = vec3(0.96, 0.66, 0.28) * night_gate * (bank_l * 0.24 + night_boat_glow_w * 0.42) * crest_sharp;
 		vec3 night_boat_red = vec3(0.68, 0.20, 0.14) * night_gate * night_boat_glow_w * 0.14 * crest_sharp;
-		vec3 body_sheen2 = mix(vec3(0.0), vec3(0.032, 0.072, 0.122), night_gate) * (0.35 + 0.65 * fres2) * mix(1.0, 0.35, is_sluice2);
+		vec3 body_sheen2 = mix(vec3(0.0), vec3(0.026, 0.060, 0.104), night_gate) * (0.35 + 0.65 * fres2) * mix(1.0, 0.35, is_sluice2);
 
 		// ── 第六轮后：屏幕空间倒影（岸上建筑、桥、亮窗、灯笼本体）──
 		vec3 ssr_add = vec3(0.0);
@@ -321,7 +328,7 @@ void fragment() {
 			// 船战河面压 4.5%（0.491 → 约 0.483）。
 			// 第八轮后：显卡夜河 0.276（灯笼区 0.307），底色再压约 25%（0.64→0.47），倒影加强后整体约 -9%；船战河 0.490 → 0.483 再压 1.4%。
 			// 第九轮后：显卡夜河 0.267（目标 0.25）、运河白天 0.240（目标 0.232）、船战河 0.489（目标 0.483）：再各压一档。
-			col2 *= mix(1.0, 0.42, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, mix(0.90, 0.925, dusk), clamp(flower_boat_refl, 0.0, 1.0));
+			col2 *= mix(1.0, 0.37, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, mix(0.86, 0.91, dusk), clamp(flower_boat_refl, 0.0, 1.0));
 		}
 		if (ssr_amount > 0.001 && is_sluice2 < 0.5) {
 			vec3 rn_w = normalize(vec3(sl2.x * n_amp * 0.32, 1.0, sl2.y * n_amp * 0.32));
@@ -389,7 +396,7 @@ void fragment() {
 				// water tints and darkens what it mirrors
 				// 第八轮后：运河房屋和桥的倒影要看得清：倒影权重加大约三成，夜里亮窗/灯笼倒影少压一点。
 				rc *= mix(vec3(0.66, 0.80, 0.82), vec3(0.80, 0.82, 0.90), dusk);
-				float ssr_w = min(ssr_amount * edge_f * dist_f * mix(0.56, 0.80, fres2) * (1.0 - foam_m2 * 0.8), 0.85);
+				float ssr_w = min(ssr_amount * edge_f * dist_f * mix(0.56, 0.80, fres2) * (1.0 - foam_m2 * 0.8) * (1.0 + 0.45 * near_bank), 0.88);
 				col2 *= (1.0 - ssr_w);
 				ssr_add = rc * ssr_w;
 			}
@@ -427,6 +434,10 @@ void fragment() {
 			lan_streak *= lantern_refl_amount * night_gate;
 		}
 
+		// 第十轮后：船战河面近白像素多半来自白沫/亮波峰的反照率：运河上把最亮通道软压到约 0.66 以下。
+		float al_mx = max(col2.r, max(col2.g, col2.b));
+		float al_cap = 0.56 + 0.10 * (1.0 - exp(-max(al_mx - 0.56, 0.0) / 0.10));
+		col2 *= mix(1.0, min(1.0, al_cap / max(al_mx, 0.0001)), is_yanyu2);
 		ALBEDO = col2;
 		float rs2 = clamp(refl_soften, 0.0, 1.0);
 		// Polish: engine specular mostly off (it mirrored the bright sky into big white patches);
@@ -439,7 +450,7 @@ void fragment() {
 			+ ssr_add + lan_streak + refl_sky2 * (rain_ring_m * 0.10);
 		// 第九轮后：船战河面中心有近白像素、每轮在涨：运河上的自发光软封顶（约 0.62 起压）。
 		float em_mx = max(EMISSION.r, max(EMISSION.g, EMISSION.b));
-		float em_cap = 0.62 + 0.25 * (1.0 - exp(-max(em_mx - 0.62, 0.0) / 0.25));
+		float em_cap = 0.50 + 0.16 * (1.0 - exp(-max(em_mx - 0.50, 0.0) / 0.16));
 		EMISSION *= mix(1.0, min(1.0, em_cap / max(em_mx, 0.0001)), clamp(flower_boat_refl, 0.0, 1.0));
 	} else {
 		float h = sample_wave_height(wp.xz, t);

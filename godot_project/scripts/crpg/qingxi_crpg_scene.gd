@@ -853,7 +853,7 @@ func _sync_water_reflections(refind: bool = true) -> void:
 		var fb_v: Variant = wm.get_shader_parameter("flower_boat_refl")
 		var is_boat: bool = (fb_v != null) and float(fb_v) > 0.5
 		# 第七轮后：白天倒影映的是亮房子，雨天运河 0.232→0.264 偏亮；白天倒影减到约一半。
-		var ssr_v: float = (0.75 if is_boat else 0.90) if _dusk_mode else (0.55 if is_boat else 0.60)
+		var ssr_v: float = (0.75 if is_boat else 0.80) if _dusk_mode else (0.55 if is_boat else 0.60)
 		wm.set_shader_parameter("ssr_amount", ssr_v if _art_polish else 0.0)
 		wm.set_shader_parameter("lantern_refl_amount", 2.2 if _art_polish else 0.0)
 		wm.set_shader_parameter("lantern_refl_count", n_l)
@@ -1182,7 +1182,13 @@ func _context_exposure_target() -> float:
 		var ib: float = clampf(_last_indoor_light_blend, 0.0, 1.0)
 		var k_in: float = CTX_EXPOSURE_INTERIOR_DUSK if _dusk_mode else CTX_EXPOSURE_INTERIOR_DAY
 		k_in = maxf(k_in, float(CTX_EXPOSURE_CUTAWAY.get(_active_cutaway_id, 1.0)))
+		# 第十轮后：花船二楼剖面在显卡上 0.239，差一点低于 0.240 下限：二楼单独补约 4%，留出余量
+		if _art_polish and _active_cutaway_id == "yanyu_flower_boat" and _active_cutaway_floor == 2:
+			k_in *= 1.04
 		tgt = maxf(tgt, lerpf(1.0, k_in, ib))
+	elif _art_polish and _yanyu_rain_active and not _dusk_mode:
+		# 第十轮后：雨天水洼压暗约两成后街面整体掉了约 1.5%，室外雨天整体曝光补 2.5%（显卡要求街道 ≥0.287）
+		tgt = 1.025
 	return tgt
 
 
@@ -1209,9 +1215,10 @@ func _update_context_exposure(_delta: float) -> void:
 		var g_hi: float = 0.0
 		if vb > 0.0:
 			# 第九轮后：地窖冷暖分开——暗处石墙偏冷青灰，火把照亮处保留暖橙（亮度不变）。
+			# 第十轮后：显卡上暗部红/蓝仍 2.07（几乎没冷下来）：暗部明显压成冷青蓝，亮度 0.45 以上的火光处整片保留暖橙（0.20–0.45 之间渐变）。
 			g_key = 5
-			g_col = Vector4(0.90, 1.0, 1.09, 0.12)
-			g_hi = 0.92
+			g_col = Vector4(0.72, 0.97, 1.40, 0.14)
+			g_hi = 1.0
 		elif _yanyu_rain_active:
 			g_key = 3 if _dusk_mode else 2
 			# 第九轮后：雨夜暗部更冷、灯笼暖光留得更多，冷暖对比更明显。
@@ -1229,6 +1236,7 @@ func _update_context_exposure(_delta: float) -> void:
 			_tilt_mat.set_shader_parameter("scene_grade", g_col)
 			_tilt_mat.set_shader_parameter("scene_grade_amt", 0.0 if g_key == 0 else 1.0)
 			_tilt_mat.set_shader_parameter("scene_grade_hi_keep", g_hi)
+			_tilt_mat.set_shader_parameter("scene_grade_range", Vector2(0.20, 0.45) if g_key == 5 else Vector2(0.22, 0.55))
 
 
 func _apply_indoor_sun_blend(ib: float) -> void:
