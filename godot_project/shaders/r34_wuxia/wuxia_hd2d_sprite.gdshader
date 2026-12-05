@@ -53,6 +53,8 @@ uniform float hue_shift_deg : hint_range(-180.0, 180.0) = 0.0;
 // 2026-12-04 美术质感轮：1.0 = 夜间反照率压缩改为中性灰、强度 ×0.7。冷色只由月光（平行光）带入，
 // 灯笼/火把点光照到的人物能显出暖色，不再整个人发青。0.0 = 原样（--polish-off）。
 uniform float night_albedo_keep : hint_range(0.0, 1.0) = 0.0;
+// 第八轮后：离灯笼多近（0 远，1 在灯下 2.5 米内），由场景按灯笼位置逐人设置。
+uniform float lantern_near : hint_range(0.0, 1.0) = 0.0;
 
 float sample_cell_alpha(sampler2D stex, vec2 cell_uv, vec2 delta, float hf, float vf, float col_i, float row_i) {
 	vec2 nuv = cell_uv + delta;
@@ -216,11 +218,14 @@ void fragment() {
 		float extra_hi = smoothstep(0.26, 0.62, n_luma);
 		float blue_hi = smoothstep(0.04, 0.18, soft_alb.b - soft_alb.r);
 		float damp_m = max(extra_hi, blue_hi);
-		vec3 desat_n = mix(soft_alb, vec3(n_luma), (0.42 + 0.34 * damp_m) * nb_pre);
+		float ln_k = clamp(lantern_near, 0.0, 1.0);
+		vec3 desat_n = mix(soft_alb, vec3(n_luma), (0.42 + 0.34 * damp_m) * nb_pre * (1.0 - 0.55 * ln_k));
 		float nak = clamp(night_albedo_keep, 0.0, 1.0);
 		vec3 night_mul = mix(vec3(0.45, 0.49, 0.56), vec3(0.52, 0.51, 0.50), nak);
 		vec3 night_robe = desat_n * night_mul * mix(1.0, 0.68, damp_m);
 		soft_alb = mix(soft_alb, night_robe, nb_pre * (0.56 + 0.42 * max(bright_robe_mask, blue_hi)) * mix(1.0, 0.70, nak));
+		// 灯下的人：浅色/白衣不再被夜色压成灰蓝，整体偏一点暖（亮度基本不变）。
+		soft_alb *= mix(vec3(1.0), vec3(1.14, 0.98, 0.74), ln_k * nb_pre * mix(0.50, 1.0, bright_robe_mask));
 	}
 
 	float orm_flag = float(use_orm);
@@ -340,8 +345,14 @@ void light() {
 		// GPU check: R-B on figures by lanterns rose only 0.02-0.06; push the warm term ~2.2x and tilt it warmer.
 		// 第七轮后：显卡上灯笼旁人物红/蓝比 2.00/2.25/1.90 掉到 1.70/1.97/1.79（冷色描边所致，已在灯笼旁关掉），
 		// 目标 2.1–2.3：暖光项再加约 12%、上限放宽，偏得更暖。
-		vec3 lan_warm = ALBEDO * light_irrad * vec3(1.14, 0.92, 0.56) * local_wrap * 3.6 * lan_k;
-		SPECULAR_LIGHT += min(lan_warm, vec3(0.74, 0.47, 0.19));
+		// 第八轮后：显卡上男孩 1.88、胖妇人 1.81，白衣只变亮不变暖：逐通道上限先卡住红色、蓝色还在涨。
+		// 改成按亮度取色（白衣也吃灯笼的颜色）、更偏橙，整体等比上限（红到顶时蓝绿一起停）。
+		// 不用负的蓝光去抵：兼容渲染器每盏灯单独一遍、负值被截掉，和显卡结果对不上。
+		float alb_l = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+		vec3 alb_w = mix(ALBEDO, vec3(alb_l), 0.50);
+		vec3 lan_warm = alb_w * light_irrad * vec3(1.30, 0.80, 0.30) * local_wrap * 5.0 * lan_k;
+		lan_warm *= min(1.0, 0.95 / max(lan_warm.r, 0.0001));
+		SPECULAR_LIGHT += lan_warm;
 	}
 
 	// Order-independent soft irradiance knee: preserves fire-bounce headroom up to 0.98 without white-robe bloom blowout

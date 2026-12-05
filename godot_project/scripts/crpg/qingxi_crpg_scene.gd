@@ -869,6 +869,7 @@ func _sync_unit_rim_by_lanterns(picked: Array, n_l: int) -> void:
 		if not is_instance_valid(u) or not u.has_method("set_env_rim_amt"):
 			continue
 		var k: float = 1.0
+		var near: float = 0.0
 		if _dusk_mode and n_l > 0:
 			var up: Vector3 = (u as Node3D).global_position
 			var dmin: float = 999.0
@@ -876,7 +877,10 @@ func _sync_unit_rim_by_lanterns(picked: Array, n_l: int) -> void:
 				var lq: Vector4 = picked[i]
 				dmin = minf(dmin, Vector2(lq.x - up.x, lq.z - up.z).length())
 			k = smoothstep(3.0, 6.0, dmin)
+			near = 1.0 - smoothstep(3.0, 7.5, dmin)
 		u.set_env_rim_amt(u.ENV_RIM_AMT * k)
+		if u.has_method("set_lantern_near"):
+			u.set_lantern_near(near)
 
 
 func _sync_unit_env_rims(dusk: bool, in_cellar: bool = false) -> void:
@@ -1073,9 +1077,16 @@ func _apply_yanyu_default_rain_weather(fixed_rain_t: float = 0.0) -> void:
 	# Yanyu Boat Crossing defaults to Misty Rain Option A outdoors; Qingxi keeps original dry morning/sunny/night states!
 	var in_yanyu_outdoors: bool = (_active_world_node == "yanyu_boat") and _active_cutaway_id.is_empty() and (_active_cutaway_floor != -1)
 	if not in_yanyu_outdoors:
+		if _sun != null:
+			_sun.shadow_opacity = 1.0
+			_sun.shadow_blur = 1.0
 		_set_rain_weather_params(false, _dusk_mode, 0.0)
 		return
 	if _env != null and _sun != null and _fill != null:
+		# 第八轮后：雨天云层厚，影子淡而软（不透明度约 0.55、边缘模糊加大）。
+		if WuxiaChineseBuildingKit.ART_POLISH:
+			_sun.shadow_opacity = 0.55 if not _dusk_mode else 0.65
+			_sun.shadow_blur = 3.0
 		_env.fog_enabled = true
 		if _dusk_mode:
 			_env.fog_light_color = Color(0.24, 0.33, 0.44)

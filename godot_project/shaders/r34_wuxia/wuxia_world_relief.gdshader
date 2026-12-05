@@ -438,12 +438,27 @@ void fragment() {
 				float wang = wh3 * 6.2832;
 				vec2 wd = wcf - wcc;
 				wd = vec2(wd.x * cos(wang) - wd.y * sin(wang), wd.x * sin(wang) + wd.y * cos(wang)) * vec2(1.0, 1.7);
-				float wspot = 1.0 - smoothstep(0.10, 0.26 + 0.10 * wh1, length(wd) + (wn2 - 0.5) * 0.10);
+				// 第八轮后：显卡上正常镜头距离看不见，加大对比、边缘做成不规则的污渍/磨亮斑。
+				float wrag = r33_noise2(v_world_pos.xz * 1.9 + wci * 3.7) - 0.5;
+				float wspot = 1.0 - smoothstep(0.12, 0.30 + 0.10 * wh1, length(wd) + (wn2 - 0.5) * 0.12 + wrag * 0.16);
 				wspot *= step(0.30, r33_hash21(wci + vec2(13.3, 2.2)));
-				float wkind = step(0.55, wh3);
+				float wcore = 1.0 - smoothstep(0.04, 0.16 + 0.06 * wh2, length(wd) + wrag * 0.10);
+				float wkind = step(0.62, wh3);
 				float wz = (is_plaza ? 1.0 : 0.65) * ground_wear;
-				zone_col = mix(zone_col, zone_col * mix(vec3(0.80, 0.81, 0.82), vec3(1.03, 1.02, 0.99), wkind), wspot * 0.55 * wz);
-				zone_rough_mod += wspot * wz * mix(0.06, -0.03, wkind);
+				vec3 w_dark = mix(vec3(0.60, 0.57, 0.52), vec3(0.46, 0.43, 0.38), wcore);
+				vec3 w_lite = mix(vec3(1.20, 1.17, 1.10), vec3(1.30, 1.26, 1.16), wcore);
+				// 油渍和磨亮处石纹被盖住一部分，斑块边界才读得出来
+				vec3 w_flat = vec3(dot(zone_col, vec3(0.299, 0.587, 0.114))) * vec3(1.02, 1.0, 0.96);
+				vec3 w_base = mix(zone_col, w_flat, 0.40 * wspot);
+				zone_col = mix(zone_col, w_base * mix(w_dark, w_lite, wkind), wspot * wz);
+				zone_rough_mod += wspot * wz * mix(0.08, -0.08, wkind);
+				// 第二层小斑（约 2.6 米一格、四成格子有）：脚印磨亮和小水渍，让斑块不只是稀疏的几大块。
+				vec2 wcp2 = v_world_pos.xz / 2.6 + vec2(0.37, 0.71);
+				vec2 wci2 = floor(wcp2);
+				vec2 wd2 = fract(wcp2) - (vec2(r33_hash21(wci2 + vec2(5.5, 2.1)), r33_hash21(wci2 + vec2(1.9, 8.8))) * 0.5 + 0.25);
+				float wspot2 = (1.0 - smoothstep(0.08, 0.20, length(wd2 * vec2(1.0, 1.4)) + wrag * 0.12)) * step(0.60, r33_hash21(wci2 + vec2(17.1, 4.4)));
+				float wk2 = step(0.5, r33_hash21(wci2 + vec2(2.7, 33.1)));
+				zone_col *= mix(vec3(1.0), mix(vec3(0.66, 0.63, 0.58), vec3(1.16, 1.13, 1.07), wk2), wspot2 * wz * (1.0 - wspot));
 			}
 
 			tex.rgb = mix(tex.rgb, zone_col, flat_up);
@@ -539,6 +554,7 @@ void fragment() {
 	float puddle_flat = 0.0;
 	float rain_ring_m = 0.0;
 	float rain_splash = 0.0;
+	float rain_ground = 0.0;
 	// Rain-slicked street darkening & glossy puddle reflection (strictly outdoor upward surfaces, protects indoor floors!)
 	if (rain_wetness > 0.005 && roughness_min < 0.70) {
 		float up_m = smoothstep(0.45, 0.85, wnorm.y);
@@ -567,6 +583,13 @@ void fragment() {
 				float st_l = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
 				tex.rgb = mix(tex.rgb, vec3(st_l) * vec3(0.92, 0.97, 1.04), pud_big * 0.70);
 				tex.rgb *= mix(vec3(1.0), vec3(0.58, 0.62, 0.68), pud_big);
+				// 第八轮后：再撒一层小块深色水洼（约 0.6–1.2 米一块），只压暗、不发白。
+				float pud_s_n = r33_noise2(v_world_pos.xz * 1.75 + vec2(2.3, 8.9)) * 0.75 + r33_noise2(v_world_pos.xz * 0.31 + vec2(-6.1, 3.3)) * 0.25;
+				float pud_small = smoothstep(0.70, 0.76, pud_s_n) * (1.0 - pud_big) * ground_m * rw * rain_polish;
+				tex.rgb = mix(tex.rgb, vec3(st_l) * vec3(0.90, 0.96, 1.04), pud_small * 0.75);
+				tex.rgb *= mix(vec3(1.0), vec3(0.62, 0.66, 0.72), pud_small);
+				pud_big = max(pud_big, pud_small * 0.85);
+				rain_ground = ground_m * rw * rain_polish;
 				puddle_flat = pud_big;
 				eff_nrm_depth *= (1.0 - 0.85 * pud_big);
 				// 第七轮后：反光不靠直射光（显卡上 0.05 粗糙度 + 0.9 高光把太阳打成成片白斑、被楼影切出硬边），
@@ -606,7 +629,7 @@ void fragment() {
 	vec3 wet_rim_add = vec3(0.32, 0.48, 0.54) * (fres * wet_sheen * 0.09);
 	vec3 warm_wet_add = vec3(1.0, 0.72, 0.42) * (warm_wet * (0.012 + 0.16 * fres));
 	vec3 rain_add = vec3(0.0);
-	if (rain_polish > 0.001 && (puddle_flat > 0.001 || rain_splash > 0.001)) {
+	if (rain_polish > 0.001 && (puddle_flat > 0.001 || rain_splash > 0.001 || rain_ground > 0.001)) {
 		// Puddles mirror the overcast / night sky (Fresnel) and catch the falling drops.
 		// 第七轮后：倒影颜色取周围（压暗的石色 + 一点阴天/夜空），不依赖直射光，也不发白。
 		vec3 sky_c = mix(vec3(0.20, 0.24, 0.25), vec3(0.035, 0.055, 0.10), rain_dusk);
@@ -633,13 +656,18 @@ void fragment() {
 				float ac = dot(dl, vec2(-fwd.y, fwd.x));
 				float al_l = dot(lq.xz - sxz, fwd);
 				// 第七轮后：光条锚在灯脚下，从灯脚往镜头方向竖着拉，不再在街心散成不规则亮斑。
-				float over = (al < 0.0) ? (-al / (0.8 + hgt * 0.5)) : ((al > al_l) ? ((al - al_l) / 0.5) : 0.0);
-				float wid = 0.16 + 0.025 * abs(al - al_l);
-				float g = exp(-(ac * ac) / (wid * wid)) * exp(-pow(over, 1.6));
+				// 第八轮后：每盏灯一条竖向长光条：灯脚到镜头方向拉长约 2.5+1.4×灯高 米，宽约 0.2 米，
+				// 湿石面上就有（不再只在积水里），积水里更亮；沿光条有细碎的断续感。
+				float over = (al < 0.0) ? (-al / (2.5 + hgt * 1.4)) : ((al > al_l) ? ((al - al_l) / 0.45) : 0.0);
+				float wid = 0.13 + 0.010 * abs(al - al_l);
+				float g = exp(-(ac * ac) / (wid * wid)) * exp(-pow(over, 1.4));
+				if (g < 0.003) { continue; }
+				float brk = r33_noise2(vec2(al * 2.6, ac * 9.0) + lq.xz * 0.37);
+				g *= 0.55 + 0.45 * smoothstep(0.25, 0.65, brk);
 				lan += vec3(1.0, 0.58, 0.24) * g * lq.w;
 			}
-			// stronger in puddles, a dull smear on merely wet stone
-			rain_add += lan * mix(0.24, 0.42, puddle_flat) * (1.0 + rain_ring_m * 1.0);
+			float lan_w = max(rain_ground, puddle_flat);
+			rain_add += lan * lan_w * mix(0.60, 0.90, puddle_flat) * (1.0 + rain_ring_m * 0.8);
 		}
 	}
 	EMISSION = tex.rgb * emissive_color * emissive_strength + warm_rim_add + wet_rim_add + warm_wet_add + rain_add;

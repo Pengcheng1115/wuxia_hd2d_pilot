@@ -402,12 +402,19 @@ func set_env_rim_color(col: Color) -> void:
 # 第七轮后：环境轮廓光强度（上一轮 0.30 像描边，减半）；灯笼旁由场景调低到 0。
 const ENV_RIM_AMT: float = 0.15
 var _env_rim_amt_now: float = -1.0
+var _lantern_near_now: float = 0.0
 
 
 func set_env_rim_amt(v: float) -> void:
 	if _sprite_mat != null and absf(v - _env_rim_amt_now) > 0.005:
 		_env_rim_amt_now = v
 		_sprite_mat.set_shader_parameter("env_rim_amt", v)
+
+
+func set_lantern_near(v: float) -> void:
+	if _sprite_mat != null and absf(v - _lantern_near_now) > 0.01:
+		_lantern_near_now = v
+		_sprite_mat.set_shader_parameter("lantern_near", v)
 
 
 func set_night_blend(v: float) -> void:

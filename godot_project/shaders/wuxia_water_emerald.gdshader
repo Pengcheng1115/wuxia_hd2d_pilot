@@ -319,7 +319,8 @@ void fragment() {
 		if (ssr_amount > 0.001) {
 			// 第六轮后：倒影和灯笼光条会给河面加亮，这里把夜河底色压暗约 36%（第七轮显卡夜河 0.318，目标约 0.25 且低于灯笼区），
 			// 船战河面压 4.5%（0.491 → 约 0.483）。
-			col2 *= mix(1.0, 0.64, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, 0.955, clamp(flower_boat_refl, 0.0, 1.0));
+			// 第八轮后：显卡夜河 0.276（灯笼区 0.307），底色再压约 25%（0.64→0.47），倒影加强后整体约 -9%；船战河 0.490 → 0.483 再压 1.4%。
+			col2 *= mix(1.0, 0.47, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, 0.942, clamp(flower_boat_refl, 0.0, 1.0));
 		}
 		if (ssr_amount > 0.001 && is_sluice2 < 0.5) {
 			vec3 rn_w = normalize(vec3(sl2.x * n_amp * 0.32, 1.0, sl2.y * n_amp * 0.32));
@@ -384,8 +385,9 @@ void fragment() {
 				rc += textureLod(screen_tex, clamp(suv0 + vec2(0.0, sy * 2.2), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.15;
 				rc += textureLod(screen_tex, clamp(suv0 - vec2(0.0, sy * 2.2), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.15;
 				// water tints and darkens what it mirrors
-				rc *= mix(vec3(0.62, 0.78, 0.80), vec3(0.70, 0.76, 0.86), dusk);
-				float ssr_w = ssr_amount * edge_f * dist_f * mix(0.42, 0.62, fres2) * (1.0 - foam_m2 * 0.8);
+				// 第八轮后：运河房屋和桥的倒影要看得清：倒影权重加大约三成，夜里亮窗/灯笼倒影少压一点。
+				rc *= mix(vec3(0.66, 0.80, 0.82), vec3(0.80, 0.82, 0.90), dusk);
+				float ssr_w = min(ssr_amount * edge_f * dist_f * mix(0.56, 0.80, fres2) * (1.0 - foam_m2 * 0.8), 0.85);
 				col2 *= (1.0 - ssr_w);
 				ssr_add = rc * ssr_w;
 			}
