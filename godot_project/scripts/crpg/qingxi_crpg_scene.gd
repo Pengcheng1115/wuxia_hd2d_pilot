@@ -897,8 +897,11 @@ func _apply_lighting_mood(dusk: bool) -> void:
 			_env.ssao_intensity = 1.45
 			_env.ssao_radius = 0.95
 			_env.tonemap_exposure = 1.11
+			# GPU check 6007958: plaza 0.195, just under 0.20. Lift the moon on stone and roofs, not the river.
+			_sun.light_energy = 1.32
+			_base_sun_energy = 1.32
 		for pl in _lantern_lights:
-			pl.light_energy = 3.5 if _art_polish else 2.55
+			pl.light_energy = 3.9 if _art_polish else 2.55
 			if pl is OmniLight3D:
 				var opl := pl as OmniLight3D
 				# Polish: warm pools around the lanterns. GPU checks: range 12 / atten 1.25 shrank them,
@@ -1100,6 +1103,9 @@ func _update_context_exposure(_delta: float) -> void:
 		if absf(_vig_extra_now - vb) > 0.001:
 			_vig_extra_now = vb
 			_tilt_mat.set_shader_parameter("vignette_extra", vb)
+			# Cellar: softer highlight shoulder so the yellow paper and salt-sack tops on the tables do not clip
+			# to white under the stronger torch pools (GPU check: near-white 0.49% -> 0.91%).
+			_tilt_mat.set_shader_parameter("hl_knee", 0.78 if vb > 0.0 else 0.88)
 
 
 func _apply_indoor_sun_blend(ib: float) -> void:
