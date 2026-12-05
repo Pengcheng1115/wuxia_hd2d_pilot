@@ -896,16 +896,16 @@ func _apply_lighting_mood(dusk: bool) -> void:
 			# only eats the ambient that is all there is. Keep night AO near the old strength, nudge exposure.
 			_env.ssao_intensity = 1.45
 			_env.ssao_radius = 0.95
-			_env.tonemap_exposure = 1.10
+			_env.tonemap_exposure = 1.11
 		for pl in _lantern_lights:
-			pl.light_energy = 3.7 if _art_polish else 2.55
+			pl.light_energy = 3.5 if _art_polish else 2.55
 			if pl is OmniLight3D:
 				var opl := pl as OmniLight3D
-				# Polish: brighter and wider warm pools (attenuation below 1 keeps light further out);
-				# 1.25 shrank the pools on GPU.
-				opl.omni_range = 13.5 if _art_polish else 12.0
+				# Polish: warm pools around the lanterns. GPU checks: range 12 / atten 1.25 shrank them,
+				# range 13.5 / atten 0.85 washed whole walls; 11 / 1.0 sits between.
+				opl.omni_range = 11.0 if _art_polish else 12.0
 				if _art_polish:
-					opl.omni_attenuation = 0.85
+					opl.omni_attenuation = 1.0
 				opl.distance_fade_enabled = true
 				opl.distance_fade_begin = 28.0
 				opl.distance_fade_length = 6.0
@@ -1021,6 +1021,7 @@ func _apply_yanyu_default_rain_weather(fixed_rain_t: float = 0.0) -> void:
 
 
 var _cellar_road_overlay: Node3D = null
+var _vig_extra_now: float = 0.0
 var _cellar_fill_root: Node3D = null
 # 药铺地下盐窖（X[-44..-20], Z[17..35], 地面 Y≈-3.4）火把补光点位
 const CELLAR_FILL_POINTS := [Vector3(-40.0, -1.3, 21.0), Vector3(-32.0, -1.3, 21.0), Vector3(-24.0, -1.3, 21.0),
@@ -1045,8 +1046,8 @@ func _set_cellar_fill_lights(on: bool) -> void:
 			ol.omni_attenuation = 0.9
 			if _art_polish:
 				# 光池更集中：火把下亮、两灯之间和墙角暗
-				ol.light_energy = CELLAR_FILL_ENERGY * 1.4
-				ol.omni_attenuation = 1.2
+				ol.light_energy = CELLAR_FILL_ENERGY * 2.2
+				ol.omni_attenuation = 1.55
 			ol.shadow_enabled = false
 			ol.light_specular = 0.25
 			# 只照第 1 层（石墙、地面、道具），不照第 2 层的角色精灵，避免把人物洗成米黄
@@ -1070,8 +1071,8 @@ func _sync_cellar_road_overlay() -> void:
 func _context_exposure_target() -> float:
 	var tgt: float = 1.0
 	# 具名遭遇战按战斗表定值（优先于所在室内的取值，避免叠加过亮）
-	# 美术质感轮：地窖的"太阳"调弱、光池更集中后，整体曝光补 +9%，保住 ta_lock 0.24 亮度下限
-	var cellar_k: float = 1.17 if _art_polish else 1.0
+	# 美术质感轮：地窖光池更集中、四角加了暗角后，整体曝光补到 ×1.29，保住 ta_lock 0.24 亮度下限
+	var cellar_k: float = 1.29 if _art_polish else 1.0
 	if _in_battle and CTX_EXPOSURE_BATTLE.has(_active_encounter_id):
 		var bk: float = float(CTX_EXPOSURE_BATTLE[_active_encounter_id])
 		return bk * (cellar_k if _active_encounter_id == "cellar" else 1.0)
@@ -1093,6 +1094,12 @@ func _update_context_exposure(_delta: float) -> void:
 	_ctx_exposure_mult = _context_exposure_target()
 	if absf(_cam_attrs.exposure_multiplier - _ctx_exposure_mult) > 0.002:
 		_cam_attrs.exposure_multiplier = _ctx_exposure_mult
+	if _art_polish and _tilt_mat != null:
+		# Cellar: extra vignette so the room corners sink into dark while torch pools stay readable.
+		var vb: float = 0.34 if (_cellar_lighting_active or (_in_battle and _active_encounter_id == "cellar")) else 0.0
+		if absf(_vig_extra_now - vb) > 0.001:
+			_vig_extra_now = vb
+			_tilt_mat.set_shader_parameter("vignette_extra", vb)
 
 
 func _apply_indoor_sun_blend(ib: float) -> void:

@@ -18,6 +18,7 @@ uniform float blur_radius_px : hint_range(0.0, 9.0) = 0.0;
 uniform float vignette_outdoor : hint_range(0.0, 0.25) = 0.075;
 uniform float vignette_indoor : hint_range(0.0, 0.25) = 0.145;
 uniform float vignette_battle : hint_range(0.0, 0.30) = 0.125;
+uniform float vignette_extra : hint_range(0.0, 0.40) = 0.0;
 
 // Stage 2 Misty Rain (Yanyu Boat Crossing atmosphere — default 0.0 keeps dry scenes untouched!)
 uniform float rain_intensity : hint_range(0.0, 1.0) = 0.0;
@@ -175,6 +176,9 @@ void fragment() {
 		float vig_base = mix(vignette_outdoor, vignette_indoor, clamp(indoor_blend, 0.0, 1.0));
 		float vig_str = mix(vig_base, vignette_battle, clamp(battle_blend, 0.0, 1.0));
 		graded *= (1.0 - vig_t * vig_str * smoothstep(0.03, 0.18, g_luma) * vec3(0.90, 0.97, 1.10));
+		// Extra scene vignette (cellar): wider falloff, not luma-gated, so dim corners also sink.
+		float vig_x = smoothstep(0.22, 0.80, length(vig_d));
+		graded *= (1.0 - vig_x * vignette_extra);
 
 		col = mix(col, graded, grade_enabled);
 	}

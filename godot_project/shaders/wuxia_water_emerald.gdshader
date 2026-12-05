@@ -132,6 +132,8 @@ void fragment() {
 
 		vec2 sl2 = vec2(h_lo - h_x, h_lo - h_z);
 		float rsw = clamp(refl_soften, 0.0, 1.0);
+		// Night tweaks for the Qingxi river only; the ch1 flower-boat river keeps the earlier look (GPU check: it went grey).
+		float dn = dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0));
 		if (rsw > 0.0) {
 			// Lighting normal from smooth (unquantized) waves plus two layers of fine moving ripples:
 			// the sun/sky now breaks into small glints instead of whole flat cells lighting up (blocky reflections).
@@ -148,7 +150,7 @@ void fragment() {
 			float fx = gnoise(fr1 + vec2(ef * 3.1, 0.0)) * 0.5 + gnoise(fr2 + vec2(ef * 5.3, 0.0)) * 0.5;
 			float fz = gnoise(fr1 + vec2(0.0, ef * 4.6)) * 0.5 + gnoise(fr2 + vec2(0.0, ef * 3.7)) * 0.5;
 			// Night: fine ripples mostly off; under the moon they turned every tiny facet into a white dot.
-			vec2 sl_smooth = vec2(s0 - sx, s0 - sz) + vec2(f0 - fx, f0 - fz) * mix(0.55, 0.30, dusk);
+			vec2 sl_smooth = vec2(s0 - sx, s0 - sz) + vec2(f0 - fx, f0 - fz) * mix(0.55, 0.30, dn);
 			sl2 = mix(sl2, sl_smooth, rsw);
 		}
 		// True DEPTH_TEXTURE + canal-center depth gradient (shallow emerald bank -> rich deep ink-teal center; strictly darker than sunlit stone!)
@@ -196,8 +198,8 @@ void fragment() {
 		// Polish: broad slow tone patches so large water areas are not one flat teal.
 		float macro_tone = gnoise(wp.xz * vec2(0.075, 0.060) + vec2(t * 0.020, -t * 0.035));
 		col2 *= mix(1.0, 0.86 + 0.26 * macro_tone, rsw * 0.70);
-		// Night: lift toward a pale moonlit blue-teal (GPU check read the polished river as deep navy).
-		col2 = mix(col2, col2 * vec3(1.05, 1.30, 1.22) + vec3(0.012, 0.030, 0.045), rsw * dusk);
+		// GPU check: the full lift read as grey ice (river luma 0.24 -> 0.45). Keep a light blue-teal nudge only.
+		col2 = mix(col2, col2 * vec3(1.00, 1.12, 1.10) + vec3(0.0, 0.010, 0.018), rsw * dn);
 
 		// Organic broken pixel-styled shoreline, pier & boat-hull foam (NO rigid straight 1px outline!)
 		float f_noise2 = gnoise(q_xz * vec2(1.45, 1.30) + vec2(0.0, -t * 0.44));
@@ -262,7 +264,7 @@ void fragment() {
 		float sp_tight = pow(max(dot(wn2, hw2), 0.0), 220.0);
 		// Night: tight sparkles became a field of white dots under the moon; use a soft broad moon sheen instead
 		// (normals are smooth now, so the broad lobe gives soft streaks, not the old blocks).
-		float spk_pol = mix(smoothstep(0.35, 0.90, sp_tight) * 0.55, smoothstep(0.06, 0.55, sp_w2) * 0.30, dusk) * mix(1.0, 0.25, is_sluice2);
+		float spk_pol = mix(smoothstep(0.35, 0.90, sp_tight) * 0.55, smoothstep(0.10, 0.60, sp_w2) * 0.14, dn) * mix(1.0, 0.25, is_sluice2);
 		spk2 = mix(spk2, spk_pol, clamp(refl_soften, 0.0, 1.0));
 		vec3 glint2 = mix(vec3(0.88, 0.94, 0.94), vec3(0.62, 0.78, 0.98), dusk);
 
@@ -278,10 +280,10 @@ void fragment() {
 		float rs2 = clamp(refl_soften, 0.0, 1.0);
 		// Polish: engine specular mostly off (it mirrored the bright sky into big white patches);
 		// sky colour comes from the Fresnel mix above and sparkle from the small emissive glints.
-		// Night keeps a soft moon sheen (dim sky cannot blow out), so the river reads pale moonlit, not deep navy.
-		ROUGHNESS = mix(mix(0.15, mix(0.46, 0.34, dusk), rs2), 0.50, foam_m2);
+		// Night (Qingxi river only): slightly smoother and a touch more specular for a faint moon sheen.
+		ROUGHNESS = mix(mix(0.15, mix(0.46, 0.44, dn), rs2), 0.50, foam_m2);
 		METALLIC = 0.02;
-		SPECULAR = mix(0.54, mix(0.12, 0.40, dusk), rs2);
+		SPECULAR = mix(0.54, mix(mix(0.12, 0.08, dusk), 0.16, dn), rs2);
 		EMISSION = glint2 * (spk2 * mix(0.22, 0.52, dusk)) + night_lantern_emit + night_boat_red + body_sheen2;
 	} else {
 		float h = sample_wave_height(wp.xz, t);
