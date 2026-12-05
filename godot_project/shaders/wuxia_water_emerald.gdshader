@@ -328,7 +328,7 @@ void fragment() {
 			// 船战河面压 4.5%（0.491 → 约 0.483）。
 			// 第八轮后：显卡夜河 0.276（灯笼区 0.307），底色再压约 25%（0.64→0.47），倒影加强后整体约 -9%；船战河 0.490 → 0.483 再压 1.4%。
 			// 第九轮后：显卡夜河 0.267（目标 0.25）、运河白天 0.240（目标 0.232）、船战河 0.489（目标 0.483）：再各压一档。
-			col2 *= mix(1.0, 0.37, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, mix(0.86, 0.91, dusk), clamp(flower_boat_refl, 0.0, 1.0));
+			col2 *= mix(1.0, 0.37, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, mix(0.74, 0.91, dusk), clamp(flower_boat_refl, 0.0, 1.0));
 		}
 		if (ssr_amount > 0.001 && is_sluice2 < 0.5) {
 			vec3 rn_w = normalize(vec3(sl2.x * n_amp * 0.32, 1.0, sl2.y * n_amp * 0.32));

@@ -571,7 +571,6 @@ void fragment() {
 	float warm_wet = 0.0;
 	float puddle_flat = 0.0;
 	float rain_ring_m = 0.0;
-	float puddle_rim = 0.0;
 	float rain_splash = 0.0;
 	float rain_ground = 0.0;
 	// Rain-slicked street darkening & glossy puddle reflection (strictly outdoor upward surfaces, protects indoor floors!)
@@ -597,33 +596,45 @@ void fragment() {
 				// 第十轮后：水洼本身更暗，整条街的通湿压暗相应减轻，街道整体亮度不掉。
 				tex.rgb *= mix(vec3(1.0), vec3(0.99, 0.995, 1.0), rw * 0.85 * rain_polish);
 				float ground_m = smoothstep(0.90, 0.97, wnorm.y) * (1.0 - smoothstep(0.55, 0.90, v_world_pos.y));
+				// 第十一轮后：木码头、木板上不积水（偏暖偏黄的表面当成木头），只在青石地面上画水洼。
+				float tex_l0 = max(dot(tex.rgb, vec3(0.299, 0.587, 0.114)), 0.04);
+				ground_m *= 1.0 - smoothstep(0.45, 0.70, (tex.r - tex.b) / tex_l0);
 				// 第七轮后：积水只铺约两成（之前约四成，白天成片灰白像积雪）。
 				// 第十轮后：水洼形状不规则：取样坐标先用一层低频噪声扭一下（约 1.5 米），不再是圆滚滚的斑点；
 				// 水洼再暗约两成，边缘一圈细的天光反光边。
 				vec2 pw_xz = v_world_pos.xz + (vec2(r33_noise2(v_world_pos.xz * 0.27 + vec2(1.7, 4.2)), r33_noise2(v_world_pos.xz * 0.27 + vec2(-5.3, 0.9))) - 0.5) * 3.0;
 				float pb_n = r33_noise2(pw_xz * 0.20 + vec2(4.7, -3.1)) * 0.70 + r33_noise2(pw_xz * 0.58 + vec2(-9.2, 6.4)) * 0.30;
 				float pud_big = smoothstep(0.605, 0.640, pb_n) * ground_m * rw * rain_polish;
-				float pud_rim = (smoothstep(0.588, 0.606, pb_n) - smoothstep(0.608, 0.628, pb_n)) * ground_m * rw * rain_polish;
+				// 第十一轮后：显卡上反光边是一圈圈米白实线（像粉笔描边）：只留背向镜头那一侧半圈（映天光的一侧），
+				// 线更细、只有原来约四分之一的强度，而且画进反照率（会被人物、摊位的影子盖住），不再自发光。
+				vec2 cam_fwd = normalize(v_world_pos.xz - CAMERA_POSITION_WORLD.xz + vec2(0.0001));
+				vec2 pw2 = pw_xz + cam_fwd * 0.30;
+				float pb_n2 = r33_noise2(pw2 * 0.20 + vec2(4.7, -3.1)) * 0.70 + r33_noise2(pw2 * 0.58 + vec2(-9.2, 6.4)) * 0.30;
+				float far_side = smoothstep(0.0, 0.006, pb_n - pb_n2);
+				float pud_rim = (smoothstep(0.596, 0.606, pb_n) - smoothstep(0.608, 0.616, pb_n)) * far_side * ground_m * rw * rain_polish;
 				// A water film hides most of the stone grain: flatten toward the stone's mean tone, then darken.
 				float st_l = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
 				tex.rgb = mix(tex.rgb, vec3(st_l) * vec3(0.92, 0.97, 1.04), pud_big * 0.80);
-				tex.rgb *= mix(vec3(1.0), vec3(0.48, 0.52, 0.58), pud_big);
+				tex.rgb *= mix(vec3(1.0), vec3(0.40, 0.44, 0.50), pud_big);
 				// 第八轮后：再撒一层小块深色水洼（约 0.6–1.2 米一块），只压暗、不发白。
 				// 第九轮后：显卡上小水洼几乎看不见，改成几块明显的深色水洼（约 1–2.5 米，边缘清楚，水面压平几乎看不到石纹）。
 				float pud_s_n = r33_noise2(pw_xz * 0.62 + vec2(2.3, 8.9)) * 0.78 + r33_noise2(pw_xz * 2.2 + vec2(-6.1, 3.3)) * 0.22;
 				float pud_small = smoothstep(0.685, 0.705, pud_s_n) * (1.0 - pud_big) * ground_m * rw * rain_polish;
-				pud_rim = max(pud_rim, (smoothstep(0.672, 0.684, pud_s_n) - smoothstep(0.686, 0.698, pud_s_n)) * (1.0 - pud_big) * ground_m * rw * rain_polish);
+				vec2 pw3 = pw_xz + cam_fwd * 0.18;
+				float pud_s_n2 = r33_noise2(pw3 * 0.62 + vec2(2.3, 8.9)) * 0.78 + r33_noise2(pw3 * 2.2 + vec2(-6.1, 3.3)) * 0.22;
+				float far_s = smoothstep(0.0, 0.006, pud_s_n - pud_s_n2);
+				pud_rim = max(pud_rim, (smoothstep(0.676, 0.684, pud_s_n) - smoothstep(0.686, 0.693, pud_s_n)) * far_s * (1.0 - pud_big) * ground_m * rw * rain_polish);
 				tex.rgb = mix(tex.rgb, vec3(st_l) * vec3(0.88, 0.95, 1.05), pud_small * 0.92);
-				tex.rgb *= mix(vec3(1.0), vec3(0.36, 0.40, 0.46), pud_small);
+				tex.rgb *= mix(vec3(1.0), vec3(0.32, 0.36, 0.42), pud_small);
+				tex.rgb = mix(tex.rgb, mix(vec3(0.46, 0.50, 0.52), vec3(0.16, 0.20, 0.28), rain_dusk), pud_rim * 0.26);
 				pud_big = max(pud_big, pud_small * 0.85);
-				puddle_rim = pud_rim;
 				rain_ground = ground_m * rw * rain_polish;
 				puddle_flat = pud_big;
 				eff_nrm_depth *= (1.0 - 0.85 * pud_big);
 				// 第七轮后：反光不靠直射光（显卡上 0.05 粗糙度 + 0.9 高光把太阳打成成片白斑、被楼影切出硬边），
 				// 粗糙度只降到 0.20、高光压到 0.40，倒影改由下面的环境色自发光给出。
 				eff_rough = mix(eff_rough, 0.20, pud_big);
-				eff_spec = mix(eff_spec, 0.40, pud_big);
+				eff_spec = mix(eff_spec, 0.30, pud_big);
 				// Rain-drop rings in the puddles, tiny splash crowns everywhere on the ground.
 				vec4 ra = rr_rings(v_world_pos.xz * 2.1, TIME * 1.15);
 				vec4 rb = rr_rings(v_world_pos.xz * 2.9 + vec2(5.3, 1.7), TIME * 1.40 + 0.41);
@@ -657,15 +668,13 @@ void fragment() {
 	vec3 wet_rim_add = vec3(0.32, 0.48, 0.54) * (fres * wet_sheen * 0.09);
 	vec3 warm_wet_add = vec3(1.0, 0.72, 0.42) * (warm_wet * (0.012 + 0.16 * fres));
 	vec3 rain_add = vec3(0.0);
-	if (rain_polish > 0.001 && (puddle_flat > 0.001 || rain_splash > 0.001 || rain_ground > 0.001 || puddle_rim > 0.001)) {
+	if (rain_polish > 0.001 && (puddle_flat > 0.001 || rain_splash > 0.001 || rain_ground > 0.001)) {
 		// Puddles mirror the overcast / night sky (Fresnel) and catch the falling drops.
 		// 第七轮后：倒影颜色取周围（压暗的石色 + 一点阴天/夜空），不依赖直射光，也不发白。
 		vec3 sky_c = mix(vec3(0.20, 0.24, 0.25), vec3(0.035, 0.055, 0.10), rain_dusk);
 		vec3 surround_c = mix(sky_c, tex.rgb * 1.6, 0.45);
 		float pf = 0.55 + 0.45 * fres;
-		rain_add += surround_c * puddle_flat * pf * mix(0.24, 0.50, rain_dusk);
-		// 水洼边缘一圈天光反光（白天亮灰青、夜里淡蓝），让暗水洼和湿石面分得开。
-		rain_add += mix(vec3(0.24, 0.27, 0.29), vec3(0.08, 0.11, 0.17), rain_dusk) * puddle_rim * (0.70 + 0.30 * fres);
+		rain_add += surround_c * puddle_flat * pf * mix(0.15, 0.46, rain_dusk);
 		rain_add += surround_c * rain_ring_m * 0.30;
 		rain_add += mix(tex.rgb * 1.2 + vec3(0.04), vec3(0.16, 0.20, 0.28), rain_dusk) * rain_splash * 0.16;
 		// Night: lantern light lies on the wet stones as long warm streaks running toward the viewer.
