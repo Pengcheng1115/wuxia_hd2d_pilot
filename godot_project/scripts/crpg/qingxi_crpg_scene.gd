@@ -1071,8 +1071,8 @@ func _sync_cellar_road_overlay() -> void:
 func _context_exposure_target() -> float:
 	var tgt: float = 1.0
 	# 具名遭遇战按战斗表定值（优先于所在室内的取值，避免叠加过亮）
-	# 美术质感轮：地窖光池更集中、四角加了暗角后，整体曝光补到 ×1.29，保住 ta_lock 0.24 亮度下限
-	var cellar_k: float = 1.29 if _art_polish else 1.0
+	# 美术质感轮：地窖光池更集中、四角加了暗角后，整体曝光补到 ×1.44，保住 ta_lock 0.24 亮度下限
+	var cellar_k: float = 1.44 if _art_polish else 1.0
 	if _in_battle and CTX_EXPOSURE_BATTLE.has(_active_encounter_id):
 		var bk: float = float(CTX_EXPOSURE_BATTLE[_active_encounter_id])
 		return bk * (cellar_k if _active_encounter_id == "cellar" else 1.0)
@@ -1096,7 +1096,7 @@ func _update_context_exposure(_delta: float) -> void:
 		_cam_attrs.exposure_multiplier = _ctx_exposure_mult
 	if _art_polish and _tilt_mat != null:
 		# Cellar: extra vignette so the room corners sink into dark while torch pools stay readable.
-		var vb: float = 0.34 if (_cellar_lighting_active or (_in_battle and _active_encounter_id == "cellar")) else 0.0
+		var vb: float = 0.46 if (_cellar_lighting_active or (_in_battle and _active_encounter_id == "cellar")) else 0.0
 		if absf(_vig_extra_now - vb) > 0.001:
 			_vig_extra_now = vb
 			_tilt_mat.set_shader_parameter("vignette_extra", vb)

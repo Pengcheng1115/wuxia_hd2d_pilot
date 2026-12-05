@@ -177,7 +177,7 @@ void fragment() {
 		float vig_str = mix(vig_base, vignette_battle, clamp(battle_blend, 0.0, 1.0));
 		graded *= (1.0 - vig_t * vig_str * smoothstep(0.03, 0.18, g_luma) * vec3(0.90, 0.97, 1.10));
 		// Extra scene vignette (cellar): wider falloff, not luma-gated, so dim corners also sink.
-		float vig_x = smoothstep(0.22, 0.80, length(vig_d));
+		float vig_x = smoothstep(0.16, 0.70, length(vig_d));
 		graded *= (1.0 - vig_x * vignette_extra);
 
 		col = mix(col, graded, grade_enabled);

@@ -329,8 +329,8 @@ void light() {
 		SPECULAR_LIGHT += min(light_irrad * graze_fire * 0.42, vec3(0.24));
 		// Polish: the diffuse knee below squashes lantern light on figures that the moon already lit,
 		// so the warm pool never showed on GPU. Add a capped warm albedo term outside the knee.
-		vec3 lan_warm = ALBEDO * light_irrad * local_wrap * 0.85 * lan_k;
-		SPECULAR_LIGHT += min(lan_warm, vec3(0.30, 0.22, 0.14));
+		vec3 lan_warm = ALBEDO * light_irrad * local_wrap * 1.45 * lan_k;
+		SPECULAR_LIGHT += min(lan_warm, vec3(0.44, 0.31, 0.18));
 	}
 
 	// Order-independent soft irradiance knee: preserves fire-bounce headroom up to 0.98 without white-robe bloom blowout

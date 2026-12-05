@@ -197,9 +197,11 @@ void fragment() {
 
 		// Polish: broad slow tone patches so large water areas are not one flat teal.
 		float macro_tone = gnoise(wp.xz * vec2(0.075, 0.060) + vec2(t * 0.020, -t * 0.035));
-		col2 *= mix(1.0, 0.86 + 0.26 * macro_tone, rsw * 0.70);
-		// GPU check: the full lift read as grey ice (river luma 0.24 -> 0.45). Keep a light blue-teal nudge only.
-		col2 = mix(col2, col2 * vec3(1.00, 1.12, 1.10) + vec3(0.0, 0.010, 0.018), rsw * dn);
+		// Night (Qingxi river): smaller tone swing, the big patches read as blotches on GPU.
+		col2 *= mix(1.0, 0.86 + 0.26 * macro_tone, rsw * mix(0.70, 0.30, dn));
+		// GPU checks: lifting the night river read as grey ice (0.45), then still brighter than the lantern pools (0.33).
+		// Keep it slightly below the lanterns, with a faint blue-teal bias.
+		col2 = mix(col2, col2 * vec3(0.88, 0.96, 0.96), rsw * dn);
 
 		// Organic broken pixel-styled shoreline, pier & boat-hull foam (NO rigid straight 1px outline!)
 		float f_noise2 = gnoise(q_xz * vec2(1.45, 1.30) + vec2(0.0, -t * 0.44));
@@ -264,7 +266,7 @@ void fragment() {
 		float sp_tight = pow(max(dot(wn2, hw2), 0.0), 220.0);
 		// Night: tight sparkles became a field of white dots under the moon; use a soft broad moon sheen instead
 		// (normals are smooth now, so the broad lobe gives soft streaks, not the old blocks).
-		float spk_pol = mix(smoothstep(0.35, 0.90, sp_tight) * 0.55, smoothstep(0.10, 0.60, sp_w2) * 0.14, dn) * mix(1.0, 0.25, is_sluice2);
+		float spk_pol = mix(smoothstep(0.35, 0.90, sp_tight) * 0.55, smoothstep(0.10, 0.60, sp_w2) * 0.06, dn) * mix(1.0, 0.25, is_sluice2);
 		spk2 = mix(spk2, spk_pol, clamp(refl_soften, 0.0, 1.0));
 		vec3 glint2 = mix(vec3(0.88, 0.94, 0.94), vec3(0.62, 0.78, 0.98), dusk);
 
@@ -281,9 +283,9 @@ void fragment() {
 		// Polish: engine specular mostly off (it mirrored the bright sky into big white patches);
 		// sky colour comes from the Fresnel mix above and sparkle from the small emissive glints.
 		// Night (Qingxi river only): slightly smoother and a touch more specular for a faint moon sheen.
-		ROUGHNESS = mix(mix(0.15, mix(0.46, 0.44, dn), rs2), 0.50, foam_m2);
+		ROUGHNESS = mix(mix(0.15, mix(0.46, 0.46, dn), rs2), 0.50, foam_m2);
 		METALLIC = 0.02;
-		SPECULAR = mix(0.54, mix(mix(0.12, 0.08, dusk), 0.16, dn), rs2);
+		SPECULAR = mix(0.54, mix(mix(0.12, 0.08, dusk), 0.08, dn), rs2);
 		EMISSION = glint2 * (spk2 * mix(0.22, 0.52, dusk)) + night_lantern_emit + night_boat_red + body_sheen2;
 	} else {
 		float h = sample_wave_height(wp.xz, t);
