@@ -26,6 +26,12 @@ uniform float fade_alpha : hint_range(0.0, 1.0) = 1.0;
 uniform float parallax_depth : hint_range(0.0, 0.08) = 0.028;
 uniform int ground_style_mode = 0; // 0=旧版路径（草地/屋顶/墙裙/侧边石台等全部非铺装部件）；2=方案B沧州古砌，仅由 Batcher.get_paved_ground_mat() 在铺装地面材质上开启；1=方案A（预览贴图已清理，不再使用）
 uniform float rain_wetness : hint_range(0.0, 1.0) = 0.0;
+// 2026-12-05 第六轮后（冲 8 分）：雨地质感。rain_polish=1 时地面整体更湿更深、积水更平更亮（反天光、夜里映灯笼暖光条）、
+// 积水里有雨点涟漪、地面有细小溅水亮点。0 = 原样（--polish-off）。
+uniform float rain_polish : hint_range(0.0, 1.0) = 0.0;
+uniform float rain_dusk : hint_range(0.0, 1.0) = 0.0;
+uniform int lantern_refl_count = 0;
+uniform vec4 lantern_refl_pos[16];
 
 varying vec3 v_world_pos;
 varying vec3 v_world_normal;
@@ -56,6 +62,23 @@ vec2 pixel_aa_uv_grad(vec2 uv_in, vec2 tex_size, vec2 duv_x, vec2 duv_y) {
 	vec2 f_aa = clamp(f / (2.0 * half_w), vec2(0.0), vec2(0.5))
 		+ clamp((f - (1.0 - half_w)) / (2.0 * half_w), vec2(0.0), vec2(0.5));
 	return (i + f_aa) / tex_size;
+}
+
+// Rain-drop ripple rings: one drop per cell, random centre and phase. xy = ring slope, z = ring mask, w = splash flash.
+vec4 rr_rings(vec2 p, float tt) {
+	vec2 cell = floor(p);
+	vec2 f = fract(p);
+	float h = r33_hash21(cell);
+	vec2 c = vec2(r33_hash21(cell + 17.3), r33_hash21(cell + 41.9)) * 0.5 + 0.25;
+	float ph = fract(tt * (0.85 + 0.3 * h) + h);
+	vec2 d = f - c;
+	float r = length(d);
+	float rad = ph * 0.30;
+	float fade = (1.0 - ph) * (1.0 - ph);
+	float ring = exp(-pow((r - rad) / 0.032, 2.0)) * fade;
+	float wave = sin((r - rad) * 90.0) * ring;
+	float splash = exp(-r * r / 0.010) * (1.0 - smoothstep(0.0, 0.10, ph));
+	return vec4(d / max(r, 0.0001) * wave, ring, splash);
 }
 
 void vertex() {
@@ -485,6 +508,9 @@ void fragment() {
 	}
 
 	float warm_wet = 0.0;
+	float puddle_flat = 0.0;
+	float rain_ring_m = 0.0;
+	float rain_splash = 0.0;
 	// Rain-slicked street darkening & glossy puddle reflection (strictly outdoor upward surfaces, protects indoor floors!)
 	if (rain_wetness > 0.005 && roughness_min < 0.70) {
 		float up_m = smoothstep(0.45, 0.85, wnorm.y);
@@ -503,11 +529,33 @@ void fragment() {
 			float ave_w = step(110.0, v_world_pos.x) * (1.0 - smoothstep(3.2, 3.9, abs(v_world_pos.z)));
 			warm_wet = puddle_w * ave_w * (0.35 + 0.65 * pud_m);
 			eff_spec = mix(eff_spec, max(eff_spec, 0.84), warm_wet * 0.6);
+			if (rain_polish > 0.001) {
+				// Whole street reads soaked: darker, a little cooler; puddles larger, flatter and glassier.
+				tex.rgb *= mix(vec3(1.0), vec3(0.86, 0.88, 0.92), rw * 0.85 * rain_polish);
+				float ground_m = smoothstep(0.90, 0.97, wnorm.y) * (1.0 - smoothstep(0.55, 0.90, v_world_pos.y));
+				float pud_big = smoothstep(0.46, 0.60, pud_lo * 0.70 + pud_hi * 0.30) * ground_m * rw * rain_polish;
+				// A water film hides most of the stone grain: flatten toward the stone's mean tone, then darken.
+				float st_l = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+				tex.rgb = mix(tex.rgb, vec3(st_l) * vec3(0.92, 0.97, 1.04), pud_big * 0.70);
+				tex.rgb *= mix(vec3(1.0), vec3(0.58, 0.62, 0.68), pud_big);
+				puddle_flat = pud_big;
+				eff_nrm_depth *= (1.0 - 0.85 * pud_big);
+				eff_rough = mix(eff_rough, 0.05, pud_big);
+				eff_spec = mix(eff_spec, 0.90, pud_big);
+				// Rain-drop rings in the puddles, tiny splash crowns everywhere on the ground.
+				vec4 ra = rr_rings(v_world_pos.xz * 2.1, TIME * 1.15);
+				vec4 rb = rr_rings(v_world_pos.xz * 2.9 + vec2(5.3, 1.7), TIME * 1.40 + 0.41);
+				vec2 ring_sl = (ra.xy + rb.xy * 0.8);
+				nrm_rgb.xy += ring_sl * 0.22 * pud_big;
+				rain_ring_m = max(ra.z, rb.z * 0.8) * pud_big;
+				rain_splash = max(ra.w, rb.w) * ground_m * rw * rain_polish;
+				wet_sheen = max(wet_sheen, max(pud_big, rw * 0.6));
+			}
 		}
 	}
 
 	// Toksvig geometric-normal Specular AA keeps high-res speculars crisp without crawl
-	eff_rough = clamp(sqrt(eff_rough * eff_rough + grad_aa * 0.22), 0.24, 0.98);
+	eff_rough = clamp(sqrt(eff_rough * eff_rough + grad_aa * 0.22 * (1.0 - puddle_flat)), mix(0.24, 0.05, puddle_flat), 0.98);
 	tex.rgb *= mix(0.88, 1.0, clamp(fade_alpha, 0.0, 1.0));
 
 	ALBEDO = tex.rgb + bevel_rim_add;
@@ -526,5 +574,39 @@ void fragment() {
 	vec3 warm_rim_add = vec3(1.0, 0.86, 0.62) * (fres * rim_strength * sun_face * 0.045);
 	vec3 wet_rim_add = vec3(0.32, 0.48, 0.54) * (fres * wet_sheen * 0.09);
 	vec3 warm_wet_add = vec3(1.0, 0.72, 0.42) * (warm_wet * (0.012 + 0.16 * fres));
-	EMISSION = tex.rgb * emissive_color * emissive_strength + warm_rim_add + wet_rim_add + warm_wet_add;
+	vec3 rain_add = vec3(0.0);
+	if (rain_polish > 0.001 && (puddle_flat > 0.001 || rain_splash > 0.001)) {
+		// Puddles mirror the overcast / night sky (Fresnel) and catch the falling drops.
+		vec3 sky_c = mix(vec3(0.30, 0.36, 0.40), vec3(0.035, 0.055, 0.10), rain_dusk);
+		float pf = 0.55 + 0.45 * fres;
+		rain_add += sky_c * puddle_flat * pf * mix(0.95, 0.70, rain_dusk);
+		rain_add += sky_c * rain_ring_m * 0.9;
+		rain_add += mix(vec3(0.55, 0.60, 0.64), vec3(0.22, 0.28, 0.40), rain_dusk) * rain_splash * 0.45;
+		// Night: lantern light lies on the wet stones as long warm streaks running toward the viewer.
+		if (rain_dusk > 0.5 && lantern_refl_count > 0) {
+			vec3 cam_w = CAMERA_POSITION_WORLD;
+			vec3 lan = vec3(0.0);
+			for (int li = 0; li < 16; li++) {
+				if (li >= lantern_refl_count) { break; }
+				vec4 lq = lantern_refl_pos[li];
+				float hgt = lq.y - v_world_pos.y;
+				if (hgt < 0.25) { continue; }
+				float lm_y = v_world_pos.y - hgt;
+				float kk = (cam_w.y - v_world_pos.y) / max(cam_w.y - lm_y, 0.01);
+				vec2 sxz = cam_w.xz + (lq.xz - cam_w.xz) * kk;
+				vec2 fwd = normalize(lq.xz - cam_w.xz + vec2(0.0001));
+				vec2 dl = v_world_pos.xz - sxz;
+				float al = dot(dl, fwd);
+				float ac = dot(dl, vec2(-fwd.y, fwd.x));
+				float al_l = dot(lq.xz - sxz, fwd);
+				float over = (al < 0.0) ? (-al / (1.6 + hgt * 1.2)) : ((al > al_l) ? ((al - al_l) / 0.8) : 0.0);
+				float wid = 0.22 + 0.06 * abs(al);
+				float g = exp(-(ac * ac) / (wid * wid)) * exp(-pow(over, 1.6));
+				lan += vec3(1.0, 0.58, 0.24) * g * lq.w;
+			}
+			// stronger in puddles, a dull smear on merely wet stone
+			rain_add += lan * mix(0.10, 0.55, puddle_flat) * (1.0 + rain_ring_m * 2.0);
+		}
+	}
+	EMISSION = tex.rgb * emissive_color * emissive_strength + warm_rim_add + wet_rim_add + warm_wet_add + rain_add;
 }

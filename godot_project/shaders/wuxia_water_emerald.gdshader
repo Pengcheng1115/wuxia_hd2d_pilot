@@ -31,6 +31,13 @@ uniform int water_style_mode = 2;
 // 2026-12-04 美术质感轮：1.0 = 反光柔化。横波笔触（反照率）不变，只让参与打光的法线变缓、粗糙度变高，
 // 天空/月光反射不再碎成一块块白斑；夜里再压一点镜面。0.0 = 原样（--polish-off）。
 uniform float refl_soften : hint_range(0.0, 1.0) = 0.0;      // Default 2 = Option B (水墨青澜 · 经典 HD-2D 横波叠浪); 0=legacy comparison only
+// 2026-12-05 第六轮后（冲 8 分）：水面倒影。ssr_amount>0 时用屏幕空间光线步进反射岸上建筑、桥和亮窗；
+// lantern_refl_* 按灯笼世界坐标在水面画夜里的暖色拉长光条；rain_ripple>0 时叠加雨点涟漪。全部默认 0（--polish-off 原样）。
+uniform float ssr_amount : hint_range(0.0, 1.0) = 0.0;
+uniform float lantern_refl_amount : hint_range(0.0, 3.0) = 0.0;
+uniform int lantern_refl_count = 0;
+uniform vec4 lantern_refl_pos[16];
+uniform float rain_ripple : hint_range(0.0, 1.0) = 0.0;
 
 vec2 hash22(vec2 p) {
 	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
@@ -61,6 +68,28 @@ float sample_wave_height(vec2 xz, float t) {
 	vec2 uv_mid = xz * vec2(0.95, 0.68) + vec2(-t * 0.26, -t * 0.44);
 	vec2 uv_hi = xz * vec2(2.65, 2.20) + vec2(t * 0.42, -t * 0.96);
 	return water_fbm_low(uv_lo) * 0.42 + water_fbm_low(uv_mid) * 0.36 + gnoise(uv_hi) * 0.22;
+}
+
+float rr_hash(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+// Rain-drop ripple rings: one drop per cell, random centre and phase. Returns the ring slope (xz) and a ring mask (z).
+vec3 rain_rings(vec2 p, float tt) {
+	vec2 cell = floor(p);
+	vec2 f = fract(p);
+	float h = rr_hash(cell);
+	vec2 c = vec2(rr_hash(cell + 17.3), rr_hash(cell + 41.9)) * 0.5 + 0.25;
+	float ph = fract(tt * (0.85 + 0.3 * h) + h);
+	vec2 d = f - c;
+	float r = length(d);
+	float rad = ph * 0.30;
+	float fade = (1.0 - ph) * (1.0 - ph);
+	float ring = exp(-pow((r - rad) / 0.030, 2.0)) * fade;
+	float wave = sin((r - rad) * 95.0) * ring;
+	return vec3(d / max(r, 0.0001) * wave, ring);
 }
 
 void fragment() {
@@ -152,6 +181,13 @@ void fragment() {
 			// Night: fine ripples mostly off; under the moon they turned every tiny facet into a white dot.
 			vec2 sl_smooth = vec2(s0 - sx, s0 - sz) + vec2(f0 - fx, f0 - fz) * mix(0.55, 0.30, dn);
 			sl2 = mix(sl2, sl_smooth, rsw);
+		}
+		float rain_ring_m = 0.0;
+		if (rain_ripple > 0.001) {
+			vec3 rr1 = rain_rings(wp.xz * 1.6, TIME * 1.10);
+			vec3 rr2 = rain_rings(wp.xz * 2.3 + vec2(7.1, 3.3), TIME * 1.35 + 0.37);
+			sl2 += (rr1.xy + rr2.xy * 0.8) * 0.055 * rain_ripple;
+			rain_ring_m = max(rr1.z, rr2.z * 0.8) * rain_ripple;
 		}
 		// True DEPTH_TEXTURE + canal-center depth gradient (shallow emerald bank -> rich deep ink-teal center; strictly darker than sunlit stone!)
 		float center_deep_boost = (1.0 - smoothstep(0.18, 0.92, bnorm2)) * 1.35 * (1.0 - is_sluice2);
@@ -278,6 +314,114 @@ void fragment() {
 		vec3 night_boat_red = vec3(0.68, 0.20, 0.14) * night_gate * night_boat_glow_w * 0.14 * crest_sharp;
 		vec3 body_sheen2 = mix(vec3(0.0), vec3(0.032, 0.072, 0.122), night_gate) * (0.35 + 0.65 * fres2) * mix(1.0, 0.35, is_sluice2);
 
+		// ── 第六轮后：屏幕空间倒影（岸上建筑、桥、亮窗、灯笼本体）──
+		vec3 ssr_add = vec3(0.0);
+		if (ssr_amount > 0.001) {
+			// 第六轮后：倒影和灯笼光条会给河面加亮，这里先把夜河底色压暗约 24%（GPU 夜河 0.278 → 目标约 0.25），
+			// 船战河面压 3%（0.494 → 约 0.483）。
+			col2 *= mix(1.0, 0.76, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, 0.97, clamp(flower_boat_refl, 0.0, 1.0));
+		}
+		if (ssr_amount > 0.001 && is_sluice2 < 0.5) {
+			vec3 rn_w = normalize(vec3(sl2.x * n_amp * 0.32, 1.0, sl2.y * n_amp * 0.32));
+			vec3 rn_v = normalize((VIEW_MATRIX * vec4(rn_w, 0.0)).xyz);
+			vec3 rdir = reflect(normalize(VERTEX), rn_v);
+			vec3 rp = VERTEX + rdir * 0.05;
+			vec3 rp_prev = rp;
+			float stp = 0.22;
+			float travel = 0.0;
+			bool hit = false;
+			vec2 huv = vec2(0.0);
+			for (int si = 0; si < 26; si++) {
+				rp_prev = rp;
+				rp += rdir * stp;
+				travel += stp;
+				vec4 cp = PROJECTION_MATRIX * vec4(rp, 1.0);
+				if (cp.w <= 0.0) { break; }
+				vec2 suv = cp.xy / cp.w * 0.5 + 0.5;
+				if (suv.x < 0.0 || suv.x > 1.0 || suv.y < 0.0 || suv.y > 1.0) { break; }
+				float rdz = textureLod(depth_tex, suv, 0.0).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+				vec3 sndc = vec3(suv * 2.0 - 1.0, rdz * 2.0 - 1.0);
+#else
+				vec3 sndc = vec3(suv * 2.0 - 1.0, rdz);
+#endif
+				vec4 sv = INV_PROJECTION_MATRIX * vec4(sndc, 1.0);
+				float sz = sv.z / sv.w;
+				float dz = sz - rp.z;
+				if (dz > 0.0 && dz < 0.55 + stp * 1.6) {
+					// refine between the last two samples
+					vec3 lo = rp_prev;
+					vec3 hi = rp;
+					for (int bi = 0; bi < 4; bi++) {
+						vec3 mid = (lo + hi) * 0.5;
+						vec4 cm = PROJECTION_MATRIX * vec4(mid, 1.0);
+						vec2 muv = cm.xy / cm.w * 0.5 + 0.5;
+						float mdz = textureLod(depth_tex, muv, 0.0).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+						vec3 mndc = vec3(muv * 2.0 - 1.0, mdz * 2.0 - 1.0);
+#else
+						vec3 mndc = vec3(muv * 2.0 - 1.0, mdz);
+#endif
+						vec4 mv = INV_PROJECTION_MATRIX * vec4(mndc, 1.0);
+						if (mv.z / mv.w - mid.z > 0.0) { hi = mid; } else { lo = mid; }
+					}
+					vec4 ch = PROJECTION_MATRIX * vec4(hi, 1.0);
+					huv = ch.xy / ch.w * 0.5 + 0.5;
+					hit = true;
+					break;
+				}
+				stp *= 1.20;
+			}
+			if (hit) {
+				float edge_f = smoothstep(0.0, 0.07, huv.x) * smoothstep(1.0, 0.93, huv.x) * smoothstep(0.0, 0.09, huv.y) * smoothstep(1.0, 0.91, huv.y);
+				float dist_f = 1.0 - smoothstep(16.0, 30.0, travel);
+				// ripples smear the mirror image into vertical streaks (lantern and window reflections stretch)
+				vec2 suv0 = huv + vec2(sl2.x * 0.020, 0.0);
+				float sy = 0.0065 + 0.004 * dusk;
+				vec3 rc = textureLod(screen_tex, clamp(suv0, vec2(0.001), vec2(0.999)), 0.0).rgb * 0.30;
+				rc += textureLod(screen_tex, clamp(suv0 + vec2(0.0, sy), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.20;
+				rc += textureLod(screen_tex, clamp(suv0 - vec2(0.0, sy), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.20;
+				rc += textureLod(screen_tex, clamp(suv0 + vec2(0.0, sy * 2.2), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.15;
+				rc += textureLod(screen_tex, clamp(suv0 - vec2(0.0, sy * 2.2), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.15;
+				// water tints and darkens what it mirrors
+				rc *= mix(vec3(0.62, 0.78, 0.80), vec3(0.70, 0.76, 0.86), dusk);
+				float ssr_w = ssr_amount * edge_f * dist_f * mix(0.42, 0.62, fres2) * (1.0 - foam_m2 * 0.8);
+				col2 *= (1.0 - ssr_w);
+				ssr_add = rc * ssr_w;
+			}
+		}
+
+		// ── 第六轮后：夜里灯笼在水面的暖色拉长光条（按灯笼世界坐标算镜像点，沿视线方向拉长，横向波纹打碎）──
+		vec3 lan_streak = vec3(0.0);
+		if (lantern_refl_amount > 0.001 && lantern_refl_count > 0 && is_sluice2 < 0.5) {
+			vec3 cam_w = CAMERA_POSITION_WORLD;
+			for (int li = 0; li < 16; li++) {
+				if (li >= lantern_refl_count) { break; }
+				vec4 lq = lantern_refl_pos[li];
+				float hgt = lq.y - wp.y;
+				if (hgt < 0.25) { continue; }
+				vec3 lm = vec3(lq.x, wp.y - hgt, lq.z);
+				float kk = (cam_w.y - wp.y) / max(cam_w.y - lm.y, 0.01);
+				vec2 sxz = cam_w.xz + (lm.xz - cam_w.xz) * kk;
+				vec2 fwd = normalize(lm.xz - cam_w.xz + vec2(0.0001));
+				vec2 dl = wp.xz - sxz;
+				float al = dot(dl, fwd);
+				float ac = dot(dl, vec2(-fwd.y, fwd.x));
+				// Streak = the stretch from the mirror point S to just past the lantern's foot, then a tail out
+				// across the water away from the camera, so lanterns on the near bank still lay a streak on the water.
+				float al_l = dot(lq.xz - sxz, fwd);
+				// (the bank and the lantern body hide the first ~5 m behind the lantern, so the tail runs ~9 m)
+				float over = (al < 0.0) ? (-al / (2.4 + hgt * 1.6)) : ((al > al_l) ? ((al - al_l) / (3.0 + hgt * 2.4)) : 0.0);
+				float wid = 0.24 + 0.040 * abs(al - al_l);
+				float g = exp(-(ac * ac) / (wid * wid)) * exp(-pow(over, 1.6));
+				if (g > 0.01) {
+					float dash = smoothstep(0.42, 0.70, gnoise(vec2(ac * 2.2 + float(li) * 3.1, al * 6.0 - TIME * 1.3)));
+					lan_streak += vec3(1.0, 0.60, 0.24) * g * (0.30 + 0.70 * dash) * lq.w;
+				}
+			}
+			lan_streak *= lantern_refl_amount * night_gate;
+		}
+
 		ALBEDO = col2;
 		float rs2 = clamp(refl_soften, 0.0, 1.0);
 		// Polish: engine specular mostly off (it mirrored the bright sky into big white patches);
@@ -286,7 +430,8 @@ void fragment() {
 		ROUGHNESS = mix(mix(0.15, mix(0.46, 0.46, dn), rs2), 0.50, foam_m2);
 		METALLIC = 0.02;
 		SPECULAR = mix(0.54, mix(mix(0.12, 0.08, dusk), 0.08, dn), rs2);
-		EMISSION = glint2 * (spk2 * mix(0.22, 0.52, dusk)) + night_lantern_emit + night_boat_red + body_sheen2;
+		EMISSION = glint2 * (spk2 * mix(0.22, 0.52, dusk)) + night_lantern_emit + night_boat_red + body_sheen2
+			+ ssr_add + lan_streak + refl_sky2 * (rain_ring_m * 0.10);
 	} else {
 		float h = sample_wave_height(wp.xz, t);
 	float eps = 0.11;

@@ -340,6 +340,13 @@ static func _append_lantern_spindle(st: SurfaceTool, center: Vector3, r_mid: flo
 			st.set_normal(n1); st.set_uv(Vector2(u1, v0)); st.add_vertex(p10)
 
 
+static func _add_lantern_glow_mark(parent: Node3D, local_pos: Vector3) -> void:
+	var mk := Marker3D.new()
+	mk.position = local_pos
+	mk.add_to_group("wuxia_lantern_glow")
+	parent.add_child(mk)
+
+
 static func _build_lantern_corridors_and_props(
 	parent: Node3D,
 	batcher: Batcher,
@@ -412,6 +419,9 @@ static func _build_lantern_corridors_and_props(
 	# Dedicated paired anchor posts at X=-23.4 & -14.2 for the 2 West Water Street cross-street festoons (9.2m span -> ZERO floating bars!)
 	for fz_pair: float in [-14.0, 15.0]:
 		post_xfs.append(Transform3D(Basis.IDENTITY, Vector3(-23.4, 0.04, fz_pair)))
+	# 第六轮后：灯笼发光点（给水面/湿地面的灯笼暖光条倒影用，不渲染）。
+	for pxf: Transform3D in post_xfs:
+		_add_lantern_glow_mark(props, pxf * Vector3(0.88, 3.92, 0.0))
 	var post_mmi := _add_single_mm(props, "WaterStreetLanternPosts_MM", post_mesh, post_xfs, null, false)
 	post_mmi.visibility_range_end = 86.0
 	post_mmi.visibility_range_end_margin = 6.0
@@ -458,6 +468,11 @@ static func _build_lantern_corridors_and_props(
 		festoon_xfs.append(Transform3D(Basis(Vector3.UP, deg_to_rad(90.0)), Vector3(fcx, 0.04, 0.0)))
 	for fcz: float in [-14.0, 15.0]:
 		festoon_xfs.append(Transform3D(Basis.IDENTITY, Vector3(-18.8, 0.04, fcz)))
+	for fxf: Transform3D in festoon_xfs:
+		for li_g in range(fest_lxs.size()):
+			var lt_g: float = (fest_lxs[li_g] + f_span * 0.5) / f_span
+			var ly_g: float = 4.96 - sin(lt_g * PI) * 0.85 - (0.28 + (0.09 if (li_g == 1 or li_g == 2) else 0.0)) - 0.26
+			_add_lantern_glow_mark(props, fxf * Vector3(fest_lxs[li_g], ly_g, 0.0))
 	var fest_mmi := _add_single_mm(props, "RedLanternFestoons_MM", festoon_mesh, festoon_xfs, null, false)
 	fest_mmi.visibility_range_end = 82.0
 	fest_mmi.visibility_range_end_margin = 6.0

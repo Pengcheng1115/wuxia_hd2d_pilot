@@ -44,6 +44,8 @@ uniform vec4 tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform vec3 aura_color : source_color = vec3(1.0, 0.82, 0.30);
 uniform float aura_strength : hint_range(0.0, 1.5) = 0.0;
 uniform vec3 env_rim_color : source_color = vec3(0.68, 0.82, 1.0);
+// 第六轮后（冲 8 分）：环境轮廓光。人物头顶和两侧边缘一圈约 2 像素的天光/灯光色亮边，让人从背景里分出来。0 = 关。
+uniform float env_rim_amt : hint_range(0.0, 0.6) = 0.0;
 
 uniform float night_blend : hint_range(0.0, 1.0) = 0.0;
 uniform float stealth_blend : hint_range(0.0, 1.0) = 0.0;
@@ -283,8 +285,18 @@ void fragment() {
 	vec3 hit_emit = grounded_rgb * (hf_v * 0.14 * ink_keep) + vec3(0.95, 0.36, 0.20) * (soft_edge * hf_v * 0.24);
 	vec3 stealth_rim = vec3(0.24, 0.38, 0.68) * (soft_edge * st_b * 0.15);
 	float night_em_damp = mix(1.0, 0.26, nb * bright_robe_mask);
+	vec3 env_rim = vec3(0.0);
+	if (env_rim_amt > 0.001) {
+		float b_l = sample_cell_alpha(sprite_tex, cell_uv, vec2(-2.0 * px.x, 0.0), hf, vf, col_i, row_i);
+		float b_r = sample_cell_alpha(sprite_tex, cell_uv, vec2( 2.0 * px.x, 0.0), hf, vf, col_i, row_i);
+		float b_u = sample_cell_alpha(sprite_tex, cell_uv, vec2(0.0, -2.0 * px.y), hf, vf, col_i, row_i);
+		float out_u = 1.0 - smoothstep(alpha_scissor * 0.7, alpha_scissor + 0.2, min(a_u, b_u));
+		float out_s = 1.0 - smoothstep(alpha_scissor * 0.7, alpha_scissor + 0.2, min(min(a_l, b_l), min(a_r, b_r)));
+		float rim_m = max(out_u, out_s * 0.70) * smoothstep(0.10, 0.34, 1.0 - cell_uv.y);
+		env_rim = env_rim_color * (rim_m * env_rim_amt * mix(0.85, 1.25, nb) * (1.0 - st_b * 0.8) * (0.55 + 0.45 * ink_keep));
+	}
 	EMISSION = grounded_rgb * ambient_col * (min(emissive_strength, 0.28) * night_em_damp + eff_ambient_lift)
-		+ night_toe_emit + aura_emit + hit_emit + stealth_rim;
+		+ night_toe_emit + aura_emit + hit_emit + stealth_rim + env_rim;
 }
 
 void light() {

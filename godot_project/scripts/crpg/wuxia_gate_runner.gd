@@ -2846,6 +2846,30 @@ static func run_art_polish_capture(s) -> void:
 	s._sync_all_sprite_facings()
 	await s._save_shot(out_dir, "art_06_night_inn.png", 12)
 	floors["art_06_night_inn.png"] = EXPOSURE_FLOOR_INTERIOR
+
+	# 7–9. 烟雨渡雨景（第六轮后加：雨地湿反光、溅水、水面倒影）——只量亮度，不计门禁
+	var extra: Array[String] = []
+	for sx in [62.0, 96.0, 140.0, 180.0, 210.0]:
+		s._chunk_mgr.update_streaming(Vector3(sx, 0.15, 0.0))
+		await s.get_tree().process_frame
+	s.clear_all_barks()
+	s._snap_seamless_at(Vector3(186.0, 0.14, 1.5), -24.0, -32.0, 24.5, Vector3(0.92, 0.0, -0.38), Vector3(3.0, 1.5, -2.2))
+	s._apply_yanyu_default_rain_weather(2.35)
+	s._sync_all_sprite_facings()
+	await s._save_shot(out_dir, "art_08_rain_street_night.png", 12)
+	extra.append("art_08_rain_street_night.png")
+	s._snap_seamless_at(Vector3(204.5, 0.14, 7.5), -32.0, -28.0, 36.5, Vector3(0.86, 0.0, -0.50), Vector3(13.5, 2.4, -5.8))
+	s._apply_yanyu_default_rain_weather(2.35)
+	s._set_shot(Vector3(217.5, 1.45, 0.5), -34.0, -36.0, 24.5)
+	s._sync_all_sprite_facings()
+	await s._save_shot(out_dir, "art_09_boat_river_night.png", 12)
+	extra.append("art_09_boat_river_night.png")
+	s._apply_lighting_mood(false)
+	s._snap_seamless_at(Vector3(186.0, 0.14, 1.5), -24.0, -32.0, 24.5, Vector3(0.92, 0.0, -0.38), Vector3(3.0, 1.5, -2.2))
+	s._apply_yanyu_default_rain_weather(2.35)
+	s._sync_all_sprite_facings()
+	await s._save_shot(out_dir, "art_07_rain_street_day.png", 12)
+	extra.append("art_07_rain_street_day.png")
 	s._apply_lighting_mood(false)
 
 	var per: Dictionary = {}
@@ -2856,6 +2880,8 @@ static func run_art_polish_capture(s) -> void:
 		per[fn] = m
 		if float(m["mean_luma"]) < float(floors[fn]) or float(m["dark_ratio"]) >= 0.25 or float(m["roi_blowout_pct"]) >= 1.5:
 			fails.append(String(fn))
+	for fx in extra:
+		per[fx] = _measure_shot_exposure(out_dir.path_join(fx))
 	var rep := {"polish": tag, "cellar_encounter_ok": bool(cel_r.get("ok", false)), "exposure_ok": fails.is_empty(), "exposure_fails": fails, "per_shot": per}
 	var f := FileAccess.open(out_dir.path_join("art_polish_report.json"), FileAccess.WRITE)
 	if f != null:

@@ -24,6 +24,7 @@ static var _SHARED_SHADOW_TEX: ImageTexture = null
 static var _SHARED_SHADOW_ORM_TEX: ImageTexture = null
 static var _SHARED_GROUND_SHADOW_MESH: PlaneMesh = null
 static var _SHARED_GROUND_SHADOW_MAT: StandardMaterial3D = null
+static var _SHARED_CONTACT_AO_MAT: ShaderMaterial = null
 static var _SHARED_SPRITE_SHADER: Shader = null
 static var _SHARED_XRAY_SHADER: Shader = null
 static var _SHARED_RING_SHADER: Shader = null
@@ -274,6 +275,9 @@ func setup_from_dict(d: Dictionary, player_side: bool, font_body: Font, npc_mode
 	else:
 		_sprite_mat.set_shader_parameter("use_orm", false)
 	_sprite_mat.set_shader_parameter("tint", _base_tint)
+	if WuxiaChineseBuildingKit.ART_POLISH:
+		# 第六轮后：头顶和两侧一圈环境轮廓光（颜色由场景按白天/夜晚/地窖设）。
+		_sprite_mat.set_shader_parameter("env_rim_amt", 0.30)
 	_sprite_mat.set_shader_parameter("hframes", 4)
 	_sprite_mat.set_shader_parameter("vframes", _vframes)
 	_sprite_mat.set_shader_parameter("billboard_tilt_deg", 0.0)
@@ -607,10 +611,14 @@ func _add_contact_shadow(sc: float) -> void:
 		_SHARED_GROUND_SHADOW_MAT.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 		_SHARED_GROUND_SHADOW_MAT.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_SHARED_GROUND_SHADOW_MAT.render_priority = 2
+	if WuxiaChineseBuildingKit.ART_POLISH and _SHARED_CONTACT_AO_MAT == null:
+		_SHARED_CONTACT_AO_MAT = ShaderMaterial.new()
+		_SHARED_CONTACT_AO_MAT.shader = load("res://shaders/r34_wuxia/wuxia_contact_ao.gdshader") as Shader
+		_SHARED_CONTACT_AO_MAT.render_priority = 2
 	var sp := MeshInstance3D.new()
 	sp.name = "ContactShadowSoleCore"
 	sp.mesh = _SHARED_GROUND_SHADOW_MESH
-	sp.material_override = _SHARED_GROUND_SHADOW_MAT
+	sp.material_override = _SHARED_CONTACT_AO_MAT if (WuxiaChineseBuildingKit.ART_POLISH and _SHARED_CONTACT_AO_MAT != null) else _SHARED_GROUND_SHADOW_MAT
 	sp.position = Vector3(0.0, 0.062, 0.0)
 	sp.scale = Vector3(sc * _sole_core_k(), 1.0, sc * _sole_core_k())
 	sp.layers = 2

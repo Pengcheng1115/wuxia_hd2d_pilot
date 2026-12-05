@@ -795,6 +795,69 @@ func _find_water_canal_mat() -> ShaderMaterial:
 	return mats[0] if not mats.is_empty() else _water_canal_mat
 
 
+# 第六轮后（冲 8 分）：水面倒影 + 夜里灯笼暖色光条 + 雨点涟漪。只在 _art_polish 下打开。
+var _refl_water_mats: Array[ShaderMaterial] = []
+var _refl_lantern_frame: int = 0
+
+
+func _sync_water_reflections(refind: bool = true) -> void:
+	if refind or _refl_water_mats.is_empty():
+		_refl_water_mats = _find_all_water_canal_mats()
+	var focus: Vector3 = _cam.global_position if _cam != null else Vector3.ZERO
+	if _cam != null:
+		# 以镜头看向地面的那一点为中心挑灯，镜头背后的灯不占名额。
+		var fwd3: Vector3 = -_cam.global_transform.basis.z
+		if fwd3.y < -0.05:
+			focus = focus + fwd3 * (focus.y / -fwd3.y)
+	var picked: Array = []
+	if _art_polish and _dusk_mode and _active_cutaway_floor != -1:
+		var cands: Array = []
+		for lt in _lantern_lights:
+			if is_instance_valid(lt) and lt.visible and lt.is_inside_tree() and lt.light_energy > 0.2:
+				var d2: float = Vector2(lt.global_position.x - focus.x, lt.global_position.z - focus.z).length_squared()
+				if d2 < 2500.0:
+					cands.append([d2, lt.global_position])
+		if is_inside_tree():
+			for mk in get_tree().get_nodes_in_group("wuxia_lantern_glow"):
+				# 镜头切换那一帧整块街区可能暂时隐藏，所以这里只看距离，不看可见性。
+				if mk is Node3D and (mk as Node3D).is_inside_tree():
+					var mp: Vector3 = (mk as Node3D).global_position
+					var d2m: float = Vector2(mp.x - focus.x, mp.z - focus.z).length_squared()
+					if d2m < 2500.0:
+						cands.append([d2m, mp])
+		cands.sort_custom(func(a, b): return float(a[0]) < float(b[0]))
+		for ci in range(mini(16, cands.size())):
+			var gp: Vector3 = cands[ci][1]
+			picked.append(Vector4(gp.x, gp.y, gp.z, 1.0))
+	while picked.size() < 16:
+		picked.append(Vector4(0.0, -100.0, 0.0, 0.0))
+	var n_l: int = 0
+	for pv in picked:
+		if float((pv as Vector4).w) > 0.0:
+			n_l += 1
+	# 雨地：湿石更深、积水更平更亮、积水里有雨点涟漪和溅水，夜里积水映灯笼暖光条。
+	var rain_pol: bool = _art_polish and _yanyu_rain_active
+	if _batcher != null:
+		for mat_v in _batcher._mat_cache.values():
+			if mat_v is ShaderMaterial:
+				var gm := mat_v as ShaderMaterial
+				gm.set_shader_parameter("rain_polish", 1.0 if rain_pol else 0.0)
+				gm.set_shader_parameter("rain_dusk", 1.0 if _dusk_mode else 0.0)
+				gm.set_shader_parameter("lantern_refl_count", n_l if rain_pol else 0)
+				if rain_pol:
+					gm.set_shader_parameter("lantern_refl_pos", picked)
+	for wm in _refl_water_mats:
+		if wm == null:
+			continue
+		var fb_v: Variant = wm.get_shader_parameter("flower_boat_refl")
+		var is_boat: bool = (fb_v != null) and float(fb_v) > 0.5
+		wm.set_shader_parameter("ssr_amount", (0.70 if is_boat else 0.85) if _art_polish else 0.0)
+		wm.set_shader_parameter("lantern_refl_amount", 2.2 if _art_polish else 0.0)
+		wm.set_shader_parameter("lantern_refl_count", n_l)
+		wm.set_shader_parameter("lantern_refl_pos", picked)
+		wm.set_shader_parameter("rain_ripple", 1.0 if (_art_polish and _yanyu_rain_active) else 0.0)
+
+
 func _sync_unit_env_rims(dusk: bool, in_cellar: bool = false) -> void:
 	var rim_cool := Color(0.64, 0.84, 1.0, 1.0)
 	var rim_warm := Color(1.0, 0.72, 0.42, 1.0)
@@ -982,6 +1045,7 @@ func _set_rain_weather_params(active: bool, dusk: bool, fixed_rain_t: float = 0.
 		_tilt_mat.set_shader_parameter("lantern_halo", halo_i)
 		_tilt_mat.set_shader_parameter("rain_dusk", 1.0 if dusk else 0.0)
 		_tilt_mat.set_shader_parameter("rain_time", fixed_rain_t)
+	_sync_water_reflections()
 
 
 func _apply_yanyu_default_rain_weather(fixed_rain_t: float = 0.0) -> void:
@@ -8659,6 +8723,9 @@ func _process(delta: float) -> void:
 	if (_xray_frame_counter % xray_mod) == 0:
 		_update_party_xray_occlusion()
 
+	_refl_lantern_frame += 1
+	if _art_polish and _dusk_mode and (_refl_lantern_frame % 20) == 0:
+		_sync_water_reflections(false)
 	if (_xray_frame_counter % 2) == 0:
 		var cam_p_lt := _cam.global_position if _cam != null else Vector3.ZERO
 		var base_e := 2.45 if _dusk_mode else 0.72
