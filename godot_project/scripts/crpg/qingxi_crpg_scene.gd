@@ -853,7 +853,7 @@ func _sync_water_reflections(refind: bool = true) -> void:
 		var fb_v: Variant = wm.get_shader_parameter("flower_boat_refl")
 		var is_boat: bool = (fb_v != null) and float(fb_v) > 0.5
 		# 第七轮后：白天倒影映的是亮房子，雨天运河 0.232→0.264 偏亮；白天倒影减到约一半。
-		var ssr_v: float = (0.70 if is_boat else 0.85) if _dusk_mode else (0.36 if is_boat else 0.45)
+		var ssr_v: float = (0.75 if is_boat else 0.90) if _dusk_mode else (0.55 if is_boat else 0.60)
 		wm.set_shader_parameter("ssr_amount", ssr_v if _art_polish else 0.0)
 		wm.set_shader_parameter("lantern_refl_amount", 2.2 if _art_polish else 0.0)
 		wm.set_shader_parameter("lantern_refl_count", n_l)
@@ -1172,7 +1172,7 @@ func _context_exposure_target() -> float:
 	var tgt: float = 1.0
 	# 具名遭遇战按战斗表定值（优先于所在室内的取值，避免叠加过亮）
 	# 美术质感轮：地窖光池更集中、四角加了暗角后，整体曝光补到 ×1.44，保住 ta_lock 0.24 亮度下限
-	var cellar_k: float = 1.44 if _art_polish else 1.0
+	var cellar_k: float = 1.46 if _art_polish else 1.0
 	if _in_battle and CTX_EXPOSURE_BATTLE.has(_active_encounter_id):
 		var bk: float = float(CTX_EXPOSURE_BATTLE[_active_encounter_id])
 		return bk * (cellar_k if _active_encounter_id == "cellar" else 1.0)
@@ -1208,11 +1208,15 @@ func _update_context_exposure(_delta: float) -> void:
 		var g_col := Vector4(1.0, 1.0, 1.0, 0.0)
 		var g_hi: float = 0.0
 		if vb > 0.0:
-			g_key = 0
+			# 第九轮后：地窖冷暖分开——暗处石墙偏冷青灰，火把照亮处保留暖橙（亮度不变）。
+			g_key = 5
+			g_col = Vector4(0.90, 1.0, 1.09, 0.12)
+			g_hi = 0.92
 		elif _yanyu_rain_active:
 			g_key = 3 if _dusk_mode else 2
-			g_col = Vector4(0.95, 1.0, 1.03, 0.10) if _dusk_mode else Vector4(0.97, 1.01, 0.96, 0.14)
-			g_hi = 0.6 if _dusk_mode else 0.0
+			# 第九轮后：雨夜暗部更冷、灯笼暖光留得更多，冷暖对比更明显。
+			g_col = Vector4(0.91, 0.99, 1.08, 0.14) if _dusk_mode else Vector4(0.97, 1.01, 0.96, 0.14)
+			g_hi = 0.85 if _dusk_mode else 0.0
 		elif _dusk_mode:
 			g_key = 4
 			g_col = Vector4(0.94, 0.985, 1.06, 0.04)

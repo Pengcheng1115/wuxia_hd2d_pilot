@@ -225,7 +225,12 @@ void fragment() {
 		vec3 night_robe = desat_n * night_mul * mix(1.0, 0.68, damp_m);
 		soft_alb = mix(soft_alb, night_robe, nb_pre * (0.56 + 0.42 * max(bright_robe_mask, blue_hi)) * mix(1.0, 0.70, nak));
 		// 灯下的人：浅色/白衣不再被夜色压成灰蓝，整体偏一点暖（亮度基本不变）。
-		soft_alb *= mix(vec3(1.0), vec3(1.14, 0.98, 0.74), ln_k * nb_pre * mix(0.50, 1.0, bright_robe_mask));
+		// 第九轮后：显卡上胖妇人 1.91 仍偏冷，男孩 2.06、头巾妇人 2.32：本来就偏暖的布料（橙围裙、肤色）少加，
+		// 白/灰/冷色布料多加，三个人往 2.1–2.3 收拢。
+		float warm0 = (base_rgb.r - base_rgb.b) / max(adj_luma, 0.05);
+		float cool_w = 1.0 - smoothstep(0.08, 0.50, warm0);
+		soft_alb *= mix(vec3(1.0), vec3(1.14, 0.98, 0.74), ln_k * nb_pre * mix(0.50, 1.0, bright_robe_mask) * mix(0.55, 1.20, cool_w));
+		soft_alb *= mix(vec3(1.0), vec3(1.12, 0.97, 0.76), ln_k * nb_pre * smoothstep(0.30, 0.62, adj_luma) * cool_w);
 	}
 
 	float orm_flag = float(use_orm);

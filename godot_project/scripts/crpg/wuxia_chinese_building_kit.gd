@@ -2699,7 +2699,7 @@ static func _populate_interior(
 				var mat_cellar_floor := batcher.get_world_mat("interior_cellar_stone", 2.2, Color(0.56, 0.59, 0.62), 1.15, 0.012, 0.86, 0.12)
 				var mat_cellar_wall := batcher.get_world_mat("jiangnan_embankment_stone", 2.0, Color(0.46, 0.45, 0.44), 1.22, 0.015, 0.92, 0.10)
 				var mat_cellar_dado := batcher.get_world_mat("jiangnan_plinth_curb", 1.6, Color(0.36, 0.37, 0.39), 1.20, 0.010, 0.90, 0.12)
-				var mat_cellar_plank := batcher.get_world_mat("interior_wood_wall", 1.8, Color(0.38, 0.30, 0.23), 1.10, 0.0, 0.82, 0.14)
+				var mat_cellar_plank := batcher.get_world_mat("interior_wood_wall", 1.8, Color(0.33, 0.28, 0.23) if ART_POLISH else Color(0.38, 0.30, 0.23), 1.10, 0.0, 0.82, 0.14)
 
 				# Underground Cellar main vault floor: world X[-42, -20], Z[+19, +33] (22m x 14m, 100% clear of riverbed!)
 				_add_prop_box(pc, Vector3(-31.0, cy - 0.18, 26.0), Vector3(23.0, 0.36, 15.0), mat_cellar_floor, Vector3.ZERO, true)

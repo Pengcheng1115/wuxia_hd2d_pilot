@@ -452,6 +452,18 @@ void fragment() {
 				vec3 w_base = mix(zone_col, w_flat, 0.40 * wspot);
 				zone_col = mix(zone_col, w_base * mix(w_dark, w_lite, wkind), wspot * wz);
 				zone_rough_mod += wspot * wz * mix(0.08, -0.08, wkind);
+				// 第九轮后：显卡上正常镜头距离仍看不出 → 大块污渍（约 9 米一格、一半格子有一块 2–4 米的不规则深色水渍/油渍），
+				// 石缝加深并带一点泥色，铺地的结构感更强。
+				vec2 bcp = v_world_pos.xz / 9.0 + vec2(0.53, 0.19);
+				vec2 bci = floor(bcp);
+				vec2 bd = fract(bcp) - (vec2(r33_hash21(bci + vec2(4.4, 9.1)), r33_hash21(bci + vec2(7.3, 2.6))) * 0.4 + 0.3);
+				float bang = r33_hash21(bci + vec2(1.1, 6.6)) * 6.2832;
+				bd = vec2(bd.x * cos(bang) - bd.y * sin(bang), bd.x * sin(bang) + bd.y * cos(bang)) * vec2(1.0, 1.6);
+				float brag = r33_noise2(v_world_pos.xz * 0.9 + bci * 5.1) - 0.5;
+				float bstain = (1.0 - smoothstep(0.10, 0.22, length(bd) + brag * 0.16)) * step(0.50, r33_hash21(bci + vec2(8.8, 3.3)));
+				float bmott = r33_noise2(v_world_pos.xz * 3.1 + bci * 2.3);
+				zone_col *= mix(vec3(1.0), vec3(0.66, 0.63, 0.58) * mix(0.90, 1.10, bmott), bstain * wz);
+				zone_col *= mix(vec3(1.0), vec3(0.72, 0.68, 0.62), joint_line * wz * 0.85);
 				// 第二层小斑（约 2.6 米一格、四成格子有）：脚印磨亮和小水渍，让斑块不只是稀疏的几大块。
 				vec2 wcp2 = v_world_pos.xz / 2.6 + vec2(0.37, 0.71);
 				vec2 wci2 = floor(wcp2);
@@ -575,7 +587,7 @@ void fragment() {
 			eff_spec = mix(eff_spec, max(eff_spec, 0.84), warm_wet * 0.6);
 			if (rain_polish > 0.001) {
 				// Whole street reads soaked: darker, a little cooler; puddles larger, flatter and glassier.
-				tex.rgb *= mix(vec3(1.0), vec3(0.92, 0.94, 0.96), rw * 0.85 * rain_polish);
+				tex.rgb *= mix(vec3(1.0), vec3(0.955, 0.97, 0.985), rw * 0.85 * rain_polish);
 				float ground_m = smoothstep(0.90, 0.97, wnorm.y) * (1.0 - smoothstep(0.55, 0.90, v_world_pos.y));
 				// 第七轮后：积水只铺约两成（之前约四成，白天成片灰白像积雪）。
 				float pud_big = smoothstep(0.58, 0.68, pud_lo * 0.70 + pud_hi * 0.30) * ground_m * rw * rain_polish;
@@ -584,10 +596,11 @@ void fragment() {
 				tex.rgb = mix(tex.rgb, vec3(st_l) * vec3(0.92, 0.97, 1.04), pud_big * 0.70);
 				tex.rgb *= mix(vec3(1.0), vec3(0.58, 0.62, 0.68), pud_big);
 				// 第八轮后：再撒一层小块深色水洼（约 0.6–1.2 米一块），只压暗、不发白。
-				float pud_s_n = r33_noise2(v_world_pos.xz * 1.75 + vec2(2.3, 8.9)) * 0.75 + r33_noise2(v_world_pos.xz * 0.31 + vec2(-6.1, 3.3)) * 0.25;
-				float pud_small = smoothstep(0.70, 0.76, pud_s_n) * (1.0 - pud_big) * ground_m * rw * rain_polish;
-				tex.rgb = mix(tex.rgb, vec3(st_l) * vec3(0.90, 0.96, 1.04), pud_small * 0.75);
-				tex.rgb *= mix(vec3(1.0), vec3(0.62, 0.66, 0.72), pud_small);
+				// 第九轮后：显卡上小水洼几乎看不见，改成几块明显的深色水洼（约 1–2.5 米，边缘清楚，水面压平几乎看不到石纹）。
+				float pud_s_n = r33_noise2(v_world_pos.xz * 0.62 + vec2(2.3, 8.9)) * 0.78 + r33_noise2(v_world_pos.xz * 2.2 + vec2(-6.1, 3.3)) * 0.22;
+				float pud_small = smoothstep(0.685, 0.705, pud_s_n) * (1.0 - pud_big) * ground_m * rw * rain_polish;
+				tex.rgb = mix(tex.rgb, vec3(st_l) * vec3(0.88, 0.95, 1.05), pud_small * 0.92);
+				tex.rgb *= mix(vec3(1.0), vec3(0.44, 0.48, 0.55), pud_small);
 				pud_big = max(pud_big, pud_small * 0.85);
 				rain_ground = ground_m * rw * rain_polish;
 				puddle_flat = pud_big;
@@ -658,16 +671,19 @@ void fragment() {
 				// 第七轮后：光条锚在灯脚下，从灯脚往镜头方向竖着拉，不再在街心散成不规则亮斑。
 				// 第八轮后：每盏灯一条竖向长光条：灯脚到镜头方向拉长约 2.5+1.4×灯高 米，宽约 0.2 米，
 				// 湿石面上就有（不再只在积水里），积水里更亮；沿光条有细碎的断续感。
-				float over = (al < 0.0) ? (-al / (2.5 + hgt * 1.4)) : ((al > al_l) ? ((al - al_l) / 0.45) : 0.0);
-				float wid = 0.13 + 0.010 * abs(al - al_l);
-				float g = exp(-(ac * ac) / (wid * wid)) * exp(-pow(over, 1.4));
+				// 第九轮后：显卡上 5 道光条又长又亮像探照灯光柱：长度缩到约三分之一（0.9+0.45×灯高 米），
+				// 横向被雨滴波纹打成一段段亮片（随时间晃动），不再是连续的光柱。
+				float over = (al < 0.0) ? (-al / (0.9 + hgt * 0.45)) : ((al > al_l) ? ((al - al_l) / 0.40) : 0.0);
+				float wid = 0.16 + 0.020 * abs(al - al_l);
+				float g = exp(-(ac * ac) / (wid * wid)) * exp(-pow(over, 1.5));
 				if (g < 0.003) { continue; }
-				float brk = r33_noise2(vec2(al * 2.6, ac * 9.0) + lq.xz * 0.37);
-				g *= 0.55 + 0.45 * smoothstep(0.25, 0.65, brk);
+				float rip = r33_noise2(vec2(al * 5.5 - TIME * 0.9, ac * 3.0) + lq.xz * 0.37);
+				float rip2 = r33_noise2(vec2(al * 11.0 + TIME * 1.3, ac * 7.0) + lq.zx * 0.21);
+				g *= 0.15 + 0.85 * smoothstep(0.38, 0.62, rip * 0.65 + rip2 * 0.35);
 				lan += vec3(1.0, 0.58, 0.24) * g * lq.w;
 			}
 			float lan_w = max(rain_ground, puddle_flat);
-			rain_add += lan * lan_w * mix(0.60, 0.90, puddle_flat) * (1.0 + rain_ring_m * 0.8);
+			rain_add += lan * lan_w * mix(0.36, 0.70, puddle_flat) * (1.0 + rain_ring_m * 0.8);
 		}
 	}
 	EMISSION = tex.rgb * emissive_color * emissive_strength + warm_rim_add + wet_rim_add + warm_wet_add + rain_add;

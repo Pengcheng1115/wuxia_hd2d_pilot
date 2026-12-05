@@ -320,7 +320,8 @@ void fragment() {
 			// 第六轮后：倒影和灯笼光条会给河面加亮，这里把夜河底色压暗约 36%（第七轮显卡夜河 0.318，目标约 0.25 且低于灯笼区），
 			// 船战河面压 4.5%（0.491 → 约 0.483）。
 			// 第八轮后：显卡夜河 0.276（灯笼区 0.307），底色再压约 25%（0.64→0.47），倒影加强后整体约 -9%；船战河 0.490 → 0.483 再压 1.4%。
-			col2 *= mix(1.0, 0.47, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, 0.942, clamp(flower_boat_refl, 0.0, 1.0));
+			// 第九轮后：显卡夜河 0.267（目标 0.25）、运河白天 0.240（目标 0.232）、船战河 0.489（目标 0.483）：再各压一档。
+			col2 *= mix(1.0, 0.42, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, mix(0.90, 0.925, dusk), clamp(flower_boat_refl, 0.0, 1.0));
 		}
 		if (ssr_amount > 0.001 && is_sluice2 < 0.5) {
 			vec3 rn_w = normalize(vec3(sl2.x * n_amp * 0.32, 1.0, sl2.y * n_amp * 0.32));
@@ -377,13 +378,14 @@ void fragment() {
 				float edge_f = smoothstep(0.0, 0.07, huv.x) * smoothstep(1.0, 0.93, huv.x) * smoothstep(0.0, 0.09, huv.y) * smoothstep(1.0, 0.91, huv.y);
 				float dist_f = 1.0 - smoothstep(16.0, 30.0, travel);
 				// ripples smear the mirror image into vertical streaks (lantern and window reflections stretch)
-				vec2 suv0 = huv + vec2(sl2.x * 0.020, 0.0);
-				float sy = 0.0065 + 0.004 * dusk;
-				vec3 rc = textureLod(screen_tex, clamp(suv0, vec2(0.001), vec2(0.999)), 0.0).rgb * 0.30;
-				rc += textureLod(screen_tex, clamp(suv0 + vec2(0.0, sy), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.20;
-				rc += textureLod(screen_tex, clamp(suv0 - vec2(0.0, sy), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.20;
-				rc += textureLod(screen_tex, clamp(suv0 + vec2(0.0, sy * 2.2), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.15;
-				rc += textureLod(screen_tex, clamp(suv0 - vec2(0.0, sy * 2.2), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.15;
+				// 第九轮后：倒影更清楚：波纹横向抖动减半、竖向拖影缩短，中心样本权重加大。
+				vec2 suv0 = huv + vec2(sl2.x * 0.010, 0.0);
+				float sy = 0.0035 + 0.003 * dusk;
+				vec3 rc = textureLod(screen_tex, clamp(suv0, vec2(0.001), vec2(0.999)), 0.0).rgb * 0.46;
+				rc += textureLod(screen_tex, clamp(suv0 + vec2(0.0, sy), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.18;
+				rc += textureLod(screen_tex, clamp(suv0 - vec2(0.0, sy), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.18;
+				rc += textureLod(screen_tex, clamp(suv0 + vec2(0.0, sy * 2.2), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.09;
+				rc += textureLod(screen_tex, clamp(suv0 - vec2(0.0, sy * 2.2), vec2(0.001), vec2(0.999)), 0.0).rgb * 0.09;
 				// water tints and darkens what it mirrors
 				// 第八轮后：运河房屋和桥的倒影要看得清：倒影权重加大约三成，夜里亮窗/灯笼倒影少压一点。
 				rc *= mix(vec3(0.66, 0.80, 0.82), vec3(0.80, 0.82, 0.90), dusk);
@@ -435,6 +437,10 @@ void fragment() {
 		SPECULAR = mix(0.54, mix(mix(0.12, 0.08, dusk), 0.08, dn), rs2);
 		EMISSION = glint2 * (spk2 * mix(0.22, 0.52, dusk)) + night_lantern_emit + night_boat_red + body_sheen2
 			+ ssr_add + lan_streak + refl_sky2 * (rain_ring_m * 0.10);
+		// 第九轮后：船战河面中心有近白像素、每轮在涨：运河上的自发光软封顶（约 0.62 起压）。
+		float em_mx = max(EMISSION.r, max(EMISSION.g, EMISSION.b));
+		float em_cap = 0.62 + 0.25 * (1.0 - exp(-max(em_mx - 0.62, 0.0) / 0.25));
+		EMISSION *= mix(1.0, min(1.0, em_cap / max(em_mx, 0.0001)), clamp(flower_boat_refl, 0.0, 1.0));
 	} else {
 		float h = sample_wave_height(wp.xz, t);
 	float eps = 0.11;
