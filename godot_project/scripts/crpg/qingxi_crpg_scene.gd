@@ -835,6 +835,7 @@ func _sync_water_reflections(refind: bool = true) -> void:
 	for pv in picked:
 		if float((pv as Vector4).w) > 0.0:
 			n_l += 1
+	_sync_unit_rim_by_lanterns(picked, n_l)
 	# 雨地：湿石更深、积水更平更亮、积水里有雨点涟漪和溅水，夜里积水映灯笼暖光条。
 	var rain_pol: bool = _art_polish and _yanyu_rain_active
 	if _batcher != null:
@@ -851,11 +852,31 @@ func _sync_water_reflections(refind: bool = true) -> void:
 			continue
 		var fb_v: Variant = wm.get_shader_parameter("flower_boat_refl")
 		var is_boat: bool = (fb_v != null) and float(fb_v) > 0.5
-		wm.set_shader_parameter("ssr_amount", (0.70 if is_boat else 0.85) if _art_polish else 0.0)
+		# 第七轮后：白天倒影映的是亮房子，雨天运河 0.232→0.264 偏亮；白天倒影减到约一半。
+		var ssr_v: float = (0.70 if is_boat else 0.85) if _dusk_mode else (0.36 if is_boat else 0.45)
+		wm.set_shader_parameter("ssr_amount", ssr_v if _art_polish else 0.0)
 		wm.set_shader_parameter("lantern_refl_amount", 2.2 if _art_polish else 0.0)
 		wm.set_shader_parameter("lantern_refl_count", n_l)
 		wm.set_shader_parameter("lantern_refl_pos", picked)
 		wm.set_shader_parameter("rain_ripple", 1.0 if (_art_polish and _yanyu_rain_active) else 0.0)
+
+
+# 第七轮后：灯笼旁 3 米内关掉环境轮廓光（显卡上灯边人物被冷色描边拉低了暖色），3–6 米渐变。
+func _sync_unit_rim_by_lanterns(picked: Array, n_l: int) -> void:
+	if not _art_polish:
+		return
+	for u in (_party + _reserve_party + _enemies + _town_npcs):
+		if not is_instance_valid(u) or not u.has_method("set_env_rim_amt"):
+			continue
+		var k: float = 1.0
+		if _dusk_mode and n_l > 0:
+			var up: Vector3 = (u as Node3D).global_position
+			var dmin: float = 999.0
+			for i in range(n_l):
+				var lq: Vector4 = picked[i]
+				dmin = minf(dmin, Vector2(lq.x - up.x, lq.z - up.z).length())
+			k = smoothstep(3.0, 6.0, dmin)
+		u.set_env_rim_amt(u.ENV_RIM_AMT * k)
 
 
 func _sync_unit_env_rims(dusk: bool, in_cellar: bool = false) -> void:
@@ -1089,6 +1110,7 @@ func _apply_yanyu_default_rain_weather(fixed_rain_t: float = 0.0) -> void:
 
 var _cellar_road_overlay: Node3D = null
 var _vig_extra_now: float = 0.0
+var _scene_grade_key: int = -1
 var _cellar_fill_root: Node3D = null
 # 药铺地下盐窖（X[-44..-20], Z[17..35], 地面 Y≈-3.4）火把补光点位
 const CELLAR_FILL_POINTS := [Vector3(-40.0, -1.3, 21.0), Vector3(-32.0, -1.3, 21.0), Vector3(-24.0, -1.3, 21.0),
@@ -1170,6 +1192,28 @@ func _update_context_exposure(_delta: float) -> void:
 			# Cellar: softer highlight shoulder so the yellow paper and salt-sack tops on the tables do not clip
 			# to white under the stronger torch pools (GPU check: near-white 0.49% -> 0.91%).
 			_tilt_mat.set_shader_parameter("hl_knee", 0.78 if vb > 0.0 else 0.88)
+		# 第七轮后：分场景调色——白天偏暖、夜里偏冷（亮部保留灯笼暖色）、雨天灰绿（去饱和），地窖不动。
+		var g_key: int = 0
+		var g_col := Vector4(1.0, 1.0, 1.0, 0.0)
+		var g_hi: float = 0.0
+		if vb > 0.0:
+			g_key = 0
+		elif _yanyu_rain_active:
+			g_key = 3 if _dusk_mode else 2
+			g_col = Vector4(0.95, 1.0, 1.03, 0.10) if _dusk_mode else Vector4(0.97, 1.01, 0.96, 0.14)
+			g_hi = 0.6 if _dusk_mode else 0.0
+		elif _dusk_mode:
+			g_key = 4
+			g_col = Vector4(0.94, 0.985, 1.06, 0.04)
+			g_hi = 0.85
+		else:
+			g_key = 1
+			g_col = Vector4(1.04, 1.005, 0.945, 0.0)
+		if g_key != _scene_grade_key:
+			_scene_grade_key = g_key
+			_tilt_mat.set_shader_parameter("scene_grade", g_col)
+			_tilt_mat.set_shader_parameter("scene_grade_amt", 0.0 if g_key == 0 else 1.0)
+			_tilt_mat.set_shader_parameter("scene_grade_hi_keep", g_hi)
 
 
 func _apply_indoor_sun_blend(ib: float) -> void:

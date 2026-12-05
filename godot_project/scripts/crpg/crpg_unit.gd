@@ -277,7 +277,7 @@ func setup_from_dict(d: Dictionary, player_side: bool, font_body: Font, npc_mode
 	_sprite_mat.set_shader_parameter("tint", _base_tint)
 	if WuxiaChineseBuildingKit.ART_POLISH:
 		# 第六轮后：头顶和两侧一圈环境轮廓光（颜色由场景按白天/夜晚/地窖设）。
-		_sprite_mat.set_shader_parameter("env_rim_amt", 0.30)
+		_sprite_mat.set_shader_parameter("env_rim_amt", ENV_RIM_AMT)
 	_sprite_mat.set_shader_parameter("hframes", 4)
 	_sprite_mat.set_shader_parameter("vframes", _vframes)
 	_sprite_mat.set_shader_parameter("billboard_tilt_deg", 0.0)
@@ -397,6 +397,17 @@ func set_env_rim_color(col: Color) -> void:
 	):
 		_last_sent_env_rim = col
 		_sprite_mat.set_shader_parameter("env_rim_color", col)
+
+
+# 第七轮后：环境轮廓光强度（上一轮 0.30 像描边，减半）；灯笼旁由场景调低到 0。
+const ENV_RIM_AMT: float = 0.15
+var _env_rim_amt_now: float = -1.0
+
+
+func set_env_rim_amt(v: float) -> void:
+	if _sprite_mat != null and absf(v - _env_rim_amt_now) > 0.005:
+		_env_rim_amt_now = v
+		_sprite_mat.set_shader_parameter("env_rim_amt", v)
 
 
 func set_night_blend(v: float) -> void:

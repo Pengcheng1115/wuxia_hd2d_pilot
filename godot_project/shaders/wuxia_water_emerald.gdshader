@@ -317,9 +317,9 @@ void fragment() {
 		// ── 第六轮后：屏幕空间倒影（岸上建筑、桥、亮窗、灯笼本体）──
 		vec3 ssr_add = vec3(0.0);
 		if (ssr_amount > 0.001) {
-			// 第六轮后：倒影和灯笼光条会给河面加亮，这里先把夜河底色压暗约 24%（GPU 夜河 0.278 → 目标约 0.25），
-			// 船战河面压 3%（0.494 → 约 0.483）。
-			col2 *= mix(1.0, 0.76, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, 0.97, clamp(flower_boat_refl, 0.0, 1.0));
+			// 第六轮后：倒影和灯笼光条会给河面加亮，这里把夜河底色压暗约 36%（第七轮显卡夜河 0.318，目标约 0.25 且低于灯笼区），
+			// 船战河面压 4.5%（0.491 → 约 0.483）。
+			col2 *= mix(1.0, 0.64, dusk * (1.0 - clamp(flower_boat_refl, 0.0, 1.0))) * mix(1.0, 0.955, clamp(flower_boat_refl, 0.0, 1.0));
 		}
 		if (ssr_amount > 0.001 && is_sluice2 < 0.5) {
 			vec3 rn_w = normalize(vec3(sl2.x * n_amp * 0.32, 1.0, sl2.y * n_amp * 0.32));
@@ -412,11 +412,12 @@ void fragment() {
 				float al_l = dot(lq.xz - sxz, fwd);
 				// (the bank and the lantern body hide the first ~5 m behind the lantern, so the tail runs ~9 m)
 				float over = (al < 0.0) ? (-al / (2.4 + hgt * 1.6)) : ((al > al_l) ? ((al - al_l) / (3.0 + hgt * 2.4)) : 0.0);
-				float wid = 0.24 + 0.040 * abs(al - al_l);
+				// 第七轮后：光条不再随距离变宽（之前越远越宽，成了带硬边的楔形光晕），底光也压低，只留被波纹打碎的亮段。
+				float wid = 0.20 + 0.008 * abs(al - al_l);
 				float g = exp(-(ac * ac) / (wid * wid)) * exp(-pow(over, 1.6));
-				if (g > 0.01) {
+				if (g > 0.003) {
 					float dash = smoothstep(0.42, 0.70, gnoise(vec2(ac * 2.2 + float(li) * 3.1, al * 6.0 - TIME * 1.3)));
-					lan_streak += vec3(1.0, 0.60, 0.24) * g * (0.30 + 0.70 * dash) * lq.w;
+					lan_streak += vec3(1.0, 0.60, 0.24) * g * (0.08 + 0.92 * dash) * lq.w;
 				}
 			}
 			lan_streak *= lantern_refl_amount * night_gate;

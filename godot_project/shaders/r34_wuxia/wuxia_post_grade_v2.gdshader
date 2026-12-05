@@ -34,6 +34,11 @@ uniform float clarity : hint_range(0.0, 0.6) = 0.0;
 uniform float grain : hint_range(0.0, 0.05) = 0.0;
 uniform float hl_knee : hint_range(0.7, 1.0) = 1.0;
 uniform float shadow_desat : hint_range(0.0, 0.5) = 0.0;
+// 第七轮后：分场景调色。rgb = 色调（按亮度归一，不改明暗），a = 去饱和；scene_grade_amt = 0 关。
+// scene_grade_hi_keep：亮部保留原色的比例（夜里灯笼光、人物暖光不被冷调拉走）。
+uniform vec4 scene_grade = vec4(1.0, 1.0, 1.0, 0.0);
+uniform float scene_grade_amt : hint_range(0.0, 1.0) = 0.0;
+uniform float scene_grade_hi_keep : hint_range(0.0, 1.0) = 0.0;
 
 float pg_hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -169,6 +174,14 @@ void fragment() {
 		float mid_hi_w = smoothstep(0.06, 0.30, g_luma);
 		graded = mix(graded, s_curve, 0.11 * mid_hi_w);
 		graded = clamp(graded + (graded - vec3(0.5)) * (0.065 * mid_hi_w), vec3(0.0), vec3(1.0));
+
+		if (scene_grade_amt > 0.001) {
+			vec3 sg_t = scene_grade.rgb / max(dot(scene_grade.rgb, vec3(0.299, 0.587, 0.114)), 0.001);
+			float sg_l = dot(graded, vec3(0.299, 0.587, 0.114));
+			vec3 sg = mix(graded * sg_t, vec3(sg_l) * sg_t, scene_grade.a);
+			float sg_w = scene_grade_amt * (1.0 - scene_grade_hi_keep * smoothstep(0.22, 0.55, sg_l));
+			graded = mix(graded, sg, sg_w);
+		}
 
 		// Chiaroscuro vignette supporting independent outdoor / indoor / battle framing without crushing night shadows
 		vec2 vig_d = (uv - vec2(0.5)) * vec2(1.0, 0.88);

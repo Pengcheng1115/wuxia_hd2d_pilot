@@ -165,6 +165,8 @@ func get_paved_ground_mat(
 		return get_world_mat(tex_key, world_tile_m, tint, normal_str, parallax_d, rough_min, spec_str, rim_str)
 	var sm := get_world_mat(b_key, world_tile_m, tint, normal_str, parallax_d, rough_min, spec_str, rim_str)
 	sm.set_shader_parameter("ground_style_mode", PAVED_GROUND_STYLE_MODE)
+	# 第七轮后：铺装地面加磨损斑和大块明暗起伏，遮住贴图平铺。
+	sm.set_shader_parameter("ground_wear", 1.0 if WuxiaChineseBuildingKit.ART_POLISH else 0.0)
 	sm.set_meta("paved_ground", true)
 	return sm
 

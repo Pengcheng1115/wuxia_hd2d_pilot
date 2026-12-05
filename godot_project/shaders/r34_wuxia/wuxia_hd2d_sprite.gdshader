@@ -44,7 +44,7 @@ uniform vec4 tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform vec3 aura_color : source_color = vec3(1.0, 0.82, 0.30);
 uniform float aura_strength : hint_range(0.0, 1.5) = 0.0;
 uniform vec3 env_rim_color : source_color = vec3(0.68, 0.82, 1.0);
-// 第六轮后（冲 8 分）：环境轮廓光。人物头顶和两侧边缘一圈约 2 像素的天光/灯光色亮边，让人从背景里分出来。0 = 关。
+// 第七轮后：环境轮廓光只在日光/月光的背光侧、1 像素宽（在 light() 里按光向算）；灯笼旁由场景把它调成 0。0 = 关。
 uniform float env_rim_amt : hint_range(0.0, 0.6) = 0.0;
 
 uniform float night_blend : hint_range(0.0, 1.0) = 0.0;
@@ -285,18 +285,8 @@ void fragment() {
 	vec3 hit_emit = grounded_rgb * (hf_v * 0.14 * ink_keep) + vec3(0.95, 0.36, 0.20) * (soft_edge * hf_v * 0.24);
 	vec3 stealth_rim = vec3(0.24, 0.38, 0.68) * (soft_edge * st_b * 0.15);
 	float night_em_damp = mix(1.0, 0.26, nb * bright_robe_mask);
-	vec3 env_rim = vec3(0.0);
-	if (env_rim_amt > 0.001) {
-		float b_l = sample_cell_alpha(sprite_tex, cell_uv, vec2(-2.0 * px.x, 0.0), hf, vf, col_i, row_i);
-		float b_r = sample_cell_alpha(sprite_tex, cell_uv, vec2( 2.0 * px.x, 0.0), hf, vf, col_i, row_i);
-		float b_u = sample_cell_alpha(sprite_tex, cell_uv, vec2(0.0, -2.0 * px.y), hf, vf, col_i, row_i);
-		float out_u = 1.0 - smoothstep(alpha_scissor * 0.7, alpha_scissor + 0.2, min(a_u, b_u));
-		float out_s = 1.0 - smoothstep(alpha_scissor * 0.7, alpha_scissor + 0.2, min(min(a_l, b_l), min(a_r, b_r)));
-		float rim_m = max(out_u, out_s * 0.70) * smoothstep(0.10, 0.34, 1.0 - cell_uv.y);
-		env_rim = env_rim_color * (rim_m * env_rim_amt * mix(0.85, 1.25, nb) * (1.0 - st_b * 0.8) * (0.55 + 0.45 * ink_keep));
-	}
 	EMISSION = grounded_rgb * ambient_col * (min(emissive_strength, 0.28) * night_em_damp + eff_ambient_lift)
-		+ night_toe_emit + aura_emit + hit_emit + stealth_rim + env_rim;
+		+ night_toe_emit + aura_emit + hit_emit + stealth_rim;
 }
 
 void light() {
@@ -322,6 +312,12 @@ void light() {
 		float wrap_back = clamp(0.5 - ndotl * 0.5, 0.0, 1.0) * BACKLIGHT.r;
 		float dir_rim = BACKLIGHT.g * rim_face * 0.22;
 		raw_add = light_irrad * dir_tint * (diff_f + wrap_back + dir_rim);
+		if (env_rim_amt > 0.001) {
+			// 1px silhouette edge on the side the sun/moon comes from, stronger when it shines from behind the figure.
+			float edge1 = clamp(BACKLIGHT.g * 2.0, 0.0, 1.0);
+			float back_k = 0.30 + 0.70 * smoothstep(-0.20, 0.60, -dot(LIGHT, VIEW));
+			SPECULAR_LIGHT += env_rim_color * (edge1 * rim_face * back_k * env_rim_amt) * ATTENUATION;
+		}
 	} else {
 		// Crisp directional response to nearby fire seas, campfires & lantern-lit halls (keeps dark-cloaked bosses readable, ZERO black silhouette crush!)
 		float local_wrap = clamp((ndotl + 0.62) / 1.62, 0.24, 1.0);
@@ -342,8 +338,10 @@ void light() {
 		// Polish: the diffuse knee below squashes lantern light on figures that the moon already lit,
 		// so the warm pool never showed on GPU. Add a capped warm albedo term outside the knee.
 		// GPU check: R-B on figures by lanterns rose only 0.02-0.06; push the warm term ~2.2x and tilt it warmer.
-		vec3 lan_warm = ALBEDO * light_irrad * vec3(1.10, 0.92, 0.62) * local_wrap * 3.2 * lan_k;
-		SPECULAR_LIGHT += min(lan_warm, vec3(0.66, 0.44, 0.20));
+		// 第七轮后：显卡上灯笼旁人物红/蓝比 2.00/2.25/1.90 掉到 1.70/1.97/1.79（冷色描边所致，已在灯笼旁关掉），
+		// 目标 2.1–2.3：暖光项再加约 12%、上限放宽，偏得更暖。
+		vec3 lan_warm = ALBEDO * light_irrad * vec3(1.14, 0.92, 0.56) * local_wrap * 3.6 * lan_k;
+		SPECULAR_LIGHT += min(lan_warm, vec3(0.74, 0.47, 0.19));
 	}
 
 	// Order-independent soft irradiance knee: preserves fire-bounce headroom up to 0.98 without white-robe bloom blowout
