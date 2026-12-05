@@ -891,13 +891,21 @@ func _apply_lighting_mood(dusk: bool) -> void:
 		_fill.rotation_degrees = Vector3(-24.0, 48.0, 0.0)
 		_bounce.visible = false
 		_bounce.light_energy = 0.0
+		if _art_polish:
+			# GPU check showed the night plaza going flat and dark (0.210 -> 0.172): AO on a moonlit scene
+			# only eats the ambient that is all there is. Keep night AO near the old strength, nudge exposure.
+			_env.ssao_intensity = 1.45
+			_env.ssao_radius = 0.95
+			_env.tonemap_exposure = 1.10
 		for pl in _lantern_lights:
-			pl.light_energy = 3.3
+			pl.light_energy = 3.7 if _art_polish else 2.55
 			if pl is OmniLight3D:
 				var opl := pl as OmniLight3D
-				# Pooled lantern light: brighter close in, falls off faster (attenuation 1.25, range 12) instead of a flat wash.
-				opl.omni_range = 12.0
-				opl.omni_attenuation = 1.25
+				# Polish: brighter and wider warm pools (attenuation below 1 keeps light further out);
+				# 1.25 shrank the pools on GPU.
+				opl.omni_range = 13.5 if _art_polish else 12.0
+				if _art_polish:
+					opl.omni_attenuation = 0.85
 				opl.distance_fade_enabled = true
 				opl.distance_fade_begin = 28.0
 				opl.distance_fade_length = 6.0
@@ -913,6 +921,9 @@ func _apply_lighting_mood(dusk: bool) -> void:
 		_env.fog_depth_end = 340.0
 		_env.ambient_light_energy = 0.52
 		_env.tonemap_exposure = 0.95
+		if _art_polish:
+			_env.ssao_intensity = 2.1
+			_env.ssao_radius = 1.15
 		_sun.light_color = Color(1.0, 0.85, 0.62)
 		_sun.light_energy = 2.00
 		_base_sun_energy = 2.00
@@ -928,6 +939,8 @@ func _apply_lighting_mood(dusk: bool) -> void:
 			if pl is OmniLight3D:
 				var opl2 := pl as OmniLight3D
 				opl2.omni_range = 6.8
+				if _art_polish:
+					opl2.omni_attenuation = 1.0
 				opl2.distance_fade_enabled = true
 				opl2.distance_fade_begin = 18.0
 				opl2.distance_fade_length = 5.0
@@ -2128,10 +2141,10 @@ func _build_camera_and_crpg_ui() -> void:
 		var pg_up := Button.new()
 		pg_up.text = "▲"
 		pg_up.tooltip_text = "上一排招式"
-		pg_up.custom_minimum_size = Vector2(22, 20)
+		pg_up.custom_minimum_size = Vector2(30, 24)
 		pg_up.flat = true
-		pg_up.add_theme_font_size_override("font_size", 10)
-		pg_up.add_theme_color_override("font_color", Color(0.62, 0.66, 0.62))
+		pg_up.add_theme_font_size_override("font_size", 24)
+		pg_up.add_theme_color_override("font_color", Color(0.80, 0.84, 0.78))
 		pg_up.pressed.connect(func() -> void: _hotbar_shift_row(-1))
 		pager.add_child(pg_up)
 		_hotbar_row_lbl = Label.new()
@@ -2139,16 +2152,16 @@ func _build_camera_and_crpg_ui() -> void:
 		_hotbar_row_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		if _font_body:
 			_hotbar_row_lbl.add_theme_font_override("font", _font_body)
-		_hotbar_row_lbl.add_theme_font_size_override("font_size", 12)
+		_hotbar_row_lbl.add_theme_font_size_override("font_size", 16)
 		_hotbar_row_lbl.add_theme_color_override("font_color", Color(0.80, 0.70, 0.50))
 		pager.add_child(_hotbar_row_lbl)
 		var pg_dn := Button.new()
 		pg_dn.text = "▼"
 		pg_dn.tooltip_text = "下一排招式"
-		pg_dn.custom_minimum_size = Vector2(22, 20)
+		pg_dn.custom_minimum_size = Vector2(30, 24)
 		pg_dn.flat = true
-		pg_dn.add_theme_font_size_override("font_size", 10)
-		pg_dn.add_theme_color_override("font_color", Color(0.62, 0.66, 0.62))
+		pg_dn.add_theme_font_size_override("font_size", 24)
+		pg_dn.add_theme_color_override("font_color", Color(0.80, 0.84, 0.78))
 		pg_dn.pressed.connect(func() -> void: _hotbar_shift_row(1))
 		pager.add_child(pg_dn)
 		bhb.remove_child(_skill_buttons_box)
@@ -2721,8 +2734,8 @@ func _rebuild_party_cards_ui() -> void:
 	var pol_cards: bool = WuxiaChineseBuildingKit.ART_POLISH
 	if pol_cards:
 		# Compact party column: smaller portrait, thinner bars, so it no longer competes with the hotbar and overhead bars.
-		card_h = 48.0
-		av_px = 34.0
+		card_h = 54.0
+		av_px = 36.0
 
 	for idx in range(_party.size()):
 		if idx > 0:
@@ -2802,18 +2815,18 @@ func _rebuild_party_cards_ui() -> void:
 
 		var bar_w_l := 112.0 if pol_cards else 136.0
 		if pol_cards:
-			nl.add_theme_font_size_override("font_size", 12)
+			nl.add_theme_font_size_override("font_size", 13)
 			nl.add_theme_constant_override("outline_size", 0)
-			sl.add_theme_font_size_override("font_size", 11)
+			sl.add_theme_font_size_override("font_size", 12)
 			sl.add_theme_constant_override("outline_size", 0)
-			sl.add_theme_color_override("font_color", Color(0.66, 0.72, 0.68))
+			sl.add_theme_color_override("font_color", Color(0.80, 0.86, 0.82))
 			ivb.add_theme_constant_override("separation", 2)
-		var hp_bg_l := ColorRect.new(); hp_bg_l.custom_minimum_size = Vector2(bar_w_l, 5 if pol_cards else 7); hp_bg_l.color = Color(0.11, 0.07, 0.07, 0.96); ivb.add_child(hp_bg_l)
-		var hp_fg_l := ColorRect.new(); hp_fg_l.size = Vector2(bar_w_l, 5 if pol_cards else 7); hp_fg_l.color = Color(0.36, 0.66, 0.52) if pol_cards else Color(0.22, 0.76, 0.55); hp_bg_l.add_child(hp_fg_l)
-		var ps_bg_l := ColorRect.new(); ps_bg_l.custom_minimum_size = Vector2(bar_w_l, 3 if pol_cards else 5); ps_bg_l.color = Color(0.08, 0.10, 0.11, 0.96); ivb.add_child(ps_bg_l)
-		var ps_fg_l := ColorRect.new(); ps_fg_l.size = Vector2(bar_w_l, 3 if pol_cards else 5); ps_fg_l.color = Color(0.80, 0.70, 0.46) if pol_cards else Color(0.94, 0.81, 0.43); ps_bg_l.add_child(ps_fg_l)
-		var qi_bg_l := ColorRect.new(); qi_bg_l.custom_minimum_size = Vector2(bar_w_l, 3 if pol_cards else 4); qi_bg_l.color = Color(0.05, 0.09, 0.12, 0.96); ivb.add_child(qi_bg_l)
-		var qi_fg_l := ColorRect.new(); qi_fg_l.size = Vector2(bar_w_l * 0.4, 3 if pol_cards else 4); qi_fg_l.color = Color(0.38, 0.60, 0.70) if pol_cards else Color(0.28, 0.70, 0.85); qi_bg_l.add_child(qi_fg_l)
+		var hp_bg_l := ColorRect.new(); hp_bg_l.custom_minimum_size = Vector2(bar_w_l, 7); hp_bg_l.color = Color(0.11, 0.07, 0.07, 0.96); ivb.add_child(hp_bg_l)
+		var hp_fg_l := ColorRect.new(); hp_fg_l.size = Vector2(bar_w_l, 7); hp_fg_l.color = Color(0.40, 0.74, 0.56) if pol_cards else Color(0.22, 0.76, 0.55); hp_bg_l.add_child(hp_fg_l)
+		var ps_bg_l := ColorRect.new(); ps_bg_l.custom_minimum_size = Vector2(bar_w_l, 4 if pol_cards else 5); ps_bg_l.color = Color(0.08, 0.10, 0.11, 0.96); ivb.add_child(ps_bg_l)
+		var ps_fg_l := ColorRect.new(); ps_fg_l.size = Vector2(bar_w_l, 4 if pol_cards else 5); ps_fg_l.color = Color(0.80, 0.70, 0.46) if pol_cards else Color(0.94, 0.81, 0.43); ps_bg_l.add_child(ps_fg_l)
+		var qi_bg_l := ColorRect.new(); qi_bg_l.custom_minimum_size = Vector2(bar_w_l, 4); qi_bg_l.color = Color(0.05, 0.09, 0.12, 0.96); ivb.add_child(qi_bg_l)
+		var qi_fg_l := ColorRect.new(); qi_fg_l.size = Vector2(bar_w_l * 0.4, 4); qi_fg_l.color = Color(0.38, 0.60, 0.70) if pol_cards else Color(0.28, 0.70, 0.85); qi_bg_l.add_child(qi_fg_l)
 
 		_party_cards.append({"panel": card, "av_frame": av_frame, "name": nl, "stat": sl, "hp": hp_fg_l, "poise": ps_fg_l, "qi": qi_fg_l, "bar_w": bar_w_l})
 
@@ -4500,10 +4513,10 @@ func _make_empty_hotbar_slot(col: int) -> Control:
 	var hk := Label.new()
 	hk.text = HOTBAR_KEY_LABELS[col]
 	hk.position = Vector2(4, 2)
-	hk.size = Vector2(12, 14)
+	hk.size = Vector2(16, 18)
 	if _font_body:
 		hk.add_theme_font_override("font", _font_body)
-	hk.add_theme_font_size_override("font_size", 10)
+	hk.add_theme_font_size_override("font_size", 16)
 	hk.add_theme_color_override("font_color", Color(0.38, 0.42, 0.42))
 	pnl.add_child(hk)
 	return pnl
@@ -4887,10 +4900,14 @@ func _refresh_battle_ui() -> void:
 			hk_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			if _font_body:
 				hk_lbl.add_theme_font_override("font", _font_body)
-			hk_lbl.add_theme_font_size_override("font_size", 11)
+			hk_lbl.add_theme_font_size_override("font_size", 16 if pol_ui else 11)
+			if pol_ui:
+				hk_lbl.size = Vector2(18, 20)
+				hk_lbl.add_theme_constant_override("outline_size", 4)
+				hk_lbl.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.85))
 			hk_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.54) if is_sel else Color(0.84, 0.93, 0.93))
 			if pol_ui:
-				hk_lbl.add_theme_color_override("font_color", Color(0.95, 0.85, 0.60) if is_sel else Color(0.58, 0.62, 0.60))
+				hk_lbl.add_theme_color_override("font_color", Color(0.98, 0.88, 0.62) if is_sel else Color(0.80, 0.84, 0.80))
 			btn.add_child(hk_lbl)
 
 			var ap_bg := ColorRect.new()
@@ -4994,10 +5011,10 @@ func _refresh_battle_ui() -> void:
 						pip.position = Vector2(32.0 - pips_total * 0.5 + float(pi) * (pip_w + pip_gap), 56.0)
 						pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 						btn.add_child(pip)
-				hk_lbl.position = Vector2(4, 2)
-				hk_lbl.size = Vector2(12, 14)
+				hk_lbl.position = Vector2(4, 1)
+				hk_lbl.size = Vector2(16, 20)
 				hk_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-				hk_lbl.add_theme_font_size_override("font_size", 10)
+				hk_lbl.add_theme_font_size_override("font_size", 15)
 				hk_lbl.add_theme_constant_override("outline_size", 3)
 				hk_lbl.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
 
@@ -7668,6 +7685,11 @@ func _update_examine_plate(u, jar_info: Dictionary = {}) -> void:
 	if u != null and u.alive:
 		_examined_unit = u
 		_hide_turn_banner()
+		if _art_polish and _battle_top_bar != null and _battle_top_bar.visible:
+			# The turn ribbon grows with its cards; keep the examine plate 10px below it instead of a fixed offset.
+			var ex_h: float = _examine_plate.offset_bottom - _examine_plate.offset_top
+			_examine_plate.offset_top = maxf(86.0, _battle_top_bar.get_rect().end.y + 10.0)
+			_examine_plate.offset_bottom = _examine_plate.offset_top + ex_h
 		var side_tag := "我方" if u.is_player else ("头目" if u.is_boss else "敌阵")
 		_examine_name_lbl.text = "%s" % u.display_name
 		_examine_nums_lbl.text = "气血 %d/%d  |  架势 %d/%d" % [u.hp, u.max_hp, u.poise, u.max_poise]

@@ -320,12 +320,17 @@ void light() {
 		float dark_fire_comp = mix(1.12, 2.45, (1.0 - smoothstep(0.08, 0.36, alb_luma)) * max(nb, 0.35));
 		float local_boost = mix(1.24, 1.68, nb) * dark_fire_comp;
 		// Polish: at night, nearby lanterns read clearly on characters (warm pool on the figure).
-		local_boost *= 1.0 + 0.40 * clamp(night_albedo_keep, 0.0, 1.0) * nb;
+		float lan_k = clamp(night_albedo_keep, 0.0, 1.0) * nb;
+		local_boost *= 1.0 + 0.40 * lan_k;
 		float fire_rim = BACKLIGHT.g * rim_face * mix(0.32, 0.64, nb);
 		raw_add = light_irrad * (local_diff * local_boost + fire_rim);
 		// Albedo-independent warm grazing fire sheen on dark cloaks facing nearby flames (authentic HD-2D firelight!)
 		float graze_fire = clamp(side_align, 0.0, 1.0) * (0.24 + 0.58 * BACKLIGHT.g) * max(nb, 0.30) * (1.0 - smoothstep(0.18, 0.48, alb_luma));
 		SPECULAR_LIGHT += min(light_irrad * graze_fire * 0.42, vec3(0.24));
+		// Polish: the diffuse knee below squashes lantern light on figures that the moon already lit,
+		// so the warm pool never showed on GPU. Add a capped warm albedo term outside the knee.
+		vec3 lan_warm = ALBEDO * light_irrad * local_wrap * 0.85 * lan_k;
+		SPECULAR_LIGHT += min(lan_warm, vec3(0.30, 0.22, 0.14));
 	}
 
 	// Order-independent soft irradiance knee: preserves fire-bounce headroom up to 0.98 without white-robe bloom blowout
