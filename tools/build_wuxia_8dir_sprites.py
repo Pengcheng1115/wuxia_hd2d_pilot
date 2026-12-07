@@ -443,7 +443,7 @@ def _strip_chroma_auto(rgb: np.ndarray) -> tuple[np.ndarray, str, int]:
     return rgba, mode, enc_cnt
 
 
-def _extract_2d_five_poses(full_rgba: np.ndarray) -> list[np.ndarray] | None:
+def _extract_2d_five_poses(full_rgba: np.ndarray, n_poses: int = 5) -> list[np.ndarray] | None:
     """Extract 5 poses using 2D 8-connected components so overhanging diagonal weapons/hats
     never get chopped by a 1D vertical X-slice into neighboring frames."""
     fg = full_rgba[:, :, 3] > 128
@@ -489,7 +489,7 @@ def _extract_2d_five_poses(full_rgba: np.ndarray) -> list[np.ndarray] | None:
 
     big_thresh = max(2500, int(total_fg * 0.045))
     big = [c for c in comp_stats if c["area"] >= big_thresh]
-    if len(big) != 5:
+    if len(big) != n_poses:
         return None
 
     big.sort(key=lambda c: c["cx"])
@@ -511,7 +511,7 @@ def _extract_2d_five_poses(full_rgba: np.ndarray) -> list[np.ndarray] | None:
             pose_lbls[best_i].add(c["lbl"])
 
     crops: list[np.ndarray] = []
-    for i in range(5):
+    for i in range(n_poses):
         m = np.isin(labels, list(pose_lbls[i]))
         ys, xs = np.where(m)
         if len(ys) == 0:
@@ -1268,7 +1268,63 @@ def _verify_sheet_facing(arch: str, sheet: np.ndarray) -> dict[str, Any]:
     }
 
 
-def build_one(arch: str, raw_path: Path, policies: dict[str, Any], strict: bool = False) -> dict[str, Any]:
+WALK_VIEW_FILES = ["front", "front_left", "left", "back_left", "back"]  # -> rows 0..4 (rows 5..7 mirror 3..1)
+
+
+def _load_walk_rows(arch: str, walk_dir: Path | None) -> tuple[list[list[np.ndarray]], str] | None:
+    """Hand-drawn walk frames (docs/handoff/素材升级说明_给电脑端CC.md §2.3).
+    walk_dir/<arch>/<view>.png: one view per image, 4 frames in a row
+    (idle / left foot forward / passing / right foot forward), chroma-key background,
+    side and diagonal views already facing the viewer's LEFT.
+    Returns None unless all 5 views exist and each splits into exactly 4 figures."""
+    if walk_dir is None:
+        return None
+    d = walk_dir / arch
+    paths = [d / f"{v}.png" for v in WALK_VIEW_FILES]
+    if not all(p.exists() for p in paths):
+        return None
+    rows: list[list[np.ndarray]] = []
+    bg_mode = "magenta"
+    for p in paths:
+        rgba, bg_mode, _ = _strip_chroma_auto(np.array(Image.open(p).convert("RGB"), dtype=np.uint8))
+        frames = _extract_2d_five_poses(rgba, n_poses=COLS)
+        if frames is None:
+            raise ValueError(f"{arch}: {p.name} does not split into exactly {COLS} separate figures")
+        rows.append(frames)
+    return rows, bg_mode
+
+
+def _build_walk_rows(arch: str, rows_src: list[list[np.ndarray]], bg_mode: str, sheet: np.ndarray) -> list[int]:
+    """Place hand-drawn frames. Each view image may draw the figure at its own size, so every row gets one
+    scale from its standing frame (body_h -> TARGET_BODY_H) shared by all 4 frames: no height pop between
+    frames, equal height across directions. Feet land on SOLE_Y in _extract_scaled_cell."""
+    target_h = TARGET_BODY_H.get(arch, 136.0)
+    max_th = SOLE_Y - 3
+    max_tw = (CELL_W - 4) if arch in M4B_ICONIC_32HEAD_ARCHS else (CELL_W - 8)
+    bheights: list[int] = []
+    for row, frames in enumerate(rows_src):
+        uscale = target_h / max(40.0, float(_measure_body_span(frames[0])["body_h"]))
+        for fr in frames:
+            ys, xs = np.where(fr[:, :, 3] > 128)
+            uscale = min(uscale, max_th / float(ys.max() - ys.min() + 1), max_tw / float(xs.max() - xs.min() + 1))
+        # Generated sheets sometimes draw later frames a little bigger: cap each frame at +2 / -4 px of the
+        # standing frame's scaled height so the cycle bobs like the old sheets (<=4 px) but never pops.
+        raw_h = [float(np.where(f[:, :, 3] > 128)[0].ptp() + 1) for f in frames]
+        for col in range(COLS):
+            fh = float(np.clip(raw_h[col], raw_h[0] - 4.0 / uscale, raw_h[0] + 2.0 / uscale))
+            cell, meta = _extract_scaled_cell(frames[col], uscale * fh / raw_h[col], bg_mode, arch)
+            if col == 0:
+                bheights.append(int(meta["body_h"]))
+            sheet[row * CELL_H : (row + 1) * CELL_H, col * CELL_W : (col + 1) * CELL_W] = _finalize_cell(cell)
+    return bheights
+
+
+def build_one(arch: str, raw_path: Path, policies: dict[str, Any], strict: bool = False, walk_dir: Path | None = None) -> dict[str, Any]:
+    walk = _load_walk_rows(arch, walk_dir)
+    if walk is not None:
+        sheet = np.zeros((SHEET_H, SHEET_W, 4), dtype=np.uint8)
+        bheights = _build_walk_rows(arch, walk[0], walk[1], sheet)
+        return _finish_sheet(arch, sheet, bheights, walk[1], "walk_dir_4x5", "hand_drawn_walk", strict)
     raw_rgb = np.array(Image.open(raw_path).convert("RGB"), dtype=np.uint8)
     crops, bg_mode, enc_px, split_m = _split_five_poses(raw_rgb, arch)
     spans = [_measure_body_span(c) for c in crops]
@@ -1290,8 +1346,6 @@ def build_one(arch: str, raw_path: Path, policies: dict[str, Any], strict: bool 
         oriented = list(crops)
 
     sheet = np.zeros((SHEET_H, SHEET_W, 4), dtype=np.uint8)
-    norm_s = np.zeros((SHEET_H, SHEET_W, 3), dtype=np.uint8)
-    orm_s = np.zeros((SHEET_H, SHEET_W, 3), dtype=np.uint8)
     bheights: list[int] = []
 
     for row in range(5):
@@ -1306,6 +1360,12 @@ def build_one(arch: str, raw_path: Path, policies: dict[str, Any], strict: bool 
                 fr = _finalize_cell(_synth_walk_side_diag(base_c, col, row, arch, meta))
             sheet[row * CELL_H : (row + 1) * CELL_H, col * CELL_W : (col + 1) * CELL_W] = fr
 
+    return _finish_sheet(arch, sheet, bheights, bg_mode, split_m, pol, strict)
+
+
+def _finish_sheet(arch: str, sheet: np.ndarray, bheights: list[int], bg_mode: str, split_m: str, pol: Any, strict: bool) -> dict[str, Any]:
+    norm_s = np.zeros((SHEET_H, SHEET_W, 3), dtype=np.uint8)
+    orm_s = np.zeros((SHEET_H, SHEET_W, 3), dtype=np.uint8)
     for src_r, dst_r in ((1, 7), (2, 6), (3, 5)):
         for col in range(COLS):
             x0, x1 = col * CELL_W, (col + 1) * CELL_W
@@ -1395,7 +1455,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="+", default=None)
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--walk-dir", default=None, help="hand-drawn walk frames: <dir>/<arch>/{front,front_left,left,back_left,back}.png")
     args = ap.parse_args()
+    walk_dir = Path(args.walk_dir) if args.walk_dir else None
+    if walk_dir is not None and not walk_dir.is_absolute():
+        walk_dir = ROOT / walk_dir
     targets = []
     if args.only:
         for tok in args.only:
@@ -1419,7 +1483,7 @@ def main() -> None:
             missing.append(arch)
             print(f"  [SKIP] {arch:18s} (missing in {RAW_DIR})")
             continue
-        meta = build_one(arch, rp, policies, strict=args.strict)
+        meta = build_one(arch, rp, policies, strict=args.strict, walk_dir=walk_dir)
         entries[arch] = meta
         fc = meta.get("facing_check", {})
         print(f"  [OK]   {arch:18s} bg={meta['bg_mode']:7s} split={meta['split_method']:14s} face_dx={fc.get('face_dx', 0.0):+5.2f} h={meta['body_heights']}")

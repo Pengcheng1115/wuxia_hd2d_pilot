@@ -1,6 +1,6 @@
 {
   "schema_version": "wuxia_8dir_v1",
-  "generated_at": "2026-12-02T11:04:57.419519+00:00",
+  "generated_at": "2026-12-06T13:52:28.325452+00:00",
   "size": [
     512,
     1280
@@ -534,35 +534,37 @@
       "archetype": "wuguan_disciple",
       "cn_name": "清风武馆练功弟子·青白短打扎马出拳",
       "bg_mode": "magenta",
-      "split_method": "connected_2d_5",
-      "policy": {
-        "order": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "flip": [
-          false,
-          true,
-          true,
-          false,
-          false
-        ]
-      },
+      "split_method": "walk_dir_4x5",
+      "policy": "hand_drawn_walk",
       "facing_check": {
         "ok": true,
         "reason": "left_ok",
-        "face_dx": -5.45,
-        "head_skin_px": 240
+        "face_dx": -4.59,
+        "head_skin_px": 224,
+        "rows": {
+          "R1": {
+            "head_skin_px": 296,
+            "face_dx": 2.06,
+            "ext_lr": -3.0
+          },
+          "R2": {
+            "head_skin_px": 224,
+            "face_dx": -4.59,
+            "ext_lr": -5.0
+          },
+          "R3": {
+            "head_skin_px": 151,
+            "face_dx": -4.04,
+            "ext_lr": -8.0
+          }
+        }
       },
       "body_heights": [
-        133,
-        136,
-        136,
-        133,
-        133
+        134,
+        134,
+        134,
+        134,
+        134
       ],
       "sheet": "res://assets/sprites/wuxia_8dir/wuguan_disciple_sheet.png",
       "normal": "res://assets/sprites/wuxia_8dir/wuguan_disciple_sheet_normal.png",
@@ -572,35 +574,37 @@
       "archetype": "female_vendor",
       "cn_name": "江南鱼嫂/茶娘·蓝印花布包头围裙提篮女性",
       "bg_mode": "magenta",
-      "split_method": "connected_2d_5",
-      "policy": {
-        "order": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "flip": [
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      },
+      "split_method": "walk_dir_4x5",
+      "policy": "hand_drawn_walk",
       "facing_check": {
         "ok": true,
         "reason": "left_ok",
-        "face_dx": -3.94,
-        "head_skin_px": 380
+        "face_dx": -4.46,
+        "head_skin_px": 353,
+        "rows": {
+          "R1": {
+            "head_skin_px": 320,
+            "face_dx": -4.9,
+            "ext_lr": -4.0
+          },
+          "R2": {
+            "head_skin_px": 353,
+            "face_dx": -4.46,
+            "ext_lr": -1.0
+          },
+          "R3": {
+            "head_skin_px": 128,
+            "face_dx": -6.35,
+            "ext_lr": 7.0
+          }
+        }
       },
       "body_heights": [
         129,
-        130,
         129,
-        128,
-        128
+        129,
+        129,
+        129
       ],
       "sheet": "res://assets/sprites/wuxia_8dir/female_vendor_sheet.png",
       "normal": "res://assets/sprites/wuxia_8dir/female_vendor_sheet_normal.png",
@@ -610,34 +614,36 @@
       "archetype": "dock_porter",
       "cn_name": "码头扛盐壮汉·宽肩汗巾背麻袋苦力",
       "bg_mode": "magenta",
-      "split_method": "connected_2d_5",
-      "policy": {
-        "order": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "flip": [
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      },
+      "split_method": "walk_dir_4x5",
+      "policy": "hand_drawn_walk",
       "facing_check": {
         "ok": true,
         "reason": "left_ok",
-        "face_dx": -0.78,
-        "head_skin_px": 639
+        "face_dx": -2.33,
+        "head_skin_px": 451,
+        "rows": {
+          "R1": {
+            "head_skin_px": 498,
+            "face_dx": 0.55,
+            "ext_lr": -2.0
+          },
+          "R2": {
+            "head_skin_px": 451,
+            "face_dx": -2.33,
+            "ext_lr": 5.0
+          },
+          "R3": {
+            "head_skin_px": 216,
+            "face_dx": -6.98,
+            "ext_lr": 1.0
+          }
+        }
       },
       "body_heights": [
         140,
+        140,
+        140,
         141,
-        140,
-        140,
         140
       ],
       "sheet": "res://assets/sprites/wuxia_8dir/dock_porter_sheet.png",
@@ -648,33 +654,35 @@
       "archetype": "scholar_youth",
       "cn_name": "江南青衫书生·儒巾折扇长衫",
       "bg_mode": "magenta",
-      "split_method": "connected_2d_5",
-      "policy": {
-        "order": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "flip": [
-          false,
-          true,
-          true,
-          false,
-          false
-        ]
-      },
+      "split_method": "walk_dir_4x5",
+      "policy": "hand_drawn_walk",
       "facing_check": {
         "ok": true,
         "reason": "left_ok",
-        "face_dx": -6.1,
-        "head_skin_px": 249
+        "face_dx": -6.22,
+        "head_skin_px": 274,
+        "rows": {
+          "R1": {
+            "head_skin_px": 287,
+            "face_dx": -3.87,
+            "ext_lr": 6.0
+          },
+          "R2": {
+            "head_skin_px": 274,
+            "face_dx": -6.22,
+            "ext_lr": 4.0
+          },
+          "R3": {
+            "head_skin_px": 94,
+            "face_dx": -8.81,
+            "ext_lr": 6.0
+          }
+        }
       },
       "body_heights": [
         134,
         134,
-        132,
+        137,
         134,
         134
       ],
@@ -686,35 +694,37 @@
       "archetype": "elder_angler",
       "cn_name": "青溪垂钓老翁·箬笠白须蓑衣钓竿",
       "bg_mode": "magenta",
-      "split_method": "connected_2d_5",
-      "policy": {
-        "order": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "flip": [
-          false,
-          true,
-          true,
-          false,
-          false
-        ]
-      },
+      "split_method": "walk_dir_4x5",
+      "policy": "hand_drawn_walk",
       "facing_check": {
         "ok": true,
         "reason": "left_ok",
-        "face_dx": -5.04,
-        "head_skin_px": 353
+        "face_dx": -4.71,
+        "head_skin_px": 387,
+        "rows": {
+          "R1": {
+            "head_skin_px": 318,
+            "face_dx": -2.7,
+            "ext_lr": 0.0
+          },
+          "R2": {
+            "head_skin_px": 387,
+            "face_dx": -4.71,
+            "ext_lr": -4.0
+          },
+          "R3": {
+            "head_skin_px": 328,
+            "face_dx": -4.07,
+            "ext_lr": -3.0
+          }
+        }
       },
       "body_heights": [
+        132,
+        132,
         131,
-        131,
-        130,
-        131,
-        131
+        132,
+        132
       ],
       "sheet": "res://assets/sprites/wuxia_8dir/elder_angler_sheet.png",
       "normal": "res://assets/sprites/wuxia_8dir/elder_angler_sheet_normal.png",
@@ -724,35 +734,37 @@
       "archetype": "innkeeper_merchant",
       "cn_name": "富态胖掌柜·圆润体态瓜皮帽红马褂算盘",
       "bg_mode": "magenta",
-      "split_method": "connected_2d_5",
-      "policy": {
-        "order": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "flip": [
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      },
+      "split_method": "walk_dir_4x5",
+      "policy": "hand_drawn_walk",
       "facing_check": {
         "ok": true,
         "reason": "left_ok",
-        "face_dx": -5.55,
-        "head_skin_px": 408
+        "face_dx": -5.35,
+        "head_skin_px": 417,
+        "rows": {
+          "R1": {
+            "head_skin_px": 446,
+            "face_dx": -2.4,
+            "ext_lr": 0.0
+          },
+          "R2": {
+            "head_skin_px": 417,
+            "face_dx": -5.35,
+            "ext_lr": 5.0
+          },
+          "R3": {
+            "head_skin_px": 116,
+            "face_dx": -9.89,
+            "ext_lr": 3.0
+          }
+        }
       },
       "body_heights": [
         134,
-        135,
-        133,
         134,
-        133
+        134,
+        135,
+        134
       ],
       "sheet": "res://assets/sprites/wuxia_8dir/innkeeper_merchant_sheet.png",
       "normal": "res://assets/sprites/wuxia_8dir/innkeeper_merchant_sheet_normal.png",
@@ -762,32 +774,34 @@
       "archetype": "waiter_hawker",
       "cn_name": "青溪跑堂摊贩·白巾搭肩围裙端笼伙计",
       "bg_mode": "magenta",
-      "split_method": "connected_2d_5",
-      "policy": {
-        "order": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "flip": [
-          false,
-          true,
-          true,
-          true,
-          false
-        ]
-      },
+      "split_method": "walk_dir_4x5",
+      "policy": "hand_drawn_walk",
       "facing_check": {
         "ok": true,
         "reason": "left_ok",
-        "face_dx": -4.34,
-        "head_skin_px": 240
+        "face_dx": -4.0,
+        "head_skin_px": 258,
+        "rows": {
+          "R1": {
+            "head_skin_px": 321,
+            "face_dx": -1.76,
+            "ext_lr": 5.0
+          },
+          "R2": {
+            "head_skin_px": 258,
+            "face_dx": -4.0,
+            "ext_lr": 18.0
+          },
+          "R3": {
+            "head_skin_px": 149,
+            "face_dx": -5.31,
+            "ext_lr": 6.0
+          }
+        }
       },
       "body_heights": [
-        135,
-        130,
+        131,
+        131,
         131,
         131,
         131
@@ -838,34 +852,36 @@
       "archetype": "girl_apprentice",
       "cn_name": "药铺茶肆少女/药童·双丫髻鹅黄短袄裙",
       "bg_mode": "magenta",
-      "split_method": "connected_2d_5",
-      "policy": {
-        "order": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "flip": [
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      },
+      "split_method": "walk_dir_4x5",
+      "policy": "hand_drawn_walk",
       "facing_check": {
         "ok": true,
         "reason": "left_ok",
-        "face_dx": -5.62,
-        "head_skin_px": 237
+        "face_dx": -5.36,
+        "head_skin_px": 252,
+        "rows": {
+          "R1": {
+            "head_skin_px": 328,
+            "face_dx": -1.52,
+            "ext_lr": 1.0
+          },
+          "R2": {
+            "head_skin_px": 252,
+            "face_dx": -5.36,
+            "ext_lr": 1.0
+          },
+          "R3": {
+            "head_skin_px": 83,
+            "face_dx": -8.1,
+            "ext_lr": 1.0
+          }
+        }
       },
       "body_heights": [
         124,
-        126,
+        125,
         124,
-        126,
+        124,
         124
       ],
       "sheet": "res://assets/sprites/wuxia_8dir/girl_apprentice_sheet.png",
